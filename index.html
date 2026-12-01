@@ -29,5 +29,5 @@ main{max-width:1100px;margin:auto;padding:30px 20px 65px}.hero{min-height:340px;
 <script>
 function sendDetails(){const name=document.getElementById('student').value.trim(),cls=document.getElementById('class').value,month=document.getElementById('month').value;if(!name||!cls||!month){alert('कृपया नाम, कक्षा और महीना भरें।');return;}const msg=`नमस्ते Anmol Coaching Center!\n\nमासिक फीस भुगतान की जानकारी:\nविद्यार्थी का नाम: ${name}\nकक्षा: ${cls}\nमहीना: ${month}\nफीस: ₹350\n\nमैंने QR Code से भुगतान किया है। भुगतान का स्क्रीनशॉट इसी चैट में भेज रहा/रही हूँ। कृपया पुष्टि करें।\nधन्यवाद।`;window.open('https://wa.me/919927440269?text='+encodeURIComponent(msg),'_blank','noopener');}
 document.getElementById('year').textContent=new Date().getFullYear();
-const qr=document.createElement('img');qr.src='qr-code.png';qr.alt='UPI Payment QR Code';qr.onload=()=>{const area=document.getElementById('qrArea');area.replaceWith(qr);qr.style.cssText='width:min(100%,280px);aspect-ratio:1;object-fit:contain;background:white;padding:9px;border-radius:16px';};
+const qr=document.createElement('img');qr.src='qr-code.webp';qr.alt='UPI Payment QR Code';qr.onload=()=>{const area=document.getElementById('qrArea');area.replaceWith(qr);qr.style.cssText='width:min(100%,280px);aspect-ratio:1;object-fit:contain;background:white;padding:9px;border-radius:16px';};
 </script></body></html>
