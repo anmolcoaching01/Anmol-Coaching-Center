@@ -19,6 +19,9 @@ const db = getFirestore(app);
 const analytics = typeof window !== "undefined" ? getAnalytics(app) : null;
 const $ = id => document.getElementById(id);
 $("year").textContent = new Date().getFullYear();
+const introScreen=$("introScreen"), loginScreen=document.querySelector(".welcome");
+$("enterPortalBtn").addEventListener("click",()=>{introScreen.classList.add("hidden");loginScreen.classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});});
+$("backIntroBtn").addEventListener("click",()=>{loginScreen.classList.add("hidden");introScreen.classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});});
 const studentForm=$("studentForm"), adminForm=$("adminForm");
 function message(id,text,type=""){const el=$(id);el.textContent=text;el.className="message "+type}
 function setBusy(button,busy,label){button.disabled=busy;if(busy)button.dataset.old=button.textContent;button.textContent=busy?label:(button.dataset.old||button.textContent)}
