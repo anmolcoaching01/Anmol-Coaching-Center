@@ -449,3 +449,23 @@ body{margin:0!important;padding:0 0 28px!important}
  .portal-dashboard-menu{grid-template-columns:1fr!important}
  .portal-menu-button{min-height:86px!important}
 }
+
+
+/* BUG FIX v12: respect hidden state and repair sliding login panels */
+#dashboard>.portal-home-screen[hidden],
+#dashboard>.app-pages[hidden]{display:none!important}
+#dashboard>.portal-home-screen:not([hidden]){display:flex!important}
+#dashboard>.app-pages:not([hidden]){display:block!important}
+#dashboard .app-page:not(.active){display:none!important}
+#dashboard .app-page.active{display:block!important}
+@media(max-width:600px){
+ .auth-window{width:100%!important;max-width:100%!important;overflow:hidden!important}
+ .auth-track{display:flex!important;width:200%!important;transform:translateX(0);align-items:stretch!important}
+ .auth-track.admin-active{transform:translateX(-50%)!important}
+ .auth-track>.panel{display:block!important;flex:0 0 50%!important;width:50%!important;min-width:50%!important;max-width:50%!important;box-sizing:border-box!important;overflow:visible!important}
+ .welcome.login-screen{height:auto!important;min-height:calc(100dvh - 58px)!important;overflow:visible!important}
+ .panel form{grid-template-columns:minmax(0,1fr)!important}
+ .panel label,.panel .muted{font-size:14px!important}
+ .panel input,.panel select{height:48px!important;min-height:48px!important;font-size:16px!important}
+ .panel form button{min-height:50px!important;font-size:15px!important}
+}
