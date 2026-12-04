@@ -34,18 +34,31 @@ function showDashboard(html){$("introScreen").classList.add("hidden");loginScree
 function shell(title,subtitle,body){return `<div class="dash-head"><div><div class="eyebrow">ANMOL LEARNING PLATFORM</div><h1>${title}</h1></div><button class="logout" id="logoutBtn">Sign out</button></div>${body}`;}
 
 function mountPageNavigation(items,initial="Overview"){
- const root=$("dashboard"),nav=document.createElement("nav"),pages=document.createElement("div"),pageMap={};
- nav.className="app-navigation";nav.setAttribute("aria-label","Main navigation");pages.className="app-pages";
- items.forEach(item=>{
+ const root=$("dashboard"),pages=document.createElement("div"),menu=document.createElement("div");
+ pages.className="app-pages";menu.className="portal-dashboard-menu";
+ const homeItems=items.find(x=>x.name==="Overview");
+ if(homeItems)(homeItems.nodes||[]).forEach(n=>{if(n&&n.parentNode)n.remove();});
+ root.querySelectorAll(".dash-grid,.admin-welcome,.admin-stats").forEach(n=>n.remove());
+ items.filter(item=>item.name!=="Overview").forEach(item=>{
   const page=document.createElement("section");page.className="app-page";page.dataset.page=item.name;
   const head=document.createElement("div");head.className="app-page-heading";
-  head.innerHTML='<button type="button" class="page-back" '+(item.name===initial?'hidden':'')+'>← Back</button><h2>'+escapeHtml(item.name)+'</h2>';
-  page.appendChild(head);(item.nodes||[]).filter(Boolean).forEach(node=>page.appendChild(node));pages.appendChild(page);pageMap[item.name]=page;
-  const b=document.createElement("button");b.type="button";b.className="nav-item";b.textContent=item.label||item.name;b.onclick=()=>activate(item.name);nav.appendChild(b);
-  head.querySelector(".page-back").onclick=()=>activate(initial);
+  head.innerHTML='<button type="button" class="page-back">← Dashboard</button><h2>'+escapeHtml(item.name)+'</h2>';
+  page.appendChild(head);
+  (item.nodes||[]).filter(Boolean).forEach(node=>page.appendChild(node));
+  pages.appendChild(page);
+  const b=document.createElement("button");b.type="button";b.className="portal-menu-button";
+  const icon=document.createElement("span");icon.className="portal-menu-icon";icon.textContent=({Students:"♙","Test Creator":"✎",Notices:"▤",WhatsApp:"◉",Results:"▥",Tests:"✓",Library:"▣","My Tests":"✓","Study Material":"▣","My Results":"▥",Performance:"▥"}[item.name]||"›");
+  const label=document.createElement("span");label.className="portal-menu-label";label.textContent=item.label||item.name;
+  const arrow=document.createElement("span");arrow.className="portal-menu-arrow";arrow.textContent="›";
+  b.append(icon,label,arrow);b.onclick=()=>activate(item.name);menu.appendChild(b);
+  head.querySelector(".page-back").onclick=showHome;
  });
- function activate(name){Object.entries(pageMap).forEach(([key,page])=>page.classList.toggle("active",key===name));[...nav.children].forEach((b,i)=>b.classList.toggle("active",items[i].name===name));window.scrollTo({top:0,behavior:"smooth"});}
- root.appendChild(nav);root.appendChild(pages);activate(initial);
+ const home=document.createElement("section");home.className="portal-home-screen";
+ const homeTitle=document.createElement("div");homeTitle.className="portal-home-title";homeTitle.innerHTML='<span>ANMOL LEARNING PLATFORM</span><h2>Dashboard</h2>';
+ home.append(homeTitle,menu);root.append(home,pages);
+ function showHome(){home.hidden=false;pages.hidden=true;pages.querySelectorAll(".app-page").forEach(p=>p.classList.remove("active"));}
+ function activate(name){home.hidden=true;pages.hidden=false;pages.querySelectorAll(".app-page").forEach(p=>p.classList.toggle("active",p.dataset.page===name));}
+ showHome();
 }
 
 function bindLogout(){const b=$("logoutBtn");if(b)b.onclick=()=>signOut(auth).then(()=>location.reload());}
