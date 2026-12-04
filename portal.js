@@ -63,7 +63,7 @@ async function renderAdmin(user){
         <form id="testForm" class="test-builder">
           <div class="builder-grid">
             <label>Test title<input id="testTitle" required maxlength="100" placeholder="e.g. Mathematics Unit Test"></label>
-            <label>Class<select id="testClass" required><option value="">Select class</option><option value="">All Classes</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></label>
+            <label>Class<select id="testClass" required><option value="">Select class</option><option value="All Classes">All Classes</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></label>
             <label>Subject<input id="testSubject" required placeholder="e.g. Mathematics"></label>
             <label>Duration (minutes)<input id="testDuration" type="number" min="1" max="300" value="30" required></label>
             <label class="publish-field">Publish setting<select id="testPublish"><option value="draft">Save as draft</option><option value="now">Publish now</option></select></label>
