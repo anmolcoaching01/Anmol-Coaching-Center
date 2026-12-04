@@ -46,12 +46,13 @@ function mountPageNavigation(items,initial="Overview"){
   (item.nodes||[]).filter(Boolean).forEach(node=>page.appendChild(node));
   pages.appendChild(page);
   const b=document.createElement("button");b.type="button";b.className="portal-menu-button";
-  const icon=document.createElement("span");icon.className="portal-menu-icon";const iconNames={Students:"users", "Test Creator":"file-pen-line", Notices:"bell", WhatsApp:"message-circle", Results:"chart-no-axes-column-increasing", Tests:"clipboard-check", Library:"library-big", "My Tests":"clipboard-check", "Study Material":"book-open", "My Results":"chart-column-increasing", Performance:"chart-line"};
-  icon.innerHTML='<i data-lucide="'+(iconNames[item.name]||"arrow-right")+'" class="real-icon" aria-hidden="true"></i>'
+  const icon=document.createElement("span");icon.className="portal-menu-icon";
+  const iconPaths={Students:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1"/><path d="M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 3 5v1"/>',"Test Creator":'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5M8 17h3"/><path d="m15 16 2 2 4-4"/>',Notices:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',WhatsApp:'<path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.2A8 8 0 1 1 20 11.5Z"/><path d="M9 9c1 3 2 4 5 5"/>',Results:'<path d="M4 19V5M4 19h17"/><rect x="7" y="11" width="3" height="6"/><rect x="13" y="7" width="3" height="10"/><rect x="19" y="4" width="2" height="13"/>',Tests:'<path d="M7 3h10l3 3v15H4V3z"/><path d="M14 3v4h6M8 12l2 2 4-4M8 18h8"/>',Library:'<path d="M4 5h5l2 2h9v12H4z"/><path d="M8 11h8M8 15h6"/>',"My Tests":'<path d="M7 3h10l3 3v15H4V3z"/><path d="M8 12l2 2 5-5"/>',"Study Material":'<path d="M4 4h6a4 4 0 0 1 4 4v12a4 4 0 0 0-4-4H4z"/><path d="M20 4h-2a4 4 0 0 0-4 4v12a4 4 0 0 1 4-4h2z"/>',"My Results":'<path d="M4 19V5M4 19h17"/><path d="m7 14 4-4 3 2 5-6"/>',Performance:'<path d="M4 18V6M4 18h17"/><path d="m7 14 4-4 3 2 5-7"/>'};
+  icon.innerHTML='<svg class="real-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(iconPaths[item.name]||'<path d="M5 12h14M13 6l6 6-6 6"/>')+'</svg>'
   const label=document.createElement("span");label.className="portal-menu-label";label.textContent=item.label||item.name;
   const arrow=document.createElement("span");arrow.className="portal-menu-arrow";arrow.textContent="›";
   b.append(icon,label,arrow);b.onclick=()=>activate(item.name);menu.appendChild(b);
-  if(window.lucide?.createIcons)window.lucide.createIcons({root:menu});
+
   head.querySelector(".page-back").onclick=showHome;
  });
  const home=document.createElement("section");home.className="portal-home-screen";
