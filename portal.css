@@ -257,3 +257,40 @@ body{position:static!important;inset:auto!important;display:block!important;marg
 .app-page .question-list{grid-template-columns:1fr}
 .app-page .question-card{min-width:0}
 @media(max-width:520px){.panel form{grid-template-columns:1fr}.app-navigation{top:46px}.app-page .builder-grid{grid-template-columns:1fr 1fr}}
+
+
+/* DASHBOARD-FIRST APP SHELL v5 */
+#dashboard{display:flex!important;flex-direction:column;min-height:calc(100dvh - 54px)!important;height:calc(100dvh - 54px)!important;max-height:calc(100dvh - 54px)!important;overflow:hidden!important;padding:8px 0!important;}
+#dashboard>.dash-head{flex:0 0 auto;margin:0 0 8px!important;}
+#dashboard>.portal-home-screen{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;padding:10px 2px 4px;}
+.portal-home-title{flex:0 0 auto;text-align:center;margin:5px 0 20px;}
+.portal-home-title>span{font-size:9px;letter-spacing:2px;font-weight:800;color:#7184b5;}
+.portal-home-title h2{font-size:clamp(23px,5vw,32px);margin:5px 0;color:var(--navy);}
+.portal-dashboard-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:720px;margin:0 auto;align-content:start;}
+.portal-menu-button{min-width:0;min-height:clamp(82px,14vh,112px);border:1px solid #e3e9f4;border-radius:18px;background:linear-gradient(145deg,#fff,#f8faff);box-shadow:0 8px 22px #14264b0b;padding:14px;display:grid;grid-template-columns:42px minmax(0,1fr) 14px;align-items:center;gap:10px;text-align:left;color:var(--navy);font:700 13px 'DM Sans',sans-serif;cursor:pointer;}
+.portal-menu-button:active{transform:scale(.98);background:#eef3ff;}
+.portal-menu-icon{width:42px;height:42px;border-radius:13px;background:#edf2ff;color:#315bd6;display:grid;place-items:center;font-size:20px;font-weight:800;}
+.portal-menu-label{line-height:1.25;overflow-wrap:anywhere;}
+.portal-menu-arrow{font-size:23px;color:#315bd6;justify-self:end;}
+#dashboard>.app-pages{flex:1 1 auto;min-height:0;height:100%;max-height:100%;overflow:hidden!important;}
+#dashboard>.app-pages[hidden],#dashboard>.portal-home-screen[hidden]{display:none!important;}
+#dashboard .app-page,#dashboard .app-page.active{height:100%!important;max-height:100%!important;min-height:0!important;overflow:hidden!important;display:none;flex-direction:column;}
+#dashboard .app-page.active{display:flex!important;}
+#dashboard .app-page-heading{flex:0 0 auto;display:flex;align-items:center;gap:10px;margin:0 0 9px!important;}
+#dashboard .app-page-heading h2{font-size:clamp(17px,3.5vw,22px);margin:0;}
+#dashboard .page-back{background:#fff;border:1px solid #dfe6f1;border-radius:10px;padding:8px 11px;font-size:11px;color:var(--navy);font-weight:800;}
+#dashboard .app-page>.dash-card,#dashboard .app-page>.admin-layout{flex:1 1 auto;min-height:0;max-height:100%!important;overflow:hidden!important;margin:0 0 6px!important;padding:clamp(10px,2vh,18px)!important;}
+#dashboard .app-page .admin-layout{display:flex;flex-direction:column;gap:8px;}
+#dashboard .app-page .admin-layout>.admin-main-card{flex:1 1 0;min-height:0;overflow:hidden!important;margin:0!important;}
+#dashboard .app-page .test-builder{min-height:0;}
+#dashboard .app-page .question-list{max-height:34vh;overflow:hidden;}
+#dashboard .app-page .item,#dashboard .app-page .approval-row{min-width:0;}
+@media(max-width:520px){
+ #dashboard{min-height:calc(100dvh - 46px)!important;height:calc(100dvh - 46px)!important;max-height:calc(100dvh - 46px)!important;padding:5px 0!important;}
+ .portal-home-title{margin:2px 0 14px;}
+ .portal-dashboard-menu{gap:9px;}
+ .portal-menu-button{min-height:clamp(76px,13vh,96px);grid-template-columns:36px minmax(0,1fr) 10px;gap:8px;padding:10px;border-radius:15px;font-size:11px;}
+ .portal-menu-icon{width:36px;height:36px;border-radius:11px;font-size:18px;}
+ #dashboard .app-page-heading{margin-bottom:7px!important;}
+ #dashboard .page-back{padding:7px 9px;font-size:10px;}
+}
