@@ -122,3 +122,115 @@ body{height:100%;height:100dvh;min-height:0;overflow:hidden;overscroll-behavior:
  .nav-item{padding:7px 8px;font-size:10px}
  .app-page-heading{margin-bottom:7px}
 }
+
+/* APP FIT LAYOUT v3: fixed portal pages without document scrolling */
+html,body{height:100%;height:100dvh;width:100%;overflow:hidden!important;overscroll-behavior:none!important}
+body{position:fixed;inset:0;display:flex;flex-direction:column;margin:0}
+.shell{height:100dvh;min-height:0;max-height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding:0 clamp(8px,2vw,20px)}
+.top{height:52px;min-height:52px;flex:0 0 52px}
+#app{flex:1 1 auto;min-height:0;height:auto;max-height:calc(100dvh - 52px);overflow:hidden!important;display:flex;flex-direction:column}
+#app>.intro-screen,#app>.welcome,#app>#dashboard{height:100%;min-height:0;max-height:100%;overflow:hidden!important}
+.intro-screen{min-height:0!important;height:100%;margin:0;padding:12px!important;border-radius:18px}
+.intro-logo{width:54px;height:54px;margin:0 auto 12px;font-size:28px}
+.intro-content h1{font-size:clamp(27px,6vw,48px);margin:8px 0 16px;letter-spacing:-1px}
+.intro-start{height:44px;min-width:165px}
+.welcome{min-height:0!important;height:100%;padding:7px 0!important;justify-content:center}
+.welcome h1{font-size:22px;margin:3px 0}
+.back-intro{padding:4px 0 7px}
+.auth-switcher{margin:7px auto 0!important;width:min(100%,540px)}
+.switch-tabs{margin-bottom:8px}
+.switch-tab{min-height:38px}
+.switch-tab .app-icon{width:34px;height:34px;flex-basis:34px}
+.auth-window{max-height:calc(100% - 48px);overflow:hidden}
+.auth-track{height:auto}
+.auth-track>.panel{min-height:0;max-height:100%;padding:10px!important;overflow:hidden}
+.panel-icon{width:32px;height:32px;margin-bottom:4px}
+.panel h2{font-size:15px;margin:3px 0}
+.panel .muted{font-size:9px;line-height:1.2;margin:0 0 5px}
+.panel form{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px}
+.panel label{font-size:9px;gap:2px}
+.panel input,.panel select{height:31px;min-height:31px;padding:4px 7px;font-size:11px}
+.panel form button{grid-column:1/-1;min-height:34px;padding:6px}
+.message{font-size:10px;margin-top:3px}
+.dashboard{flex:1 1 auto;min-height:0;height:100%;max-height:100%;padding:5px 0 0!important;overflow:hidden!important;display:flex;flex-direction:column}
+.dash-head{flex:0 0 auto;gap:8px;margin-bottom:4px}
+.dash-head h1{font-size:clamp(16px,3vw,22px);line-height:1.1}
+.dash-head .eyebrow{font-size:8px}
+.dash-head .logout{padding:7px 10px;font-size:10px}
+.app-navigation{flex:0 0 auto;position:relative!important;top:auto!important;display:flex;flex-wrap:wrap;gap:4px;padding:4px 0;margin:3px 0 5px;overflow:hidden!important}
+.nav-item{flex:1 1 auto;min-width:0;padding:6px 7px;font-size:9px;white-space:nowrap}
+.app-pages{flex:1 1 auto;min-height:0;height:100%;overflow:hidden!important}
+.app-page{height:100%;max-height:100%;min-height:0;overflow:hidden!important;display:none;flex-direction:column}
+.app-page.active{display:flex!important}
+.app-page-heading{flex:0 0 auto;margin:0 0 5px}
+.app-page-heading h2{font-size:16px}
+.page-back{padding:5px 8px;font-size:10px}
+.app-page>.dash-card,.app-page>.admin-layout{flex:1 1 auto;min-height:0;max-height:100%;margin:0 0 5px;padding:10px;overflow:hidden!important}
+.app-page .dash-grid{flex:0 0 auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:3px 0 6px}
+.app-page .tile{padding:8px;min-height:0;border-radius:10px}
+.app-page .tile b{font-size:18px;margin:3px 0}
+.app-page .tile span{font-size:9px;line-height:1.2}
+.app-page .dash-card h3{font-size:13px;margin:0 0 5px}
+.app-page .item{padding:6px 0;gap:6px;font-size:10px}
+.app-page .item p{font-size:9px;line-height:1.2;margin:2px 0}
+.app-page .item button{padding:6px 8px;font-size:9px}
+.app-page .admin-welcome{padding:10px;margin:0 0 6px;border-radius:12px}
+.app-page .admin-welcome h2{font-size:15px;margin:3px 0}
+.app-page .admin-welcome p{font-size:9px}
+.app-page .admin-avatar{width:32px;height:32px;font-size:16px}
+.app-page .admin-main-card{padding:9px;margin:0 0 5px;border-radius:12px}
+.app-page .section-heading{margin-bottom:5px}
+.app-page .section-heading h3{font-size:13px}
+.app-page .section-heading p{font-size:9px;line-height:1.2;margin:2px 0}
+.app-page .approval-row{padding:6px 0;gap:6px}
+.app-page .student-avatar{width:28px;height:28px;border-radius:8px;font-size:11px}
+.app-page .approval-info b{font-size:10px}
+.app-page .approval-info p{font-size:8px;line-height:1.1}
+.app-page .approve-btn{padding:6px 7px;font-size:9px}
+.app-page .test-builder{display:block!important}
+.app-page .builder-grid{grid-template-columns:1fr 1fr;gap:5px}
+.app-page .test-builder label{font-size:9px;gap:3px}
+.app-page .test-builder input,.app-page .test-builder select{height:30px;padding:4px 6px;font-size:10px}
+.app-page .test-builder textarea{min-height:40px;padding:5px;font-size:10px}
+.app-page .question-toolbar{margin:6px 0;padding-top:5px}
+.app-page .question-toolbar h4{font-size:11px}
+.app-page .question-toolbar p{font-size:8px;margin:1px 0}
+.app-page .add-question-btn{padding:6px;font-size:9px}
+.app-page .question-list{grid-template-columns:1fr 1fr;gap:5px}
+.app-page .question-card{padding:6px}
+.app-page .question-card-head{grid-template-columns:22px 1fr 20px;gap:4px}
+.app-page .question-number{width:20px;height:20px;font-size:8px}
+.app-page .option-grid{grid-template-columns:1fr 1fr;gap:4px;margin:4px 0}
+.app-page .option-field input,.app-page .correct-answer select{height:26px;font-size:9px;padding:3px}
+.app-page .builder-footer{margin-top:5px;padding-top:5px}
+.app-page .save-test-btn{height:32px;padding:0 9px;font-size:9px}
+.app-page .notice-item{padding:6px 0}
+.app-page .notice-item p{font-size:9px;line-height:1.25}
+.app-page .test-row{padding:6px 0;gap:5px}
+.app-page .test-row h4{font-size:10px;margin:2px 0}
+.app-page .test-row p{font-size:8px}
+.app-page .resource-counts>div{padding:8px}
+.app-page .resource-counts b{font-size:17px}
+.app-page .resource-counts span,.app-page .resource-note{font-size:9px}
+.app-page .whatsapp-config-note{font-size:9px;padding:6px;margin-bottom:5px}
+@media(max-width:520px){
+ .top{height:46px;min-height:46px;flex-basis:46px}
+ .shell{padding:0 7px}
+ #app{max-height:calc(100dvh - 46px)}
+ .panel form{grid-template-columns:1fr 1fr}
+ .panel label{min-width:0}
+ .app-navigation{gap:3px}
+ .nav-item{font-size:8px;padding:6px 4px}
+ .app-page .dash-grid{gap:4px}
+ .app-page .tile{padding:6px}
+ .app-page .admin-layout{display:block}
+}
+@media(max-height:650px){
+ .top{height:42px;min-height:42px;flex-basis:42px}
+ #app{max-height:calc(100dvh - 42px)}
+ .app-navigation{margin:1px 0 3px}
+ .app-page-heading{margin-bottom:3px}
+ .app-page .admin-main-card{padding:6px}
+ .panel form{gap:4px}
+ .panel input,.panel select{height:27px;min-height:27px}
+}
