@@ -517,3 +517,29 @@ body{margin:0!important;padding:0 0 28px!important}
  #dashboard .portal-dashboard-menu{grid-template-columns:1fr!important}
  #dashboard .portal-menu-button{min-height:82px!important}
 }
+
+
+/* CRITICAL VISIBILITY FIX v14
+   Earlier high-specificity app-shell display rules overrode .hidden.
+   This kept the login "Welcome" screen visible behind authenticated pages. */
+#app>.welcome.hidden,
+#app>.welcome[hidden],
+#app>.intro-screen.hidden,
+#app>.intro-screen[hidden],
+#app>#dashboard.hidden,
+#app>#dashboard[hidden],
+#app>.auth-switcher.hidden,
+#app>.auth-switcher[hidden],
+#dashboard>.portal-home-screen[hidden],
+#dashboard>.app-pages[hidden]{
+ display:none!important;
+}
+#app>.welcome:not(.hidden):not([hidden]),
+#app>.intro-screen:not(.hidden):not([hidden]),
+#app>#dashboard:not(.hidden):not([hidden]){
+ display:block!important;
+}
+#dashboard>.portal-home-screen:not([hidden]){display:flex!important}
+#dashboard>.app-pages:not([hidden]){display:block!important}
+#dashboard .app-page{display:none!important}
+#dashboard .app-page.active{display:block!important}
