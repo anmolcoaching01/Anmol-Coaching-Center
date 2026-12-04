@@ -63,3 +63,19 @@ body{background:linear-gradient(145deg,#f6f8ff,#edf1fb 55%,#f8faff);}
 button,a{ -webkit-tap-highlight-color:transparent }button{transition:transform .2s,box-shadow .2s}button:active{transform:scale(.98)}
 @keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes orbDrift{from{transform:translate(0,0) rotate(0)}to{transform:translate(-28px,22px) rotate(18deg)}}@keyframes pageEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes cardEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+
+/* Separate app-style pages and navigation */
+.app-navigation{display:flex;gap:8px;overflow-x:auto;padding:12px 2px;margin:18px 0 16px;scrollbar-width:thin;position:sticky;top:0;z-index:5;background:rgba(244,247,252,.94);backdrop-filter:blur(12px)}
+.nav-item{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:11px 15px;font:700 13px 'DM Sans',sans-serif;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.nav-item.active{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 7px 18px #14264b24}
+.nav-item:active{transform:scale(.97)}
+.app-page{display:none;animation:pageIn .28s ease both}
+.app-page.active{display:block}
+.app-page-heading{display:flex;align-items:center;gap:13px;margin:8px 0 16px}
+.app-page-heading h2{font-size:clamp(21px,3vw,28px);margin:0;letter-spacing:-.5px}
+.page-back{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:9px 13px;font-weight:700;cursor:pointer}
+.app-page .dash-card:first-of-type{margin-top:0}
+.app-page .admin-layout{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.app-navigation{margin:13px -2px 15px;padding:10px 2px}.nav-item{padding:10px 13px;font-size:12px}.app-page-heading{align-items:center}.page-back{padding:8px 10px}}
