@@ -136,3 +136,95 @@ body>main:not(.app-home) .contact-grid,body>main:not(.app-home) .content-grid,bo
  body{padding-bottom:0}
  body>main{padding-bottom:68px}
 }
+
+/* APP FIT LAYOUT v3: fixed viewport, compact page layouts */
+:root{--app-header:58px;--app-nav:66px}
+html,body{width:100%;height:100%;height:100dvh;overflow:hidden!important;overscroll-behavior:none!important}
+body{position:fixed;inset:0;display:flex;flex-direction:column;padding:0!important;margin:0}
+.topline{display:none!important}
+.site-header{height:var(--app-header);min-height:var(--app-header);flex:0 0 var(--app-header);position:relative;top:auto}
+.site-header .nav-wrap{height:var(--app-header);min-height:var(--app-header)}
+.menu-btn,.nav-links,.nav-cta{display:none!important}
+body>main{height:calc(100dvh - var(--app-header) - var(--app-nav) - env(safe-area-inset-bottom));min-height:0;max-height:none;flex:1 1 auto;overflow:hidden!important;padding:0!important;display:flex;flex-direction:column}
+.footer{display:none!important}
+.app-bottom-nav{height:var(--app-nav);min-height:var(--app-nav);flex:0 0 var(--app-nav);position:relative!important;inset:auto!important;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:3px;overflow:hidden;background:#fff;border-top:1px solid #e4e9f3;box-shadow:0 -5px 22px #15264b10}
+.app-bottom-nav a{min-width:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;padding:3px 1px;font-size:10px;line-height:1.1;white-space:nowrap}
+.app-bottom-nav .nav-ico svg{width:20px;height:20px}
+.page-hero{flex:0 0 auto;padding:clamp(8px,1.3vh,14px) 0!important}
+.page-hero .eyebrow{font-size:9px}
+.page-hero h1{font-size:clamp(20px,4vw,29px)!important;line-height:1.1;margin:4px 0!important}
+.page-hero p{font-size:11px!important;line-height:1.3;margin:4px 0 0!important}
+.section{flex:1 1 auto;min-height:0;overflow:hidden!important;padding:clamp(7px,1.3vh,14px) 0!important}
+.section>.container{height:100%;min-height:0;max-height:100%;overflow:hidden!important;display:flex;flex-direction:column;justify-content:center}
+.content-grid{flex:1 1 auto;min-height:0;max-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}
+.fee-tabs{flex:0 0 auto;display:flex;gap:8px;margin:0 0 8px}
+.fee-tab{min-height:37px;padding:7px 12px;font-size:11px}
+.fee-panel{min-height:0;max-height:100%;padding:clamp(10px,1.5vh,16px)!important;overflow:hidden}
+.fee-panel h2{font-size:18px;margin:3px 0 5px}
+.fee-panel .muted{font-size:11px;line-height:1.3;margin:3px 0 7px}
+.fee-panel .field{margin:0 0 7px}
+.fee-panel label{font-size:11px}
+.fee-panel input,.fee-panel select{height:36px;padding:7px 10px;font-size:12px}
+.fee-panel .price-strip{margin:7px 0;padding:8px 10px}
+.fee-panel .hint{font-size:10px;line-height:1.3;padding:7px 9px;margin-top:6px}
+.fee-panel .btn{min-height:36px;margin-top:8px!important;padding:8px 12px}
+.qr-card img{width:auto;max-width:min(100%,190px);height:clamp(110px,23vh,190px);object-fit:contain}
+.qr-card .price{font-size:25px;margin:4px 0}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:9px;flex:0 0 auto}
+.step{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:13px}
+.step-num{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;font-size:11px}
+.step h3{font-size:12px;margin:0 0 3px}
+.step p{font-size:10px;line-height:1.35;margin:0}
+.notice{font-size:10px;line-height:1.35;padding:9px 11px;margin-top:8px}
+.section .container>div[style*="text-align:center"]{margin-top:8px!important}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-height:100%;overflow:hidden}
+.contact-card{padding:clamp(12px,2vh,20px);min-height:0}
+.contact-card h3{font-size:15px;margin:7px 0 4px}
+.contact-card p{font-size:11px;line-height:1.4;margin:4px 0 10px}
+.contact-card .btn,.contact-card .btn-outline{min-height:36px;padding:8px 11px;font-size:11px}
+.app-home{height:100%;min-height:0;overflow:hidden}
+.app-welcome{height:100%;min-height:0;overflow:hidden;padding:8px 0!important}
+.app-welcome-copy{margin:0 0 12px!important}
+.app-welcome-copy p{display:none}
+.app-welcome-copy h1{font-size:clamp(23px,5vw,36px);line-height:1.08;margin:5px 0}
+.app-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.app-tile{min-height:clamp(72px,12vh,94px);padding:10px;gap:8px}
+.app-tile small{font-size:10px}
+.app-footer-note{display:none!important}
+@media(max-width:600px){
+ :root{--app-header:54px;--app-nav:62px}
+ .brand{font-size:13px}
+ .brand-mark{width:36px;height:36px}
+ .app-bottom-nav a{font-size:9px}
+ .app-bottom-nav .nav-ico svg{width:19px;height:19px}
+ .page-hero .container,.section>.container{width:calc(100% - 20px)}
+ .page-hero p{max-width:100%}
+ .content-grid{grid-template-columns:minmax(0,1fr);display:block;position:relative}
+ .fee-panel{display:none!important}
+ .fee-panel.active{display:block!important;height:100%;max-height:100%}
+ .fee-panel .field{margin-bottom:6px}
+ .fee-panel input,.fee-panel select{height:34px}
+ .qr-card img{height:clamp(105px,20vh,160px)}
+ .steps{gap:7px}
+ .step{padding:8px;gap:7px}
+ .step p{font-size:9px}
+ .notice{font-size:9px}
+ .contact-card{padding:10px}
+ .contact-card .feature-icon svg{width:21px;height:21px}
+ .contact-card h3{font-size:13px}
+ .contact-card p{font-size:10px}
+ .app-tile{min-height:clamp(68px,11vh,86px);padding:8px}
+ .app-tile b{font-size:11px}
+ .app-icon{width:38px;height:38px;flex-basis:38px}
+}
+@media(max-height:650px){
+ :root{--app-header:48px;--app-nav:56px}
+ .page-hero{padding:5px 0!important}
+ .section{padding:5px 0!important}
+ .page-hero p{display:none}
+ .fee-panel{padding:8px!important}
+ .fee-panel input,.fee-panel select{height:31px}
+ .steps{gap:5px}
+ .step{padding:6px}
+ .notice{margin-top:5px;padding:6px}
+}
