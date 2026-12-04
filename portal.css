@@ -585,3 +585,25 @@ body{margin:0!important;padding:0 0 28px!important}
  #dashboard #testForm .builder-footer{flex-direction:row!important;align-items:center!important}
  #dashboard #testForm .save-test-btn{width:auto!important}
 }
+
+
+/* FINAL PORTAL TYPE + QUESTION HIERARCHY v16 */
+#dashboard{font-family:'DM Sans','Hind',sans-serif!important}
+#dashboard .portal-home-title h2{font-size:clamp(25px,5vw,32px)!important;line-height:1.15!important;letter-spacing:-.7px!important}
+#dashboard .portal-home-title>span{font-size:11px!important;letter-spacing:1.6px!important}
+#dashboard .portal-menu-label{font-size:14px!important;line-height:1.35!important}
+#dashboard .portal-menu-icon{box-shadow:inset 0 0 0 1px rgba(49,87,213,.08)!important}
+#dashboard #testForm .section-heading h3{font-size:clamp(21px,4vw,25px)!important;font-weight:800!important}
+#dashboard #testForm .section-heading p{font-size:14px!important;color:#687791!important}
+#dashboard #testForm .question-toolbar h4{font-size:19px!important;font-weight:800!important}
+#dashboard #testForm .question-toolbar p{font-size:13px!important;color:#71809a!important}
+#dashboard #testForm .question-card{margin:0!important}
+#dashboard #testForm .question-number{font-size:13px!important;padding:7px 11px!important;letter-spacing:.1px!important}
+#dashboard #testForm .question-field-label{font-size:14px!important;margin:4px 0 8px!important}
+#dashboard #testForm .question-prompt textarea{font:15px/1.55 'DM Sans','Hind',sans-serif!important;min-height:112px!important}
+#dashboard #testForm .option-field span{font-size:13px!important}
+#dashboard #testForm .option-field input{font:15px 'DM Sans','Hind',sans-serif!important}
+#dashboard #testForm .correct-answer{font-size:14px!important;font-weight:700!important}
+#dashboard #testForm .builder-footer b{font-size:15px!important}
+#dashboard #testForm .builder-footer span{font-size:13px!important;color:#71809a!important}
+#dashboard #testForm .remove-question{display:grid!important;place-items:center!important;background:#fff1f1!important;color:#c43d4a!important;border:1px solid #f2d4d7!important}
