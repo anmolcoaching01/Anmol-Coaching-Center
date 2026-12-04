@@ -365,3 +365,42 @@ html,body{overflow-x:hidden!important;overflow-y:auto!important;touch-action:pan
  #dashboard .portal-menu-button{min-height:90px!important;font-size:13px!important}
 }
 @media(max-width:380px){#dashboard .app-page.active .option-grid{grid-template-columns:1fr!important}#dashboard .app-page.active>.dash-card,#dashboard .app-page.active>.admin-layout{padding:13px!important}}
+
+
+/* FINAL MOBILE DOCUMENT SCROLL + READABLE CONTROLS v10 */
+html,body{height:auto!important;min-height:100%!important;max-height:none!important;width:100%!important;overflow-x:hidden!important;overflow-y:auto!important;position:static!important;inset:auto!important;display:block!important;overscroll-behavior-y:auto!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important}
+body{margin:0!important;padding:0 0 28px!important}
+.shell{display:block!important;height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important;width:100%!important;padding:0 12px 24px!important;margin:0 auto!important}
+.top{position:relative!important;top:auto!important;flex:none!important;height:58px!important;min-height:58px!important}
+#app{display:block!important;flex:none!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;width:100%!important}
+#app>.welcome,#app>#dashboard{display:block!important;height:auto!important;min-height:calc(100dvh - 75px)!important;max-height:none!important;overflow:visible!important}
+#dashboard{display:block!important;height:auto!important;min-height:calc(100dvh - 75px)!important;max-height:none!important;overflow:visible!important;padding:10px 0 34px!important;touch-action:pan-y!important}
+#dashboard>.dash-head{position:relative!important;top:auto!important}
+#dashboard>.portal-home-screen{display:flex!important;height:auto!important;min-height:calc(100dvh - 120px)!important;max-height:none!important;overflow:visible!important;padding:12px 0 24px!important}
+#dashboard>.app-pages{display:block!important;flex:none!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+#dashboard .app-page,#dashboard .app-page.active{display:none;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;flex:none!important;touch-action:pan-y!important}
+#dashboard .app-page.active{display:block!important;padding:0 0 32px!important}
+#dashboard .app-page-heading{position:sticky;top:0;z-index:5;background:#f4f7ff;padding:8px 0!important}
+#dashboard .app-page.active>.dash-card,#dashboard .app-page.active>.admin-layout,#dashboard .app-page.active .admin-main-card{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;flex:none!important;margin:0 0 14px!important}
+#dashboard .app-page.active .admin-layout{display:flex!important;flex-direction:column!important;gap:14px!important}
+#dashboard .app-page.active .test-builder,#dashboard .app-page.active .builder-grid,#dashboard .app-page.active .question-list,#dashboard .app-page.active .question-card{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+#dashboard .app-page.active .question-list{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+@media(max-width:600px){
+ #dashboard .app-page.active>.dash-card,#dashboard .app-page.active>.admin-layout,#dashboard .app-page.active .admin-main-card{padding:17px!important;border-radius:17px!important}
+ #dashboard .app-page.active .section-heading h3,#dashboard .app-page.active .creator-card h3{font-size:20px!important;line-height:1.35!important}
+ #dashboard .app-page.active .section-heading p{font-size:14px!important;line-height:1.5!important}
+ #dashboard .app-page.active .test-builder label{font-size:14px!important;line-height:1.4!important;gap:7px!important}
+ #dashboard .app-page.active .test-builder input,#dashboard .app-page.active .test-builder select{height:50px!important;min-height:50px!important;font-size:16px!important;padding:11px 12px!important}
+ #dashboard .app-page.active .test-builder textarea{min-height:90px!important;font-size:16px!important;padding:12px!important}
+ #dashboard .app-page.active .builder-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ #dashboard .app-page.active .option-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ #dashboard .app-page.active .option-field input,#dashboard .app-page.active .correct-answer select{height:48px!important;min-height:48px!important;font-size:16px!important}
+ #dashboard .app-page.active .question-toolbar h4{font-size:18px!important}
+ #dashboard .app-page.active .question-toolbar p{font-size:13px!important}
+ #dashboard .app-page.active .add-question-btn,#dashboard .app-page.active .save-test-btn{min-height:48px!important;font-size:14px!important}
+ #dashboard .app-page.active .builder-footer{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important}
+ #dashboard .app-page.active .save-test-btn{width:100%!important}
+}
+/* Drawn vector icon treatment for consistent real interface icons */
+.portal-menu-icon{display:grid!important;place-items:center!important}
+.portal-menu-icon .real-icon{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
