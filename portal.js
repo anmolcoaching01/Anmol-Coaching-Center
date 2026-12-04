@@ -93,7 +93,7 @@ async function renderAdmin(user){
       const missing=recipients.length-valid.length;
       $("waRecipients").innerHTML=(valid.map(st=>{
         const phone=String(st.mobile).replace(/\D/g,"");
-        const personalized=body.replace(/\bStudent\b/g,st.name||"Student");
+        const personalized=body.replace(/\bStudent\b/g,st.name||"Student")+"\n\nANMOL Learning Platform: https://anmolcoaching01.github.io/Anmol-Coaching-Center/portal.html";
         return '<div class="item"><div><b>'+escapeHtml(st.name||"Student")+'</b><p>'+escapeHtml(st.className||"")+' · '+escapeHtml(st.mobile||"")+'</p></div><a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/91'+phone+'?text='+encodeURIComponent(personalized)+'">Open WhatsApp</a></div>';
       }).join("")||"<p>No approved students with valid 10-digit mobile numbers found for this selection.</p>")+(missing?'<p class="resource-note">'+missing+' student(s) skipped because a valid 10-digit mobile number is missing.</p>':"");
     };
