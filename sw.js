@@ -1,4 +1,4 @@
-const CACHE_NAME="anmol-shell-v3";
+const CACHE_NAME="anmol-shell-v4";
 const APP_SHELL=["./","./index.html","./fees.html","./guide.html","./contact.html","./portal.html","./portal.js","./style.css","./portal.css","./app.js","./app-icon.svg","./manifest.webmanifest"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
