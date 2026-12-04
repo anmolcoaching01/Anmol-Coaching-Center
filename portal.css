@@ -79,3 +79,9 @@ button,a{ -webkit-tap-highlight-color:transparent }button{transition:transform .
 .app-page .admin-layout{display:block}
 @keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.app-navigation{margin:13px -2px 15px;padding:10px 2px}.nav-item{padding:10px 13px;font-size:12px}.app-page-heading{align-items:center}.page-back{padding:8px 10px}}
+
+/* Genuine consistent SVG icons */
+.real-icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.panel-icon svg,.switch-tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.tile .real-icon{display:block;margin-bottom:7px}
+.stat-icon svg,.creator-mark svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
