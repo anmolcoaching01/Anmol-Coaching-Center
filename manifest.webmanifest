@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "ANMOL Learning Platform",
+  "short_name": "ANMOL",
+  "description": "Anmol Coaching Center student learning and support platform",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f7fc",
+  "theme_color": "#3157d5",
+  "icons": [
+    {"src":"app-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
