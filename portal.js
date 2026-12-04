@@ -41,7 +41,7 @@ function mountPageNavigation(items,initial="Overview"){
  items.filter(item=>item.name!=="Overview").forEach(item=>{
   const page=document.createElement("section");page.className="app-page";page.dataset.page=item.name;
   const head=document.createElement("div");head.className="app-page-heading";
-  head.innerHTML='<button type="button" class="page-back">← Dashboard</button><h2>'+escapeHtml(item.name)+'</h2>';
+  head.innerHTML='<div class="page-heading-top"><button type="button" class="page-back">Dashboard</button><span>ADMIN WORKSPACE</span></div><h2>'+escapeHtml(item.name)+'</h2>';
   page.appendChild(head);
   (item.nodes||[]).filter(Boolean).forEach(node=>page.appendChild(node));
   pages.appendChild(page);
