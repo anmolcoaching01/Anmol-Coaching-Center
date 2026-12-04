@@ -111,7 +111,7 @@ async function renderStudent(user,data){
  async function submit(auto){if(finished)return;finished=true;if(clock)clearInterval(clock);const answers=qs.map((q,i)=>{const v=form.querySelector('input[name="answer'+i+'"]:checked');return v?Number(v.value):-1;});try{await saving;await setDoc(attemptRef,{answers,submittedAt:serverTimestamp(),autoSubmitted:auto,status:"submitted"},{merge:true});done.add(id);alert(auto?"Time over. Test automatically submitted.":"Test successfully submitted.");home();}catch(err){finished=false;alert("Submit nahi hua: "+err.message);}}
  form.addEventListener("change",ev=>{if(ev.target.matches('input[type="radio"]')){const i=Number(ev.target.name.replace("answer","")),v=Number(ev.target.value);attempt.answers[i]=v;saving=saving.then(()=>setDoc(attemptRef,{answers:attempt.answers},{merge:true})).catch(err=>alert("Answer save nahi hua: "+err.message));}});
  form.onsubmit=ev=>{ev.preventDefault();if(Date.now()>=hardEnd)submit(true);else if(confirm("Kya aap test submit karna chahte hain?"))submit(false);};
- const tick=()=>{const left=Math.ceil((hardEnd-Date.now())/1000),el=$("studentTestTimer");if(el)el.textContent=fmt(left);if(left<=0)submit(true);};
+ const tick=()=>{const personalLeft=Math.ceil((personalEnd-Date.now())/1000),el=$("studentTestTimer");if(el)el.textContent=fmt(personalLeft);if(Date.now()>=hardEnd)submit(true);};
  tick();clock=setInterval(tick,1000);
  window.onbeforeunload=ev=>{if(!finished){ev.preventDefault();ev.returnValue="Test abhi chal raha hai.";}};
 }
