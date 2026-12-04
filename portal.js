@@ -140,8 +140,8 @@ async function renderAdmin(user){
             <label>Class<select id="testClass" required><option value="">Select class</option><option value="All Classes">All Classes</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></label>
             <label>Subject<input id="testSubject" required placeholder="e.g. Mathematics"></label>
             <label>Duration (minutes)<input id="testDuration" type="number" min="1" max="30" value="30" required></label>
-            <label>Live start time<input id="testLiveFrom" type="datetime-local" required></label>
-            <label>Live end time<input id="testLiveUntil" type="datetime-local" required></label>
+            <label>Live start time<input id="testLiveFrom" type="datetime-local"></label>
+            <label>Live end time<input id="testLiveUntil" type="datetime-local"></label>
             <label class="publish-field">Publish setting<select id="testPublish"><option value="draft">Save as draft</option><option value="now">Publish now</option></select></label>
           </div>
           <div class="question-toolbar"><div><h4>Questions <span id="questionCount">1</span></h4><p>Add question, four options and select the correct answer.</p></div><button type="button" class="add-question-btn" id="addQuestionBtn">＋ Add question</button></div>
@@ -203,10 +203,10 @@ async function renderAdmin(user){
       if(!questions.length||questions.some(q=>!q.question||q.options.length!==4||q.options.some(x=>!x)))throw new Error("Har question aur uske chaaron options bharein.");
       if(questions.some(q=>new Set(q.options).size!==4))throw new Error("Ek question ke chaaron options alag-alag hone chahiye.");
       btn.disabled=true;btn.textContent="Saving…";
-      const mode=$("testPublish").value,liveFrom=new Date($("testLiveFrom").value),liveUntil=new Date($("testLiveUntil").value);
-      if(!Number.isFinite(liveFrom.getTime())||!Number.isFinite(liveUntil.getTime())||liveUntil<=liveFrom)throw new Error("Live start aur end time sahi bharein.");
-      if(liveUntil-liveFrom>24*60*60*1000)throw new Error("Ek test ka Live schedule 24 ghante se zyada nahi ho sakta.");
-      const testRef=doc(collection(db,"tests"));const answerKey=questions.map(q=>q.correctAnswer);const safeQuestions=questions.map(({correctAnswer,...q})=>q);await setDoc(testRef,{title:$("testTitle").value.trim(),className:$("testClass").value==="All Classes"?"":$("testClass").value,subject:$("testSubject").value.trim(),duration:Math.min(30,Number($("testDuration").value)),status:mode==="now"?"published":"draft",publishAt:liveFrom,liveFrom,liveUntil,questions:safeQuestions,questionCount:questions.length,totalMarks:questions.length,createdBy:user.uid,createdAt:serverTimestamp()});await setDoc(doc(db,"testKeys",testRef.id),{answerKey,createdBy:user.uid});
+      const mode=$("testPublish").value,liveFromValue=$("testLiveFrom").value,liveUntilValue=$("testLiveUntil").value,liveFrom=liveFromValue?new Date(liveFromValue):null,liveUntil=liveUntilValue?new Date(liveUntilValue):null;
+      if(mode==="now"&&(!liveFrom||!liveUntil||!Number.isFinite(liveFrom.getTime())||!Number.isFinite(liveUntil.getTime())||liveUntil<=liveFrom))throw new Error("Publish karne ke liye Live start aur end time sahi bharein.");
+      if(mode==="now"&&liveUntil-liveFrom>24*60*60*1000)throw new Error("Ek test ka Live schedule 24 ghante se zyada nahi ho sakta.");
+      const testRef=doc(collection(db,"tests"));const answerKey=questions.map(q=>q.correctAnswer);const safeQuestions=questions.map(({correctAnswer,...q})=>q);await setDoc(testRef,{title:$("testTitle").value.trim(),className:$("testClass").value==="All Classes"?"":$("testClass").value,subject:$("testSubject").value.trim(),duration:Math.min(30,Number($("testDuration").value)),status:mode==="now"?"published":"draft",publishAt:mode==="now"?liveFrom:null,liveFrom:mode==="now"?liveFrom:null,liveUntil:mode==="now"?liveUntil:null,questions:safeQuestions,questionCount:questions.length,totalMarks:questions.length,createdBy:user.uid,createdAt:serverTimestamp()});await setDoc(doc(db,"testKeys",testRef.id),{answerKey,createdBy:user.uid});
       message("testMessage",mode==="now"?"MCQ test publish ho gaya.":"MCQ test draft ke roop mein save ho gaya.","success");
       await renderAdmin(user);
     }catch(err){message("testMessage",err.message||"Test save nahi ho paya.","error");btn.disabled=false;btn.textContent="Save test ";}
