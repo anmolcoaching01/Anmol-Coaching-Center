@@ -29,7 +29,7 @@ let swipeStartX=0;authWindow.addEventListener("touchstart",e=>{swipeStartX=e.cha
 function message(id,text,type=""){const el=$(id);el.textContent=text;el.className="message "+type}
 function setBusy(button,busy,label){button.disabled=busy;if(busy)button.dataset.old=button.textContent;button.textContent=busy?label:(button.dataset.old||button.textContent)}
 function requireConfig(){}
-function showDashboard(html){$("introScreen").classList.add("hidden");loginScreen.classList.add("hidden");$("authSwitcher").classList.add("hidden");$("dashboard").classList.remove("hidden");$("dashboard").innerHTML=html;window.scrollTo({top:0,behavior:"smooth"});}
+function showDashboard(html){const intro=$("introScreen");if(intro)intro.classList.add("hidden");if(loginScreen)loginScreen.classList.add("hidden");const switcher=$("authSwitcher");if(switcher)switcher.classList.add("hidden");const dashboard=$("dashboard");if(dashboard){dashboard.classList.remove("hidden");dashboard.innerHTML=html;}window.scrollTo({top:0,behavior:"smooth"});}
 function shell(title,subtitle,body){return `<div class="dash-head"><div><div class="eyebrow">ANMOL LEARNING PLATFORM</div><h1>${title}</h1></div><button class="logout" id="logoutBtn">Sign out</button></div>${body}`;}
 
 function mountPageNavigation(items,initial="Overview"){
