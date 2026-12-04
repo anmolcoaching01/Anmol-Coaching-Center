@@ -41,7 +41,8 @@ service cloud.firestore {
     && request.resource.data.startedAt == request.time
     && request.resource.data.answers is list
     && request.resource.data.keys().hasOnly(["studentId","studentName","className","testId","testTitle","answers","status","startedAt","createdAt"]);
-   allow read: if isAdmin() || (isApprovedStudent() && resource.data.studentId == request.auth.uid);
+   allow get: if isAdmin() || (isApprovedStudent() && (resource == null || resource.data.studentId == request.auth.uid));
+   allow list: if isAdmin() || (isApprovedStudent() && resource.data.studentId == request.auth.uid);
    allow update: if isAdmin() || (
     attemptOwner()
     && resource.data.status == "inProgress"
