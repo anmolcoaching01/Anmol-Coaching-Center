@@ -30,8 +30,8 @@
 .switch-indicator{position:absolute;z-index:1;top:5px;left:5px;bottom:5px;width:calc(50% - 7.5px);border-radius:12px;background:linear-gradient(120deg,#315bd6,#5279eb);box-shadow:0 5px 14px #315bd638;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .switch-tabs.admin-active .switch-indicator{transform:translateX(calc(100% + 5px));background:linear-gradient(120deg,#14264b,#30466f)}
 .auth-window{display:block;width:100%;overflow:hidden;border-radius:22px;touch-action:pan-y}
-.auth-track{display:grid;grid-template-columns:100% 100%;width:100%;transform:translateX(0);transition:transform .5s cubic-bezier(.22,.75,.25,1);will-change:transform}
-.auth-track.admin-active{transform:translateX(-100%)}
-.auth-track>.panel{width:100%;min-width:0;min-height:100%;margin:0;border-radius:22px}
+.auth-track{display:flex;flex-flow:row nowrap;align-items:stretch;width:200%;transform:translateX(0);transition:transform .5s cubic-bezier(.22,.75,.25,1);will-change:transform}
+.auth-track.admin-active{transform:translateX(-50%)}
+.auth-track>.panel{display:block;flex:0 0 50%;width:50%;min-width:50%;max-width:50%;min-height:100%;margin:0;border-radius:22px}
 @media(max-width:760px){.auth-switcher{margin-top:24px}.auth-track>.panel{padding:22px}.switch-tab{font-size:12px;min-height:45px}}
 @media(prefers-reduced-motion:reduce){.auth-track,.switch-indicator{transition:none}}
