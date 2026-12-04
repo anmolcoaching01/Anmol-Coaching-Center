@@ -74,8 +74,7 @@ function mountPageNavigation(items,initial="Overview"){
   else if(iconKey.includes("profile")||iconKey.includes("account"))iconName="profile";
   icon.innerHTML='<svg class="real-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+iconSvg[iconName]+'</svg>';
   const label=document.createElement("span");label.className="portal-menu-label";label.textContent=item.label||item.name;
-  const arrow=document.createElement("span");arrow.className="portal-menu-arrow";arrow.textContent="›";
-  b.append(icon,label,arrow);b.onclick=()=>activate(item.name);menu.appendChild(b);
+  b.append(icon,label);b.onclick=()=>activate(item.name);menu.appendChild(b);
 
   head.querySelector(".page-back").onclick=showHome;
  });
