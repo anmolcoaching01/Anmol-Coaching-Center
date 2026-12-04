@@ -258,3 +258,39 @@ body>main{height:auto!important;min-height:calc(100dvh - 122px);max-height:none!
  .app-shortcuts{grid-template-columns:1fr 1fr}
 }
 @media(max-width:380px){.contact-grid{grid-template-columns:1fr}.step p{font-size:10px}}
+
+
+/* ANMOL HOME VISUAL POLISH v16 */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Hind:wght@400;500;600;700&display=swap');
+body{font-family:'DM Sans','Hind',sans-serif}
+.app-home{min-height:calc(100svh - 72px);background:radial-gradient(ellipse at 85% 10%,rgba(255,205,126,.23),transparent 32%),radial-gradient(ellipse at 10% 70%,rgba(84,128,235,.12),transparent 35%),linear-gradient(145deg,#f3f6ff 0%,#fbfcff 55%,#f3f7ff 100%)}
+.app-welcome{padding:clamp(32px,6vw,76px) 0 54px}
+.app-welcome-copy{max-width:760px;margin-bottom:36px}
+.app-welcome-copy .eyebrow{display:inline-flex;padding:8px 13px;border-radius:999px;background:#e7edff;color:#3157c9;font-size:11px;font-weight:800;letter-spacing:1.5px}
+.app-welcome-copy h1{font-size:clamp(32px,6vw,54px);line-height:1.12;letter-spacing:-1.6px;font-weight:800;color:#182747;margin:18px 0 13px}
+.app-welcome-copy h1 span{color:#3157d5}
+.app-welcome-copy p{font:16px/1.75 'Hind',sans-serif;color:#62708a}
+.app-shortcuts{max-width:900px;gap:18px}
+.app-tile{position:relative;min-height:124px;padding:22px;border-radius:22px;border:1px solid #e3e9f5;background:rgba(255,255,255,.94);box-shadow:0 12px 32px rgba(31,53,99,.07);gap:17px}
+.app-tile:focus-visible{outline:3px solid #91aaff;outline-offset:3px}
+.app-tile .app-icon{width:58px;height:58px;flex:0 0 58px;border-radius:18px;display:grid;place-items:center;background:#edf2ff;color:#3157d5}
+.app-tile .app-icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.app-tile b{font-size:17px;font-weight:800;letter-spacing:-.2px}
+.app-tile small{font:14px/1.5 'Hind',sans-serif;color:#71809a}
+.app-tile i{font-size:22px}
+.app-tile.tile-primary{background:linear-gradient(130deg,#172e69,#315bd7);box-shadow:0 15px 34px rgba(49,87,213,.22)}
+.app-tile:not(.tile-primary):hover{transform:translateY(-3px);border-color:#cbd7f5}
+.app-footer-note{font:13px 'Hind',sans-serif;color:#78859b}
+@media(max-width:760px){
+ body:has(.app-home){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ .app-welcome{padding:32px 0 34px}
+ .app-welcome-copy{text-align:left;margin:0 0 24px}
+ .app-welcome-copy h1{font-size:clamp(30px,8vw,39px);letter-spacing:-.9px}
+ .app-welcome-copy p{font-size:15px}
+ .app-shortcuts{grid-template-columns:1fr;gap:12px}
+ .app-tile{min-height:88px;padding:15px 16px;border-radius:17px;gap:13px}
+ .app-tile .app-icon{width:48px;height:48px;flex-basis:48px;border-radius:14px}
+ .app-tile .app-icon svg{width:24px;height:24px}
+ .app-tile b{font-size:15px}
+ .app-tile small{font-size:13px}
+}
