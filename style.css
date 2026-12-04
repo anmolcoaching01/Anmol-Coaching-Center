@@ -86,3 +86,12 @@ body:has(.app-home) .app-footer-note{margin-top:14px}
  body:has(.app-home) .app-tile b{font-size:12px}
  body:has(.app-home) .app-tile small{font-size:10px}
 }
+
+/* Consistent genuine SVG icon system */
+.app-icon,.nav-ico,.feature-icon,.panel-icon,.stat-icon,.creator-mark{display:inline-flex;align-items:center;justify-content:center}
+.app-icon svg,.nav-ico svg,.feature-icon svg,.panel-icon svg,.stat-icon svg,.creator-mark svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.app-icon{width:54px;height:54px;flex:0 0 54px;border-radius:17px;background:#edf2ff;color:#3157d5}
+.app-tile.tile-primary .app-icon{background:#ffffff20;color:#fff}
+.nav-ico svg{width:21px;height:21px}
+.feature-icon svg{width:25px;height:25px}
+@media(max-width:560px){.app-icon{width:43px;height:43px;flex-basis:43px;border-radius:13px}.nav-ico svg{width:20px;height:20px}}
