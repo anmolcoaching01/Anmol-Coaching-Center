@@ -19,9 +19,8 @@ const db = getFirestore(app);
 const analytics = typeof window !== "undefined" ? getAnalytics(app) : null;
 const $ = id => document.getElementById(id);
 const yearEl=$("year"); if(yearEl) yearEl.textContent = new Date().getFullYear();
-const introScreen=$("introScreen"), loginScreen=document.querySelector(".welcome");
-$("enterPortalBtn").addEventListener("click",()=>{introScreen.classList.add("hidden");loginScreen.classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});});
-$("backIntroBtn").addEventListener("click",()=>{loginScreen.classList.add("hidden");introScreen.classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});});
+const loginScreen=document.querySelector(".welcome");
+if(loginScreen)loginScreen.classList.remove("hidden");
 const studentForm=$("studentForm"), adminForm=$("adminForm");
 const authTrack=$("authTrack"), switchTabs=document.querySelector(".switch-tabs"), studentTab=$("studentTab"), adminTab=$("adminTab"), authWindow=document.querySelector(".auth-window");
 function setLoginMode(mode){const admin=mode==="admin";authTrack.classList.toggle("admin-active",admin);switchTabs.classList.toggle("admin-active",admin);studentTab.classList.toggle("active",!admin);adminTab.classList.toggle("active",admin);studentTab.setAttribute("aria-selected",String(!admin));adminTab.setAttribute("aria-selected",String(admin));}
