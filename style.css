@@ -294,3 +294,11 @@ body{font-family:'DM Sans','Hind',sans-serif}
  .app-tile b{font-size:15px}
  .app-tile small{font-size:13px}
 }
+
+
+/* GLOBAL NO-ARROW BUTTON POLICY v18 */
+.app-tile i{display:none!important}
+.app-tile{grid-template-columns:54px minmax(0,1fr)!important}
+.app-tile>span:nth-child(2){min-width:0!important}
+.app-tile b,.app-tile small{overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}
+.nav-cta{white-space:normal!important}
