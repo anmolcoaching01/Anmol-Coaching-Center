@@ -297,7 +297,7 @@ body{position:static!important;inset:auto!important;display:block!important;marg
 
 
 /* SCROLL ENABLED / PINCH ZOOM DISABLED v6 */
-html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;touch-action:pan-y pinch-zoom!important}
+html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;touch-action:pan-y!important}
 body{position:static!important;display:block!important}
 .shell{height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important}
 #app{height:auto!important;min-height:calc(100dvh - 52px)!important;max-height:none!important;overflow:visible!important}
