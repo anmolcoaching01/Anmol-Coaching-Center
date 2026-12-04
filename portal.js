@@ -23,9 +23,9 @@ const loginScreen=document.querySelector(".welcome");
 if(loginScreen)loginScreen.classList.remove("hidden");
 const studentForm=$("studentForm"), adminForm=$("adminForm");
 const authTrack=$("authTrack"), switchTabs=document.querySelector(".switch-tabs"), studentTab=$("studentTab"), adminTab=$("adminTab"), authWindow=document.querySelector(".auth-window");
-function setLoginMode(mode){const admin=mode==="admin";authTrack.classList.toggle("admin-active",admin);switchTabs.classList.toggle("admin-active",admin);studentTab.classList.toggle("active",!admin);adminTab.classList.toggle("active",admin);studentTab.setAttribute("aria-selected",String(!admin));adminTab.setAttribute("aria-selected",String(admin));}
-studentTab.addEventListener("click",()=>setLoginMode("student"));adminTab.addEventListener("click",()=>setLoginMode("admin"));
-let swipeStartX=0;authWindow.addEventListener("touchstart",e=>{swipeStartX=e.changedTouches[0].clientX;},{passive:true});authWindow.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-swipeStartX;if(Math.abs(dx)>55)setLoginMode(dx<0?"admin":"student");},{passive:true});
+function setLoginMode(mode){const admin=mode==="admin";authTrack?.classList.toggle("admin-active",admin);switchTabs?.classList.toggle("admin-active",admin);studentTab?.classList.toggle("active",!admin);adminTab?.classList.toggle("active",admin);studentTab?.setAttribute("aria-selected",String(!admin));adminTab?.setAttribute("aria-selected",String(admin));}
+studentTab?.addEventListener("click",()=>setLoginMode("student"));adminTab?.addEventListener("click",()=>setLoginMode("admin"));
+let swipeStartX=0;authWindow?.addEventListener("touchstart",e=>{swipeStartX=e.changedTouches[0].clientX;},{passive:true});authWindow?.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-swipeStartX;if(Math.abs(dx)>55)setLoginMode(dx<0?"admin":"student");},{passive:true});
 function message(id,text,type=""){const el=$(id);el.textContent=text;el.className="message "+type}
 function setBusy(button,busy,label){button.disabled=busy;if(busy)button.dataset.old=button.textContent;button.textContent=busy?label:(button.dataset.old||button.textContent)}
 function requireConfig(){}
