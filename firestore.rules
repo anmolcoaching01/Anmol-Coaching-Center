@@ -5,7 +5,7 @@ service cloud.firestore {
   function isAdmin(){return signedIn() && request.auth.token.admin == true;}
   function isApprovedStudent(){return signedIn() && exists(/databases/$(database)/documents/students/$(request.auth.uid)) && get(/databases/$(database)/documents/students/$(request.auth.uid)).data.status=="approved";}
   match /students/{id}{allow create:if signedIn()&&request.auth.uid==id&&request.resource.data.status=="pending";allow read:if isAdmin()||(signedIn()&&request.auth.uid==id);allow update:if isAdmin()||(signedIn()&&request.auth.uid==id&&resource.data.status=="pending"&&request.resource.data.status=="pending");allow delete:if isAdmin();}
-  match /tests/{id}{allow read:if isAdmin()||(isApprovedStudent()&&resource.data.status=="published"&&(!('publishAt' in resource.data)||resource.data.publishAt<=request.time));allow create,update,delete:if isAdmin();}
+  match /tests/{id}{allow read:if isAdmin()||(isApprovedStudent()&&resource.data.status=="published");allow create,update,delete:if isAdmin();}
   match /testKeys/{id}{allow read,write:if isAdmin();}
   match /attempts/{id}{allow create:if isApprovedStudent()&&request.resource.data.studentId==request.auth.uid&&request.resource.data.status=="submitted";allow read:if isAdmin()||(isApprovedStudent()&&resource.data.studentId==request.auth.uid);allow update,delete:if isAdmin();}
   match /materials/{id}{allow read:if isAdmin()||(isApprovedStudent()&&resource.data.active==true);allow create,update,delete:if isAdmin();}
