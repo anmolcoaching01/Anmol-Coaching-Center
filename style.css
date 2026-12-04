@@ -228,3 +228,33 @@ body>main{height:calc(100dvh - var(--app-header) - var(--app-nav) - env(safe-are
  .step{padding:6px}
  .notice{margin-top:5px;padding:6px}
 }
+
+/* APP SHELL REPAIR v4: keep content visible; scroll inside pages instead of clipping */
+html,body{width:100%;min-height:100%;height:auto;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain!important}
+body{position:static!important;inset:auto!important;display:block!important;margin:0;padding:0 0 calc(66px + env(safe-area-inset-bottom))!important}
+.site-header{position:sticky;top:0;z-index:50;height:56px;min-height:56px}
+.site-header .nav-wrap{height:56px;min-height:56px}
+.menu-btn,.nav-links,.nav-cta{display:none!important}
+body>main{height:auto!important;min-height:calc(100dvh - 122px);max-height:none!important;display:block!important;overflow:visible!important;padding:0!important}
+.page-hero{padding:16px 0!important}
+.section{padding:14px 0 22px!important;overflow:visible!important}
+.section>.container{height:auto!important;max-height:none!important;overflow:visible!important;display:block!important}
+.content-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.fee-panel{max-height:none!important;overflow:visible!important}
+.contact-grid{overflow:visible!important}
+.steps{grid-template-columns:1fr 1fr}
+.app-home{height:auto!important;min-height:calc(100dvh - 122px);overflow:visible!important}
+.app-welcome{height:auto!important;min-height:calc(100dvh - 122px);overflow:visible!important;padding:clamp(20px,5vh,52px) 0!important}
+.app-shortcuts{gap:12px}
+.app-tile{min-height:92px}
+.app-bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:1000;height:calc(62px + env(safe-area-inset-bottom))!important;padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important}
+.footer{display:none!important}
+@media(max-width:600px){
+ .content-grid{grid-template-columns:minmax(0,1fr)}
+ .fee-panel{display:none!important}
+ .fee-panel.active{display:block!important}
+ .steps{grid-template-columns:1fr 1fr}
+ .contact-grid{grid-template-columns:1fr 1fr}
+ .app-shortcuts{grid-template-columns:1fr 1fr}
+}
+@media(max-width:380px){.contact-grid{grid-template-columns:1fr}.step p{font-size:10px}}
