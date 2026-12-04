@@ -294,3 +294,22 @@ body{position:static!important;inset:auto!important;display:block!important;marg
  #dashboard .app-page-heading{margin-bottom:7px!important;}
  #dashboard .page-back{padding:7px 9px;font-size:10px;}
 }
+
+
+/* SCROLL ENABLED / PINCH ZOOM DISABLED v6 */
+html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;touch-action:pan-y pinch-zoom!important}
+body{position:static!important;display:block!important}
+.shell{height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important}
+#app{height:auto!important;min-height:calc(100dvh - 52px)!important;max-height:none!important;overflow:visible!important}
+#dashboard{height:auto!important;min-height:calc(100dvh - 54px)!important;max-height:none!important;overflow:visible!important;display:flex!important;flex-direction:column!important;padding-bottom:24px!important}
+#dashboard>.portal-home-screen{flex:0 0 auto!important;min-height:calc(100dvh - 110px);height:auto!important;overflow:visible!important;padding-bottom:18px!important}
+#dashboard>.app-pages{flex:0 0 auto!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+#dashboard .app-page,#dashboard .app-page.active{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;display:none;flex-direction:column!important}
+#dashboard .app-page.active{display:flex!important}
+#dashboard .app-page>.dash-card,#dashboard .app-page>.admin-layout{flex:0 0 auto!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin-bottom:12px!important}
+#dashboard .app-page .admin-layout{display:flex!important;flex-direction:column!important;overflow:visible!important}
+#dashboard .app-page .admin-layout>.admin-main-card{flex:0 0 auto!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+#dashboard .app-page .question-list{max-height:none!important;height:auto!important;overflow:visible!important}
+#dashboard .app-page .test-builder,#dashboard .app-page form{overflow:visible!important;max-height:none!important}
+#dashboard .app-page .item,#dashboard .app-page .approval-row{overflow:visible!important}
+@media(max-width:520px){#dashboard{min-height:calc(100dvh - 46px)!important;height:auto!important;max-height:none!important}#dashboard>.portal-home-screen{min-height:calc(100dvh - 100px);height:auto!important}}
