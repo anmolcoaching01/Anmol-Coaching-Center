@@ -404,3 +404,48 @@ body{margin:0!important;padding:0 0 28px!important}
 /* Drawn vector icon treatment for consistent real interface icons */
 .portal-menu-icon{display:grid!important;place-items:center!important}
 .portal-menu-icon .real-icon{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+
+/* MOBILE UI REFINEMENT v11: larger controls, balanced login, scrollable pages */
+@media(max-width:600px){
+  .shell{padding-left:14px!important;padding-right:14px!important}
+  .welcome.login-screen{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;min-height:calc(100dvh - 58px)!important;height:auto!important;padding:24px 0 36px!important;overflow:visible!important}
+  .welcome.login-screen>h1{font-size:27px!important;line-height:1.2!important;margin:0 0 16px!important;text-align:center}
+  .auth-switcher{width:100%!important;max-width:520px!important;margin:0 auto!important}
+  .switch-tabs{height:54px!important;padding:5px!important;margin:0 0 12px!important;border-radius:15px!important}
+  .switch-tab{min-height:44px!important}
+  .switch-tab .app-icon{width:30px!important;height:30px!important;flex-basis:30px!important}
+  .switch-tab .app-icon svg{width:23px!important;height:23px!important}
+  .auth-window{height:auto!important;max-height:none!important;overflow:hidden!important;border-radius:20px!important}
+  .auth-track{height:auto!important;align-items:stretch!important}
+  .auth-track>.panel{min-width:100%!important;max-height:none!important;min-height:0!important;padding:20px!important;overflow:visible!important;border-radius:20px!important}
+  .panel-icon{width:46px!important;height:46px!important;margin:0 0 10px!important}
+  .panel-icon svg{width:25px!important;height:25px!important}
+  .panel h2{font-size:21px!important;line-height:1.25!important;margin:0 0 7px!important}
+  .panel .muted{font-size:13px!important;line-height:1.5!important;margin:0 0 15px!important}
+  .panel form{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  .panel label{font-size:13px!important;line-height:1.35!important;gap:6px!important}
+  .panel input,.panel select{width:100%!important;height:48px!important;min-height:48px!important;padding:10px 12px!important;font-size:16px!important;border-radius:11px!important}
+  .panel form button{grid-column:auto!important;min-height:50px!important;padding:12px 15px!important;font-size:15px!important;border-radius:12px!important}
+  .message{font-size:13px!important;line-height:1.45!important;margin-top:10px!important}
+  #dashboard{padding:12px 0 36px!important}
+  .portal-home-title{margin:8px 0 20px!important}
+  .portal-home-title>span{font-size:10px!important;letter-spacing:1.7px!important}
+  .portal-home-title h2{font-size:28px!important;margin:7px 0!important}
+  .portal-dashboard-menu{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+  .portal-menu-button{min-height:112px!important;grid-template-columns:46px minmax(0,1fr) 12px!important;gap:9px!important;padding:13px 11px!important;border-radius:17px!important;font-size:14px!important;line-height:1.25!important}
+  .portal-menu-icon{width:46px!important;height:46px!important;border-radius:14px!important}
+  .portal-menu-icon .real-icon{width:27px!important;height:27px!important;stroke-width:1.9!important}
+  .portal-menu-label{font-size:14px!important;font-weight:700!important}
+  .portal-menu-arrow{font-size:22px!important}
+  #dashboard .app-page-heading{display:flex!important;align-items:center!important;gap:12px!important;padding:10px 0 14px!important}
+  #dashboard .app-page-heading h2{font-size:22px!important}
+  #dashboard .app-page.active{overflow:visible!important;touch-action:pan-y!important;padding-bottom:42px!important}
+  #dashboard .app-page.active .test-builder input,
+  #dashboard .app-page.active .test-builder select,
+  #dashboard .app-page.active .test-builder textarea{font-size:16px!important}
+}
+@media(max-width:360px){
+ .portal-dashboard-menu{grid-template-columns:1fr!important}
+ .portal-menu-button{min-height:86px!important}
+}
