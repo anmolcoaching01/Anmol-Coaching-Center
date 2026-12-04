@@ -85,3 +85,40 @@ button,a{ -webkit-tap-highlight-color:transparent }button{transition:transform .
 .panel-icon svg,.switch-tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 .tile .real-icon{display:block;margin-bottom:7px}
 .stat-icon svg,.creator-mark svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Fixed mobile-app viewport: no page scroll or pinch zoom */
+html{height:100%;overflow:hidden;overscroll-behavior:none}
+body{height:100%;height:100dvh;min-height:0;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%;display:flex;flex-direction:column}
+.shell{height:100%;height:100dvh;min-height:0;width:100%;display:flex;flex-direction:column;overflow:hidden;padding:0 clamp(10px,2vw,24px)}
+.top{height:62px;min-height:62px;flex:0 0 62px}
+#app{flex:1 1 auto;min-height:0;height:auto;overflow:hidden;display:flex;flex-direction:column}
+#app>.intro-screen,#app>.welcome,#app>#dashboard{height:100%;min-height:0;max-height:100%;overflow:hidden}
+.welcome{padding:clamp(8px,1.5vh,18px) 0}
+.welcome h1{font-size:clamp(24px,5vw,38px);margin:5px 0}
+.auth-switcher{margin-top:clamp(7px,1.3vh,14px)}
+.panel{padding:clamp(10px,1.6vh,18px);border-radius:16px}
+.panel h2{font-size:18px;margin:7px 0 4px}
+.panel .muted{font-size:11px;line-height:1.35;margin-bottom:8px}
+.panel form{gap:7px}
+.panel label{gap:4px;font-size:11px}
+.panel input,.panel select{height:38px;font-size:12px}
+.dashboard{overflow:hidden!important}
+.app-navigation{overflow:hidden!important;flex-wrap:wrap}
+.app-page{height:100%;max-height:100%;min-height:0;overflow:hidden!important}
+.app-page-content,.admin-layout,.student-layout{max-height:calc(100% - 55px);overflow:hidden!important}
+@media(max-width:760px){
+ .top{height:54px;min-height:54px;flex-basis:54px}
+ .welcome{padding:6px 0}
+ .welcome h1{font-size:25px}
+ .panel{padding:10px}
+ .panel-icon{width:36px;height:36px}
+ .panel h2{font-size:16px;margin:5px 0 3px}
+ .panel .muted{font-size:10px;line-height:1.25}
+ .panel form{gap:6px}
+ .panel label{font-size:10px}
+ .panel input,.panel select{height:35px;padding:0 9px}
+ .panel button{min-height:36px;padding:8px 12px}
+ .app-navigation{gap:5px;padding:6px 0;margin:5px 0}
+ .nav-item{padding:7px 8px;font-size:10px}
+ .app-page-heading{margin-bottom:7px}
+}
