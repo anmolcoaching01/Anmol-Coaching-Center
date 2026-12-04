@@ -47,8 +47,32 @@ function mountPageNavigation(items,initial="Overview"){
   pages.appendChild(page);
   const b=document.createElement("button");b.type="button";b.className="portal-menu-button";
   const icon=document.createElement("span");icon.className="portal-menu-icon";
-  const iconPaths={Students:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1"/><path d="M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 3 5v1"/>',"Test Creator":'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5M8 17h3"/><path d="m15 16 2 2 4-4"/>',Notices:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',WhatsApp:'<path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.2A8 8 0 1 1 20 11.5Z"/><path d="M9 9c1 3 2 4 5 5"/>',Results:'<path d="M4 19V5M4 19h17"/><rect x="7" y="11" width="3" height="6"/><rect x="13" y="7" width="3" height="10"/><rect x="19" y="4" width="2" height="13"/>',Tests:'<path d="M7 3h10l3 3v15H4V3z"/><path d="M14 3v4h6M8 12l2 2 4-4M8 18h8"/>',Library:'<path d="M4 5h5l2 2h9v12H4z"/><path d="M8 11h8M8 15h6"/>',"My Tests":'<path d="M7 3h10l3 3v15H4V3z"/><path d="M8 12l2 2 5-5"/>',"Study Material":'<path d="M4 4h6a4 4 0 0 1 4 4v12a4 4 0 0 0-4-4H4z"/><path d="M20 4h-2a4 4 0 0 0-4 4v12a4 4 0 0 1 4-4h2z"/>',"My Results":'<path d="M4 19V5M4 19h17"/><path d="m7 14 4-4 3 2 5-6"/>',Performance:'<path d="M4 18V6M4 18h17"/><path d="m7 14 4-4 3 2 5-7"/>'};
-  icon.innerHTML='<svg class="real-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(iconPaths[item.name]||'<path d="M5 12h14M13 6l6 6-6 6"/>')+'</svg>'
+  const iconKey=String(item.name||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  const iconSvg={
+    students:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1"/><path d="M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 3 5v1"/>',
+    tests:'<path d="M8 4h8l4 4v13H4V4z"/><path d="M14 4v5h6M8 13h8M8 17h5"/>',
+    testcreator:'<path d="M8 4h8l4 4v13H4V4z"/><path d="M14 4v5h6M8 13h5M8 17h4"/><path d="m15 16 2 2 4-4"/>',
+    notices:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
+    whatsapp:'<path d="M20.2 11.6a8.2 8.2 0 0 1-12.1 7.2L4 20l1.3-4.1a8.2 8.2 0 1 1 14.9-4.3Z"/><path d="M9 8.8c.4 2.4 2.1 4.2 4.6 5.1l1.3-1.2 2 1c-.2 1.3-1.2 2-2.4 2-3.9-.6-6.7-3.5-7.1-7.1.1-1.2.8-2.1 2-2.3l1 2-1.4 1.5"/>',
+    results:'<path d="M4 19V5M4 19h17"/><rect x="7" y="11" width="3" height="6"/><rect x="13" y="7" width="3" height="10"/><rect x="19" y="4" width="2" height="13"/>',
+    library:'<path d="M4 5h5l2 2h9v12H4z"/><path d="M8 11h8M8 15h6"/>',
+    study:'<path d="M4 4h6a4 4 0 0 1 4 4v12a4 4 0 0 0-4-4H4z"/><path d="M20 4h-2a4 4 0 0 0-4 4v12a4 4 0 0 1 4-4h2z"/>',
+    performance:'<path d="M4 18V6M4 18h17"/><path d="m7 14 4-4 3 2 5-7"/>',
+    profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    default:'<path d="M4 12h16M13 5l7 7-7 7"/>'
+  };
+  let iconName="default";
+  if(iconKey.includes("student"))iconName="students";
+  else if(iconKey.includes("test creator")||iconKey.includes("create test"))iconName="testcreator";
+  else if(iconKey.includes("test"))iconName="tests";
+  else if(iconKey.includes("notice"))iconName="notices";
+  else if(iconKey.includes("whatsapp")||iconKey.includes("message"))iconName="whatsapp";
+  else if(iconKey.includes("result"))iconName="results";
+  else if(iconKey.includes("leaderboard")||iconKey.includes("performance"))iconName="performance";
+  else if(iconKey.includes("material")||iconKey.includes("study"))iconName="study";
+  else if(iconKey.includes("library"))iconName="library";
+  else if(iconKey.includes("profile")||iconKey.includes("account"))iconName="profile";
+  icon.innerHTML='<svg class="real-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+iconSvg[iconName]+'</svg>';
   const label=document.createElement("span");label.className="portal-menu-label";label.textContent=item.label||item.name;
   const arrow=document.createElement("span");arrow.className="portal-menu-arrow";arrow.textContent="›";
   b.append(icon,label,arrow);b.onclick=()=>activate(item.name);menu.appendChild(b);
