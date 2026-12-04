@@ -234,3 +234,26 @@ body{position:fixed;inset:0;display:flex;flex-direction:column;margin:0}
  .panel form{gap:4px}
  .panel input,.panel select{height:27px;min-height:27px}
 }
+
+/* APP SHELL REPAIR v4: natural page flow prevents clipped forms and dashboard cards */
+html,body{width:100%;height:auto;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain!important}
+body{position:static!important;inset:auto!important;display:block!important;margin:0}
+.shell{height:auto!important;min-height:100dvh;max-height:none!important;overflow:visible!important;padding:0 clamp(8px,2vw,20px)}
+.top{position:sticky;top:0;z-index:40;background:var(--bg,#f5f7fc)}
+#app{height:auto!important;min-height:calc(100dvh - 52px);max-height:none!important;overflow:visible!important;display:flex;flex-direction:column}
+#app>.intro-screen,#app>.welcome,#app>#dashboard{height:auto!important;min-height:calc(100dvh - 64px);max-height:none!important;overflow:visible!important}
+.intro-screen{min-height:calc(100dvh - 64px)!important}
+.welcome{min-height:calc(100dvh - 64px)!important;justify-content:flex-start!important;padding:14px 0!important}
+.auth-window,.auth-track,.auth-track>.panel{max-height:none!important;overflow:visible!important}
+.auth-track>.panel{min-height:0}
+.panel form{grid-template-columns:1fr 1fr}
+.dashboard{height:auto!important;max-height:none!important;overflow:visible!important;padding-bottom:20px!important}
+.app-navigation{position:sticky!important;top:52px;z-index:30;flex-wrap:nowrap;overflow-x:auto!important;overflow-y:hidden!important;padding:7px 2px!important;background:var(--bg,#f5f7fc)}
+.nav-item{flex:0 0 auto}
+.app-pages{height:auto!important;min-height:0;overflow:visible!important}
+.app-page,.app-page.active{height:auto!important;max-height:none!important;min-height:0;overflow:visible!important;display:none;flex-direction:column}
+.app-page.active{display:flex!important}
+.app-page>.dash-card,.app-page>.admin-layout{flex:0 0 auto;max-height:none!important;overflow:visible!important;margin-bottom:10px}
+.app-page .question-list{grid-template-columns:1fr}
+.app-page .question-card{min-width:0}
+@media(max-width:520px){.panel form{grid-template-columns:1fr}.app-navigation{top:46px}.app-page .builder-grid{grid-template-columns:1fr 1fr}}
