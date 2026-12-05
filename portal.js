@@ -21,7 +21,7 @@ const loginScreen=document.querySelector(".welcome");
 if(loginScreen)loginScreen.classList.remove("hidden");
 const studentForm=$("studentForm"), adminForm=$("adminForm");
 const authTrack=$("authTrack"), switchTabs=document.querySelector(".switch-tabs"), studentTab=$("studentTab"), adminTab=$("adminTab"), authWindow=document.querySelector(".auth-window");
-function setLoginMode(mode){const admin=mode==="admin";const studentPanel=studentForm?.closest(".panel");const adminPanel=adminForm?.closest(".panel");studentPanel?.classList.toggle("login-panel-active",!admin);adminPanel?.classList.toggle("login-panel-active",admin);authTrack?.classList.toggle("admin-active",admin);switchTabs?.classList.toggle("admin-active",admin);studentTab?.classList.toggle("active",!admin);adminTab?.classList.toggle("active",admin);studentTab?.setAttribute("aria-selected",String(!admin));adminTab?.setAttribute("aria-selected",String(admin));}
+function setLoginMode(mode){window.setAnmolLoginMode?.(mode);const admin=mode==="admin";authTrack?.classList.toggle("admin-active",admin);switchTabs?.classList.toggle("admin-active",admin);}
 studentTab?.addEventListener("click",()=>setLoginMode("student"));
 adminTab?.addEventListener("click",()=>setLoginMode("admin"));
 switchTabs?.addEventListener("click",event=>{const tab=event.target.closest("#studentTab, #adminTab");if(tab)setLoginMode(tab.id==="adminTab"?"admin":"student");});
