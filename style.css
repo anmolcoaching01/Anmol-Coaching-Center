@@ -393,3 +393,80 @@ body:has(.app-home) .app-bottom-nav a.active{background:#edf2ff;color:#3157d5}
   padding-top:22px!important;
  }
 }
+
+
+/* FINAL MOBILE BRAND TITLE ALIGNMENT */
+@media(max-width:600px){
+ body:has(.app-home) header.site-header{
+  height:78px!important;
+  min-height:78px!important;
+  padding:0!important;
+  overflow:visible!important;
+ }
+ body:has(.app-home) header.site-header .nav-wrap{
+  height:78px!important;
+  min-height:78px!important;
+  padding:0 16px!important;
+  margin:0 auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:12px!important;
+ }
+ body:has(.app-home) header.site-header a.brand{
+  height:100%!important;
+  min-width:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:12px!important;
+  margin:0!important;
+  padding:0!important;
+  line-height:1!important;
+  font-size:18px!important;
+  white-space:nowrap!important;
+ }
+ body:has(.app-home) header.site-header a.brand img.brand-logo-img{
+  display:block!important;
+  width:52px!important;
+  height:52px!important;
+  min-width:52px!important;
+  max-width:52px!important;
+  min-height:52px!important;
+  max-height:52px!important;
+  object-fit:contain!important;
+  margin:0!important;
+  padding:0!important;
+  align-self:center!important;
+ }
+ body:has(.app-home) header.site-header a.brand>span{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:flex-start!important;
+  align-self:center!important;
+  position:relative!important;
+  top:-2px!important;
+  margin:0!important;
+  padding:0!important;
+  line-height:1.15!important;
+  font-size:18px!important;
+  font-weight:800!important;
+  letter-spacing:-.35px!important;
+  color:#17233d!important;
+  white-space:nowrap!important;
+ }
+ body:has(.app-home) header.site-header a.brand>span small{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  line-height:1!important;
+  font-size:10px!important;
+  letter-spacing:1.35px!important;
+  font-weight:700!important;
+  color:#8792a6!important;
+  white-space:nowrap!important;
+ }
+ body:has(.app-home) header.site-header .menu-btn{margin-left:auto!important}
+ body:has(.app-home) .app-welcome{padding-top:22px!important}
+}
