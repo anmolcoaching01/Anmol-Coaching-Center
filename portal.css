@@ -775,38 +775,3 @@ body.video-modal-open{overflow:hidden!important}
  #dashboard .portal-menu-icon .real-icon{width:31px!important;height:31px!important}
  #dashboard .portal-menu-label{font-size:13px!important}
 }
-
-/* ANMOL student app home, inspired by familiar coaching-app navigation patterns */
-#dashboard{position:relative!important;padding:12px 0 76px!important;background:#f5f7fc!important}
-#dashboard>.dash-head{padding:8px 4px 12px!important;align-items:center!important}
-#dashboard>.dash-head .eyebrow{font-size:9px!important;letter-spacing:1.5px!important;color:#6c7fa8!important}
-#dashboard>.dash-head h1{font-size:clamp(18px,4vw,23px)!important;letter-spacing:-.5px!important;color:#17294b!important}
-#dashboard>.dash-head .logout{border-radius:24px!important;padding:9px 14px!important;background:#fff!important;border:1px solid #e7ebf4!important}
-#dashboard>.portal-home-screen{display:block!important;overflow-y:auto!important;overflow-x:hidden!important;padding:6px 2px 24px!important}
-#dashboard>.portal-home-screen[hidden]{display:none!important}
-#dashboard .portal-home-title{margin:2px 0 18px!important;padding:20px 18px!important;text-align:left!important;border-radius:20px!important;background:linear-gradient(115deg,#142b57,#244c9b 72%,#3567cb)!important;color:#fff!important;box-shadow:0 12px 26px #1a39751c!important}
-#dashboard .pw-home-kicker{font-size:10px;font-weight:850;letter-spacing:1.7px;color:#c4d4ff}
-#dashboard .portal-home-title h2{font-size:clamp(21px,5vw,28px)!important;line-height:1.2!important;margin:8px 0 5px!important;color:#fff!important;text-align:left!important}
-#dashboard .portal-home-title p{margin:0;color:#dbe6ff;font-size:12px}
-#dashboard .pw-section-head{display:flex;justify-content:space-between;align-items:center;margin:18px 4px 10px}
-#dashboard .pw-section-head h3{margin:0;font-size:16px;color:#1b2d4e;letter-spacing:-.25px}
-#dashboard .pw-section-head>span{font-size:10px;font-weight:800;color:#5271b9;letter-spacing:1px}
-#dashboard .portal-dashboard-menu{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;max-width:none!important;margin:0!important}
-#dashboard .portal-menu-button{min-height:91px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:8px!important;padding:10px 5px!important;border:1px solid #e8edf6!important;border-radius:15px!important;background:#fff!important;box-shadow:0 4px 15px #14264b08!important;text-align:center!important}
-#dashboard .portal-menu-icon{width:39px!important;height:39px!important;flex:0 0 39px!important;border-radius:12px!important;background:#edf2ff!important;color:#315bd6!important}
-#dashboard .portal-menu-icon .real-icon{width:23px!important;height:23px!important}
-#dashboard .portal-menu-label{font-size:10px!important;font-weight:800!important;line-height:1.2!important;color:#203352!important;text-align:center!important}
-#dashboard .pw-study-zone{margin-top:5px}
-#dashboard .pw-zone-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-#dashboard .pw-zone-cards .portal-menu-button{min-height:67px!important;flex-direction:row!important;justify-content:flex-start!important;padding:10px 12px!important;text-align:left!important}
-#dashboard .pw-zone-cards .portal-menu-label{text-align:left!important;font-size:12px!important}
-#dashboard>.pw-bottom-nav{position:absolute!important;z-index:30!important;left:0!important;right:0!important;bottom:0!important;height:64px!important;display:grid!important;grid-template-columns:repeat(4,1fr)!important;align-items:center!important;padding:5px 7px calc(5px + env(safe-area-inset-bottom))!important;background:#fff!important;border-top:1px solid #e6eaf2!important;box-shadow:0 -5px 20px #18294b0a!important}
-#dashboard .pw-bottom-item{height:52px!important;border:0!important;background:transparent!important;color:#8792a8!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;font:700 10px 'DM Sans',sans-serif!important}
-#dashboard .pw-bottom-item.active{color:#315bd6!important}
-#dashboard .pw-bottom-symbol{font-size:22px!important;line-height:1!important;font-weight:700}
-#dashboard>.app-pages{padding-bottom:8px!important}
-@media(max-width:390px){
- #dashboard .portal-dashboard-menu{gap:7px!important}
- #dashboard .portal-menu-button{min-height:83px!important}
- #dashboard .portal-menu-label{font-size:9px!important}
-}
