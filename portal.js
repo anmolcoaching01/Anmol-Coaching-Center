@@ -245,3 +245,4 @@ async function renderAdmin(user){
 function driveFileId(url){try{const u=new URL(url);if(u.protocol!=="https:"||!["drive.google.com","docs.google.com"].includes(u.hostname))return "";const m=u.pathname.match(/\\/file\\/d\\/([a-zA-Z0-9_-]+)/);return m?m[1]:"";}catch{return "";}}
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}function escapeAttr(s){return escapeHtml(s);}
 onAuthStateChanged(auth,async user=>{if(user&&!adminLoginInProgress){try{await routeUser(user);}catch(e){message(isAdminAccount(user)?"adminMessage":"studentMessage",e.message||"Login failed.","error");}}});
+window.__ANMOL_PORTAL_READY__=true;
