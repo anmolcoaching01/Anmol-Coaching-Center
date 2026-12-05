@@ -684,14 +684,10 @@ body{margin:0!important;padding:0 0 28px!important}
 @media(max-width:520px){#dashboard .video-manager #videoForm .builder-grid{grid-template-columns:1fr}#dashboard .video-manager #videoForm .publish-field{grid-column:auto}#dashboard .video-manager>.item{align-items:flex-start;flex-direction:column}}
 
 
-/* LOGIN SWITCH FINAL FIX: direct panel visibility, no sliding width conflicts */
-.auth-window{width:100%!important;overflow:hidden!important}
-.auth-track{display:block!important;width:100%!important;transform:none!important;transition:none!important}
-.auth-track>.panel{display:none!important;flex:none!important;width:100%!important;min-width:100%!important;max-width:100%!important;transform:none!important}
-.auth-track>.panel.login-panel-active{display:block!important}
 
-
-/* Reliable login panel visibility */
-#authTrack{display:block!important;width:100%!important;transform:none!important;transition:none!important}
-#authTrack>.panel{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
-#authTrack>.panel[hidden]{display:none!important}
+/* Restore original two-panel sliding login animation */
+.auth-window{display:block!important;width:100%!important;overflow:hidden!important;border-radius:22px!important}
+.auth-track{display:flex!important;flex-flow:row nowrap!important;align-items:stretch!important;width:200%!important;transform:translateX(0);transition:transform .5s cubic-bezier(.22,.75,.25,1)!important;will-change:transform}
+.auth-track.admin-active{transform:translateX(-50%)!important}
+.auth-track>.panel{display:block!important;flex:0 0 50%!important;width:50%!important;min-width:50%!important;max-width:50%!important;box-sizing:border-box!important;margin:0!important}
+#adminPanel[hidden],#studentPanel[hidden]{display:block!important}
