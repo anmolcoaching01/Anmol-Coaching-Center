@@ -689,3 +689,9 @@ body{margin:0!important;padding:0 0 28px!important}
 .auth-track{display:block!important;width:100%!important;transform:none!important;transition:none!important}
 .auth-track>.panel{display:none!important;flex:none!important;width:100%!important;min-width:100%!important;max-width:100%!important;transform:none!important}
 .auth-track>.panel.login-panel-active{display:block!important}
+
+
+/* Reliable login panel visibility */
+#authTrack{display:block!important;width:100%!important;transform:none!important;transition:none!important}
+#authTrack>.panel{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+#authTrack>.panel[hidden]{display:none!important}
