@@ -60,7 +60,7 @@ function mountPageNavigation(items,initial="Overview"){
     study:'<path d="M4 4h6a4 4 0 0 1 4 4v12a4 4 0 0 0-4-4H4z"/><path d="M20 4h-2a4 4 0 0 0-4 4v12a4 4 0 0 1 4-4h2z"/>',
     performance:'<path d="M4 18V6M4 18h17"/><path d="m7 14 4-4 3 2 5-7"/>',
     profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-    videos:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="m8 3 4 5m2-5 4 5M5 8h14M10 12l5 3-5 3z"/>',
+    videos:'<rect x="4" y="5" width="16" height="16" rx="3"/><path d="m4 10 16-5M9 3l4 5m2-6 4 5M10 13l5 3-5 3z"/>',
     default:'<path d="M4 12h16M13 5l7 7-7 7"/>'
   };
   let iconName="default";
