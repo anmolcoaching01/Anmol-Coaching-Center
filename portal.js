@@ -60,6 +60,7 @@ function mountPageNavigation(items,initial="Overview"){
     study:'<path d="M4 4h6a4 4 0 0 1 4 4v12a4 4 0 0 0-4-4H4z"/><path d="M20 4h-2a4 4 0 0 0-4 4v12a4 4 0 0 1 4-4h2z"/>',
     performance:'<path d="M4 18V6M4 18h17"/><path d="m7 14 4-4 3 2 5-7"/>',
     profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    videos:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="m8 3 4 5m2-5 4 5M5 8h14M10 12l5 3-5 3z"/>',
     default:'<path d="M4 12h16M13 5l7 7-7 7"/>'
   };
   let iconName="default";
@@ -72,6 +73,7 @@ function mountPageNavigation(items,initial="Overview"){
   else if(iconKey.includes("leaderboard")||iconKey.includes("performance"))iconName="performance";
   else if(iconKey.includes("material")||iconKey.includes("study"))iconName="study";
   else if(iconKey.includes("library"))iconName="library";
+  else if(iconKey.includes("video")||iconKey.includes("reel"))iconName="videos";
   else if(iconKey.includes("profile")||iconKey.includes("account"))iconName="profile";
   icon.innerHTML='<svg class="real-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+iconSvg[iconName]+'</svg>';
   const label=document.createElement("span");label.className="portal-menu-label";label.textContent=item.label||item.name;
