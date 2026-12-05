@@ -1,6 +1,5 @@
 // Firebase client setup for ANMOL Learning Platform.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-analytics.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, getDocs, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
@@ -16,15 +15,16 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-const analytics = typeof window !== "undefined" ? getAnalytics(app) : null;
 const $ = id => document.getElementById(id);
 const yearEl=$("year"); if(yearEl) yearEl.textContent = new Date().getFullYear();
 const loginScreen=document.querySelector(".welcome");
 if(loginScreen)loginScreen.classList.remove("hidden");
 const studentForm=$("studentForm"), adminForm=$("adminForm");
 const authTrack=$("authTrack"), switchTabs=document.querySelector(".switch-tabs"), studentTab=$("studentTab"), adminTab=$("adminTab"), authWindow=document.querySelector(".auth-window");
-function setLoginMode(mode){const admin=mode==="admin";authTrack?.classList.toggle("admin-active",admin);switchTabs?.classList.toggle("admin-active",admin);studentTab?.classList.toggle("active",!admin);adminTab?.classList.toggle("active",admin);studentTab?.setAttribute("aria-selected",String(!admin));adminTab?.setAttribute("aria-selected",String(admin));}
-studentTab?.addEventListener("click",()=>setLoginMode("student"));adminTab?.addEventListener("click",()=>setLoginMode("admin"));
+function setLoginMode(mode){const admin=mode==="admin";authTrack?.classList.toggle("admin-active",admin);if(authTrack)authTrack.style.transform=admin?"translateX(-50%)":"translateX(0)";switchTabs?.classList.toggle("admin-active",admin);studentTab?.classList.toggle("active",!admin);adminTab?.classList.toggle("active",admin);studentTab?.setAttribute("aria-selected",String(!admin));adminTab?.setAttribute("aria-selected",String(admin));}
+studentTab?.addEventListener("click",()=>setLoginMode("student"));
+adminTab?.addEventListener("click",()=>setLoginMode("admin"));
+switchTabs?.addEventListener("click",event=>{const tab=event.target.closest("#studentTab, #adminTab");if(tab)setLoginMode(tab.id==="adminTab"?"admin":"student");});
 let swipeStartX=0;authWindow?.addEventListener("touchstart",e=>{swipeStartX=e.changedTouches[0].clientX;},{passive:true});authWindow?.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-swipeStartX;if(Math.abs(dx)>55)setLoginMode(dx<0?"admin":"student");},{passive:true});
 function message(id,text,type=""){const el=$(id);el.textContent=text;el.className="message "+type}
 function setBusy(button,busy,label){button.disabled=busy;if(busy)button.dataset.old=button.textContent;button.textContent=busy?label:(button.dataset.old||button.textContent)}
