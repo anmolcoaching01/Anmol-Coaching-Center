@@ -307,3 +307,58 @@ body{font-family:'DM Sans','Hind',sans-serif}
 .brand-logo-img{display:block;object-fit:contain;padding:0;background:transparent!important;box-shadow:none!important;border-radius:0!important;width:48px;height:48px;}
 .footer .brand-logo-img{filter:drop-shadow(0 3px 8px #0005)}
 @media(max-width:560px){.brand-logo-img{width:42px;height:42px}}
+
+
+/* ANMOL HOME PAGE: clean professional refinement */
+body:has(.app-home){background:#f5f7fc;color:#17233d}
+body:has(.app-home) .site-header{background:#fff;border-bottom:1px solid #e8edf5;box-shadow:0 2px 12px rgba(24,43,83,.04)}
+body:has(.app-home) .site-header .nav-wrap{height:76px;min-height:76px}
+body:has(.app-home) .brand{gap:12px;font-size:18px;letter-spacing:-.35px}
+body:has(.app-home) .brand-logo-img{width:54px;height:54px}
+body:has(.app-home) .brand small{font-size:10px;letter-spacing:1.35px;color:#8792a6}
+body:has(.app-home) .app-home{background:linear-gradient(180deg,#f7f9fe 0%,#f2f5fb 100%)}
+body:has(.app-home) .app-welcome{padding:38px 0 34px!important;align-items:flex-start}
+body:has(.app-home) .app-welcome>.container{width:min(100% - 36px,760px)}
+body:has(.app-home) .app-welcome-copy{text-align:left;max-width:none;margin:0 0 24px!important}
+body:has(.app-home) .app-welcome-copy .eyebrow{padding:7px 12px;background:#eaf0ff;border:1px solid #e0e8ff;border-radius:999px;color:#3157c9;font-size:10px;letter-spacing:1.55px}
+body:has(.app-home) .app-welcome-copy h1{font-size:clamp(30px,5vw,43px);line-height:1.13;letter-spacing:-1.25px;margin:17px 0 8px;color:#182642}
+body:has(.app-home) .app-welcome-copy h1 span{color:#3157d5}
+body:has(.app-home) .app-welcome-copy p{display:block;font:14px/1.65 'Hind',sans-serif;color:#78849a;margin:0}
+body:has(.app-home) .app-shortcuts{display:grid;grid-template-columns:1fr;max-width:none;gap:12px}
+body:has(.app-home) .app-tile{min-height:102px;padding:17px 18px;gap:14px;border:1px solid #e6ebf3;border-radius:18px;background:#fff;box-shadow:0 5px 18px rgba(27,48,92,.045);transition:box-shadow .18s ease,border-color .18s ease}
+body:has(.app-home) .app-tile:hover{transform:translateY(-1px);box-shadow:0 9px 22px rgba(27,48,92,.075);border-color:#d5def0}
+body:has(.app-home) .app-tile .app-icon{width:52px;height:52px;flex:0 0 52px;border-radius:15px;background:#eef3ff;color:#3157d5}
+body:has(.app-home) .app-tile .app-icon svg{width:25px;height:25px;stroke-width:1.9}
+body:has(.app-home) .app-tile b{font-size:16px;font-weight:700;letter-spacing:-.2px;color:#1d2a43}
+body:has(.app-home) .app-tile small{font:13px/1.45 'Hind',sans-serif;color:#7a879a;margin-top:4px}
+body:has(.app-home) .app-tile.tile-primary{background:#294fbd;border:1px solid #294fbd;box-shadow:0 7px 18px rgba(41,79,189,.15)}
+body:has(.app-home) .app-tile.tile-primary .app-icon{background:rgba(255,255,255,.13);color:#fff}
+body:has(.app-home) .app-tile.tile-primary b{color:#fff}
+body:has(.app-home) .app-tile.tile-primary small{color:#e1e9ff}
+body:has(.app-home) .app-footer-note{display:block!important;margin:19px 0 0;text-align:center;font-size:11px;color:#929db0}
+body:has(.app-home) .app-bottom-nav{background:#fff;border-top:1px solid #e8edf4;box-shadow:0 -4px 18px rgba(25,43,80,.045)}
+body:has(.app-home) .app-bottom-nav a{font-size:10px;font-weight:600;color:#818da1;border-radius:13px}
+body:has(.app-home) .app-bottom-nav a.active{background:#edf2ff;color:#3157d5}
+@media(max-width:600px){
+ body:has(.app-home) .site-header .nav-wrap{height:88px;min-height:88px}
+ body:has(.app-home) .brand{font-size:18px;gap:12px}
+ body:has(.app-home) .brand-logo-img{width:58px;height:58px}
+ body:has(.app-home) .brand small{font-size:10px}
+ body:has(.app-home) .app-welcome{padding:30px 0 28px!important}
+ body:has(.app-home) .app-welcome>.container{width:calc(100% - 32px)}
+ body:has(.app-home) .app-welcome-copy{margin-bottom:21px!important}
+ body:has(.app-home) .app-welcome-copy .eyebrow{font-size:10px;padding:7px 11px}
+ body:has(.app-home) .app-welcome-copy h1{font-size:clamp(29px,8vw,38px);margin:15px 0 7px;letter-spacing:-.9px}
+ body:has(.app-home) .app-welcome-copy p{font-size:13px}
+ body:has(.app-home) .app-shortcuts{gap:11px}
+ body:has(.app-home) .app-tile{min-height:104px;padding:15px 16px;border-radius:17px;gap:13px}
+ body:has(.app-home) .app-tile .app-icon{width:48px;height:48px;flex-basis:48px;border-radius:14px}
+ body:has(.app-home) .app-tile b{font-size:15px}
+ body:has(.app-home) .app-tile small{font-size:12px}
+ body:has(.app-home) .app-bottom-nav{height:72px;min-height:72px;flex-basis:72px;padding:7px 8px calc(7px + env(safe-area-inset-bottom))}
+ body:has(.app-home) .app-bottom-nav a{font-size:9px}
+}
+@media(min-width:760px){
+ body:has(.app-home) .app-shortcuts{grid-template-columns:1fr 1fr}
+ body:has(.app-home) .app-tile{min-height:112px}
+}
