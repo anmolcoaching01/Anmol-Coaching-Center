@@ -667,3 +667,5 @@ body{margin:0!important;padding:0 0 28px!important}
 #dashboard .app-page[data-page="Library"] .resource-summary>.item{align-items:flex-start;flex-direction:column}
 #dashboard .app-page[data-page="Library"] .resource-summary .item-actions{width:100%}
 }
+/* ANMOL custom vector brand mark */
+.portal-brand-logo{display:block;width:46px;height:46px;object-fit:contain;padding:0;background:transparent!important;box-shadow:none!important;border-radius:0!important;animation:none!important}
