@@ -500,3 +500,57 @@ body:has(.app-home) .app-bottom-nav a.active{background:#edf2ff;color:#3157d5}
   line-height:1.1!important;
  }
 }
+
+
+/* Homepage header: keep brand name horizontally beside the logo */
+@media(max-width:600px){
+ body:has(.app-home) .site-header .nav-wrap > a.brand{
+  display:grid!important;
+  grid-template-columns:52px minmax(0,1fr)!important;
+  grid-template-rows:1fr!important;
+  align-items:center!important;
+  justify-content:start!important;
+  column-gap:12px!important;
+  height:78px!important;
+  width:auto!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+ }
+ body:has(.app-home) .site-header .nav-wrap > a.brand > img.brand-logo-img{
+  grid-column:1!important;
+  grid-row:1!important;
+  width:52px!important;
+  height:52px!important;
+  min-width:52px!important;
+  max-width:52px!important;
+  margin:0!important;
+  align-self:center!important;
+ }
+ body:has(.app-home) .site-header .nav-wrap > a.brand > span{
+  grid-column:2!important;
+  grid-row:1!important;
+  display:block!important;
+  position:static!important;
+  transform:none!important;
+  align-self:center!important;
+  justify-self:start!important;
+  margin:0!important;
+  padding:0!important;
+  line-height:1.15!important;
+  text-align:left!important;
+  white-space:normal!important;
+  font-size:17px!important;
+  font-weight:800!important;
+ }
+ body:has(.app-home) .site-header .nav-wrap > a.brand > span small{
+  display:block!important;
+  margin:4px 0 0!important;
+  padding:0!important;
+  font-size:9px!important;
+  line-height:1.2!important;
+  letter-spacing:1.1px!important;
+  white-space:nowrap!important;
+ }
+}
