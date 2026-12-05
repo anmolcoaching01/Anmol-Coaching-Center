@@ -706,3 +706,39 @@ body{margin:0!important;padding:0 0 28px!important}
 .auth-track{transform:translate3d(0,0,0)!important;transition:transform .48s cubic-bezier(.22,.75,.25,1)!important;will-change:transform!important}
 .auth-track.admin-active{transform:translate3d(-50%,0,0)!important}
 @media(prefers-reduced-motion:reduce){.auth-track{transition:none!important}}
+
+
+/* ANMOL VIDEO PLAYER - responsive in-platform playback */
+.video-student-card{border:1px solid #e1e8f4!important;border-radius:20px!important;box-shadow:0 12px 32px rgba(18,39,82,.07)!important;margin:16px 0!important}
+.video-cover{position:relative;display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:13px!important;width:100%!important;min-height:190px!important;aspect-ratio:16/9!important;padding:22px!important;border:0!important;border-radius:0!important;overflow:hidden!important;color:#fff!important;background:radial-gradient(circle at 78% 18%,#5478e9 0,transparent 32%),linear-gradient(135deg,#101b35,#203f83 65%,#315bd6)!important;cursor:pointer!important}
+.video-cover:before,.video-cover:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;pointer-events:none}
+.video-cover:before{width:230px;height:230px;right:-65px;top:-120px;box-shadow:0 0 0 25px #ffffff08,0 0 0 55px #ffffff06}
+.video-cover:after{width:150px;height:150px;left:-75px;bottom:-95px}
+.video-cover-kicker{position:absolute;left:18px;top:16px;color:#dbe5ff;font-size:10px;font-weight:800;letter-spacing:1.6px}
+.video-play-icon{position:relative;z-index:1;display:grid;place-items:center;width:64px;height:64px;border:1px solid #ffffff65;border-radius:50%;background:#ffffff20;box-shadow:0 10px 30px #07143255;backdrop-filter:blur(8px)}
+.video-play-icon svg{width:30px;height:30px;fill:#fff}
+.video-cover-action{position:relative;z-index:1;font-size:13px;font-weight:800;letter-spacing:.2px}
+.video-info{padding:17px 18px!important}
+.video-info b{font-size:16px!important;font-weight:800!important;color:#172b50}
+.video-info p{font-size:12px!important;color:#6b7890!important}
+.video-info span{font-size:13px!important;color:#65738c!important;line-height:1.6!important}
+.anmol-video-modal{position:fixed!important;inset:0!important;z-index:99999!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:22px!important;background:rgba(7,15,33,.88)!important;backdrop-filter:blur(12px)!important}
+.anmol-video-dialog{width:min(100%,980px)!important;max-height:calc(100dvh - 44px)!important;overflow:auto!important;border:1px solid #ffffff25!important;border-radius:22px!important;background:#101827!important;box-shadow:0 28px 90px #0009!important;color:#fff!important}
+.anmol-video-dialog-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;padding:16px 19px!important;background:linear-gradient(110deg,#14264b,#203f83)!important}
+.anmol-video-dialog-info{display:grid!important;gap:5px!important;min-width:0!important}
+.anmol-video-dialog-info b{font-size:16px!important;line-height:1.35!important;color:#fff!important;overflow-wrap:anywhere!important}
+.anmol-video-dialog-info span{font-size:12px!important;color:#d5e0ff!important}
+.anmol-video-close{flex:0 0 42px!important;width:42px!important;height:42px!important;min-height:42px!important;border:1px solid #ffffff35!important;border-radius:13px!important;background:#ffffff18!important;color:#fff!important;font-size:27px!important;line-height:1!important;cursor:pointer!important}
+.anmol-video-modal-frame{position:relative!important;width:100%!important;aspect-ratio:16/9!important;min-height:180px!important;background:#05080f!important;overflow:hidden!important}
+.anmol-video-modal-frame iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border:0!important;background:#05080f!important}
+.anmol-video-description{margin:0!important;padding:14px 19px 18px!important;color:#d0d8e8!important;font:13px/1.65 'Hind',sans-serif!important}
+body.video-modal-open{overflow:hidden!important}
+@media(max-width:600px){
+ .anmol-video-modal{padding:0!important;align-items:center!important}
+ .anmol-video-dialog{width:100%!important;max-height:100dvh!important;min-height:0!important;border:0!important;border-radius:0!important;overflow-y:auto!important}
+ .anmol-video-dialog-head{padding:13px 14px!important}
+ .anmol-video-dialog-info b{font-size:14px!important}
+ .anmol-video-modal-frame{aspect-ratio:16/9!important;min-height:0!important}
+ .video-cover{min-height:170px!important}
+ .video-info{padding:15px!important}
+}
