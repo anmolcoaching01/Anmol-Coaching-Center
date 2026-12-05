@@ -742,3 +742,23 @@ body.video-modal-open{overflow:hidden!important}
  .video-cover{min-height:170px!important}
  .video-info{padding:15px!important}
 }
+
+/* STUDENT VIDEO LIST: clean rows with direct Google Drive open action */
+#dashboard .student-videos{padding:20px!important;border:1px solid #e4eaf3!important;border-radius:20px!important;background:#fff!important;box-shadow:0 12px 32px rgba(18,39,82,.055)!important}
+#dashboard .video-list-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 0 16px;border-bottom:1px solid #edf1f7}
+#dashboard .video-list-kicker{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#6b83c9}
+#dashboard .video-list-heading h3{margin:5px 0 3px;font-size:22px;font-weight:800;color:#172b50}
+#dashboard .video-list-heading p{margin:0;font-size:12px;color:#77849a}
+#dashboard .video-list-count{flex:none;padding:8px 11px;border-radius:999px;background:#eef3ff;color:#315bd6;font-size:11px;font-weight:800}
+#dashboard .video-list-row{display:flex;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid #edf1f7;min-width:0}
+#dashboard .video-list-row:last-child{border-bottom:0;padding-bottom:2px}
+#dashboard .video-list-symbol{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border-radius:13px;background:#edf3ff;color:#315bd6}
+#dashboard .video-list-symbol svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#dashboard .video-list-details{flex:1;min-width:0}
+#dashboard .video-list-details b{display:block;font-size:14px;line-height:1.4;color:#1d3155;overflow-wrap:anywhere}
+#dashboard .video-list-details p{margin:4px 0 0;font-size:11px;color:#758198}
+#dashboard .video-list-details span{display:block;margin-top:5px;font-size:12px;line-height:1.45;color:#66748c}
+#dashboard .video-open-link{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:66px;min-height:37px;padding:8px 12px;border-radius:10px;background:#315bd6;color:#fff!important;text-decoration:none!important;font-size:11px;font-weight:900;letter-spacing:.5px;box-shadow:0 5px 12px rgba(49,91,214,.18)}
+#dashboard .video-open-link:active{transform:scale(.97)}
+#dashboard .video-open-disabled{font-size:11px;color:#9aa4b5}
+@media(max-width:480px){#dashboard .student-videos{padding:16px!important}#dashboard .video-list-row{gap:9px}#dashboard .video-list-symbol{flex-basis:38px;width:38px;height:38px}#dashboard .video-list-details b{font-size:13px}#dashboard .video-open-link{min-width:58px;min-height:35px;padding:7px 9px}}
