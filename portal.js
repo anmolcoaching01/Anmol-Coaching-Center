@@ -243,7 +243,17 @@ async function renderAdmin(user){
   document.querySelectorAll("[data-delete-video]").forEach(b=>b.onclick=async()=>{if(!confirm("Video ko platform se delete karein? Google Drive ki original file delete nahi hogi."))return;try{await deleteDoc(doc(db,"videos",b.dataset.deleteVideo));await renderAdmin(user);}catch(e){alert("Video delete nahi hua: "+e.message);}});
   document.querySelectorAll("[data-grade-attempt]").forEach(btn=>btn.onclick=async()=>{try{btn.disabled=true;const snap=await getDoc(doc(db,"attempts",btn.dataset.gradeAttempt));if(!snap.exists())throw new Error("Submission not found.");const a=snap.data();const keySnap=await getDoc(doc(db,"testKeys",a.testId));if(!keySnap.exists())throw new Error("Answer key missing.");const key=keySnap.data().answerKey||[];const score=(a.answers||[]).reduce((sum,v,i)=>sum+(Number(v)===Number(key[i])?1:0),0);await setDoc(doc(db,"results",btn.dataset.gradeAttempt),{studentId:a.studentId,studentName:a.studentName,testId:a.testId,testTitle:a.testTitle,score,total:key.length,released:true,gradedBy:user.uid,gradedAt:serverTimestamp()});await setDoc(doc(db,"attempts",btn.dataset.gradeAttempt),{status:"graded",score,total:key.length},{merge:true});alert("Result released: "+score+"/"+key.length);await renderAdmin(user);}catch(err){btn.disabled=false;alert(err.message);}});
 }
-function driveFileId(url){try{const u=new URL(url);if(u.protocol!=="https:"||!["drive.google.com","docs.google.com"].includes(u.hostname))return "";const m=u.pathname.match(/\\/file\\/d\\/([a-zA-Z0-9_-]+)/);return m?m[1]:"";}catch{return "";}}
+function driveFileId(url){
+ try{
+  const u=new URL(url);
+  if(u.protocol!=="https:"||!["drive.google.com","docs.google.com"].includes(u.hostname))return "";
+  const parts=u.pathname.split("/");
+  const i=parts.indexOf("file");
+  if(i>=0&&parts[i+1]==="d"&&parts[i+2])return parts[i+2];
+  const id=u.searchParams.get("id");
+  return id||"";
+ }catch{return "";}
+}
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}function escapeAttr(s){return escapeHtml(s);}
 onAuthStateChanged(auth,async user=>{if(user&&!adminLoginInProgress){try{await routeUser(user);}catch(e){message(isAdminAccount(user)?"adminMessage":"studentMessage",e.message||"Login failed.","error");}}});
 window.__ANMOL_PORTAL_READY__=true;
