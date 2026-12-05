@@ -362,3 +362,34 @@ body:has(.app-home) .app-bottom-nav a.active{background:#edf2ff;color:#3157d5}
  body:has(.app-home) .app-shortcuts{grid-template-columns:1fr 1fr}
  body:has(.app-home) .app-tile{min-height:112px}
 }
+
+
+/* FIX: homepage brand header must contain the logo and title */
+@media(max-width:600px){
+ body:has(.app-home) .site-header{
+  height:88px!important;
+  min-height:88px!important;
+ }
+ body:has(.app-home) .site-header .nav-wrap{
+  height:88px!important;
+  min-height:88px!important;
+  padding-top:0!important;
+  padding-bottom:0!important;
+  display:flex!important;
+  align-items:center!important;
+ }
+ body:has(.app-home) .site-header .brand{
+  display:flex!important;
+  align-items:center!important;
+  line-height:1.2!important;
+  margin:0!important;
+ }
+ body:has(.app-home) .site-header .brand-logo-img{
+  width:58px!important;
+  height:58px!important;
+  flex:0 0 58px!important;
+ }
+ body:has(.app-home) .app-welcome{
+  padding-top:22px!important;
+ }
+}
