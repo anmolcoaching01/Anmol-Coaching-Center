@@ -302,3 +302,8 @@ body{font-family:'DM Sans','Hind',sans-serif}
 .app-tile>span:nth-child(2){min-width:0!important}
 .app-tile b,.app-tile small{overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}
 .nav-cta{white-space:normal!important}
+
+/* ANMOL custom vector brand mark */
+.brand-logo-img{display:block;object-fit:contain;padding:0;background:transparent!important;box-shadow:none!important;border-radius:0!important;width:48px;height:48px;}
+.footer .brand-logo-img{filter:drop-shadow(0 3px 8px #0005)}
+@media(max-width:560px){.brand-logo-img{width:42px;height:42px}}
