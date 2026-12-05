@@ -122,6 +122,7 @@ async function renderStudent(user,data){
  tick();clock=setInterval(tick,1000);
  window.onbeforeunload=ev=>{if(!finished){ev.preventDefault();ev.returnValue="Test abhi chal raha hai.";}};
 }
+}
  home();
 }
 async function renderAdmin(user){
@@ -283,4 +284,3 @@ function driveFileId(url){
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}function escapeAttr(s){return escapeHtml(s);}
 onAuthStateChanged(auth,async user=>{if(user&&!adminLoginInProgress){try{await routeUser(user);}catch(e){message(isAdminAccount(user)?"adminMessage":"studentMessage",e.message||"Login failed.","error");}}});
 window.__ANMOL_PORTAL_READY__=true;
-}
