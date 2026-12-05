@@ -699,3 +699,10 @@ body{margin:0!important;padding:0 0 28px!important}
   .auth-track.admin-active{transform:translateX(-50%)!important}
   .auth-track>.panel{display:block!important;flex:0 0 50%!important;width:50%!important;min-width:50%!important;max-width:50%!important;margin:0!important;box-sizing:border-box!important}
 }
+
+
+/* Bidirectional login slide: left to Admin, right to Student */
+.auth-window{overflow:hidden!important;touch-action:pan-y!important}
+.auth-track{transform:translate3d(0,0,0)!important;transition:transform .48s cubic-bezier(.22,.75,.25,1)!important;will-change:transform!important}
+.auth-track.admin-active{transform:translate3d(-50%,0,0)!important}
+@media(prefers-reduced-motion:reduce){.auth-track{transition:none!important}}
