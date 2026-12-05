@@ -669,3 +669,16 @@ body{margin:0!important;padding:0 0 28px!important}
 }
 /* ANMOL custom vector brand mark */
 .portal-brand-logo{display:block;width:46px;height:46px;object-fit:contain;padding:0;background:transparent!important;box-shadow:none!important;border-radius:0!important;animation:none!important}
+
+/* Google Drive video library */
+#dashboard .video-manager #videoForm label{display:grid;gap:7px;font-size:12px;font-weight:800;color:#3e4d68}
+#dashboard .video-manager #videoForm input,#dashboard .video-manager #videoForm select,#dashboard .video-manager #videoForm textarea{width:100%;min-height:46px;padding:11px 13px;border:1px solid #dfe6f1;border-radius:11px;background:#fbfcff;color:#172b50;font:14px 'DM Sans','Hind',sans-serif}
+#dashboard .video-manager #videoForm .publish-field{grid-column:1/-1}
+#dashboard .video-manager #videoForm .save-test-btn{width:100%;min-height:48px;margin-top:14px;border-radius:12px}
+#dashboard .video-manager>.item{padding:13px 0;border-top:1px solid #edf1f7;gap:12px;align-items:center}
+#dashboard .video-manager .item-actions{display:flex;flex-wrap:wrap;gap:6px}
+.video-student-card{overflow:hidden;border:1px solid #e5eaf2;border-radius:14px;margin:14px 0;background:#fff}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#101828;overflow:hidden}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-info{padding:12px 14px}.video-info b{display:block;font-size:14px}.video-info p,.video-info span{display:block;margin:5px 0 0;font-size:12px;line-height:1.5;color:#667085}
+@media(max-width:520px){#dashboard .video-manager #videoForm .builder-grid{grid-template-columns:1fr}#dashboard .video-manager #videoForm .publish-field{grid-column:auto}#dashboard .video-manager>.item{align-items:flex-start;flex-direction:column}}
