@@ -81,7 +81,7 @@ service cloud.firestore {
    );
    allow delete: if isAdmin();
   }
-  match /materials/{id}{
+  match /videos/{id}{\n   allow read: if isAdmin() || (isApprovedStudent() && resource.data.active == true && (resource.data.targetClass == "all" || resource.data.targetClass == get(/databases/$(database)/documents/students/$(request.auth.uid)).data.className));\n   allow create, update, delete: if isAdmin();\n  }\n  match /materials/{id}{
    allow read: if isAdmin() || (isApprovedStudent() && resource.data.active == true);
    allow create, update, delete: if isAdmin();
   }
