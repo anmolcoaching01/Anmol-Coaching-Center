@@ -82,23 +82,10 @@ function mountPageNavigation(items,initial="Overview"){
   head.querySelector(".page-back").onclick=showHome;
  });
  const home=document.createElement("section");home.className="portal-home-screen";
- const homeTitle=document.createElement("div");homeTitle.className="portal-home-title";
- const greeting=(root.querySelector(".dash-head h1")?.textContent||"Welcome").replace(/^Welcome,\\s*/i,"");
- homeTitle.innerHTML='<div class="pw-home-kicker">ANMOL LEARNING PLATFORM</div><h2>Hello, '+escapeHtml(greeting)+' 👋</h2><p>Your learning journey starts here</p>';
- const quickHead=document.createElement("div");quickHead.className="pw-section-head";quickHead.innerHTML='<h3>Quick Access</h3><span>Explore</span>';
- const zone=document.createElement("div");zone.className="pw-study-zone";
- const zoneHead=document.createElement("div");zoneHead.className="pw-section-head";zoneHead.innerHTML='<h3>My Study Zone</h3><span>ANMOL</span>';
- const zoneCards=document.createElement("div");zoneCards.className="pw-zone-cards";
- const bottom=document.createElement("nav");bottom.className="pw-bottom-nav";bottom.setAttribute("aria-label","Main navigation");
- const isAdmin=items.some(x=>/students|approvals/i.test(x.name||""));
- const findPage=(terms)=>items.find(x=>x.name!=="Overview"&&terms.some(t=>(x.name+" "+(x.label||"")).toLowerCase().includes(t)));
- const navTargets=[{label:"Home",icon:"⌂",home:true},{label:isAdmin?"Students":"Study",icon:isAdmin?"♙":"▤",item:findPage(isAdmin?["student"]:["material","study"])},{label:"Tests",icon:"✓",item:findPage(["test"])},{label:isAdmin?"Videos":"Videos",icon:"▷",item:findPage(["video"])}];
- navTargets.forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.className="pw-bottom-item"+(i===0?" active":"");b.innerHTML='<span class="pw-bottom-symbol">'+n.icon+'</span><span>'+n.label+'</span>';b.onclick=()=>{bottom.querySelectorAll("button").forEach(x=>x.classList.remove("active"));b.classList.add("active");if(n.home)showHome();else if(n.item)activate(n.item.name);};bottom.appendChild(b);});
- const studyItems=items.filter(x=>x.name!=="Overview");
- studyItems.forEach(item=>{const card=document.createElement("button");card.type="button";card.className="portal-menu-button";const icon=menu.querySelectorAll(".portal-menu-button")[studyItems.indexOf(item)]?.querySelector(".portal-menu-icon")?.cloneNode(true);const label=document.createElement("span");label.className="portal-menu-label";label.textContent=item.label||item.name;if(icon)card.append(icon,label);else card.append(label);card.onclick=()=>activate(item.name);zoneCards.appendChild(card);});
- home.append(homeTitle,quickHead,menu,zoneHead,zoneCards);root.append(home,pages,bottom);
- function showHome(){home.hidden=false;pages.hidden=true;pages.querySelectorAll(".app-page").forEach(p=>p.classList.remove("active"));bottom.querySelectorAll("button").forEach((x,i)=>x.classList.toggle("active",i===0));}
- function activate(name){home.hidden=true;pages.hidden=false;pages.querySelectorAll(".app-page").forEach(p=>p.classList.toggle("active",p.dataset.page===name));bottom.querySelectorAll("button").forEach((x,i)=>x.classList.toggle("active",navTargets[i]?.item?.name===name));}
+ const homeTitle=document.createElement("div");homeTitle.className="portal-home-title";homeTitle.innerHTML='<span>ANMOL LEARNING PLATFORM</span><h2>Dashboard</h2>';
+ home.append(homeTitle,menu);root.append(home,pages);
+ function showHome(){home.hidden=false;pages.hidden=true;pages.querySelectorAll(".app-page").forEach(p=>p.classList.remove("active"));}
+ function activate(name){home.hidden=true;pages.hidden=false;pages.querySelectorAll(".app-page").forEach(p=>p.classList.toggle("active",p.dataset.page===name));}
  showHome();
 }
 
