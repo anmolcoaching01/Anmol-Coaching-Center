@@ -283,3 +283,4 @@ function driveFileId(url){
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}function escapeAttr(s){return escapeHtml(s);}
 onAuthStateChanged(auth,async user=>{if(user&&!adminLoginInProgress){try{await routeUser(user);}catch(e){message(isAdminAccount(user)?"adminMessage":"studentMessage",e.message||"Login failed.","error");}}});
 window.__ANMOL_PORTAL_READY__=true;
+}
