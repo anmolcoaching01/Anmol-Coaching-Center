@@ -775,3 +775,148 @@ body.video-modal-open{overflow:hidden!important}
  #dashboard .portal-menu-icon .real-icon{width:31px!important;height:31px!important}
  #dashboard .portal-menu-label{font-size:13px!important}
 }
+
+
+/* WHATSAPP CENTER PREMIUM MOTION REFRESH */
+#dashboard .app-page[data-page="WhatsApp"] .dash-card{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(18px,3vw,30px)!important;
+  border:1px solid #dfe7f5!important;border-radius:26px!important;
+  background:linear-gradient(145deg,#ffffff 0%,#f8fbff 62%,#f0f5ff 100%)!important;
+  box-shadow:0 18px 48px rgba(20,38,75,.09),inset 0 1px 0 #fff!important;
+  animation:waCardEnter .65s cubic-bezier(.2,.75,.25,1) both;
+}
+#dashboard .app-page[data-page="WhatsApp"] .dash-card:before{
+  content:"";position:absolute;z-index:-1;width:260px;height:260px;right:-125px;top:-145px;
+  border-radius:50%;background:radial-gradient(circle,#dff8eb 0%,rgba(223,248,235,0) 70%);
+  pointer-events:none;animation:waGlowFloat 8s ease-in-out infinite alternate;
+}
+#dashboard .app-page[data-page="WhatsApp"] .section-heading{position:relative;display:flex;align-items:flex-start;gap:14px;margin:0 0 20px!important;padding:0 0 18px;border-bottom:1px solid #e8edf5}
+#dashboard .app-page[data-page="WhatsApp"] .section-heading:before{
+  content:"";flex:0 0 48px;width:48px;height:48px;border-radius:16px;
+  background:linear-gradient(145deg,#16a66a,#087b50);box-shadow:0 9px 22px rgba(16,150,91,.22);
+}
+#dashboard .app-page[data-page="WhatsApp"] .section-heading:after{
+  content:"";position:absolute;left:13px;top:13px;width:22px;height:22px;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5Z'/%3E%3Cpath d='M8.5 9.2c.5 2.2 2.1 3.8 4.3 4.4l1.4-1.2 2 1c-.2 1.5-1.2 2.4-2.7 2.4-3.3-.5-5.7-2.9-6.2-6.2 0-1.2.8-2.1 2-2.3l1 2-1.8 1.9'/%3E%3C/svg%3E");
+}
+#dashboard .app-page[data-page="WhatsApp"] .section-heading .section-kicker{font-size:10px!important;letter-spacing:1.8px!important;color:#0b9660!important;font-weight:900!important}
+#dashboard .app-page[data-page="WhatsApp"] .section-heading h3{margin:5px 0 5px!important;font-size:clamp(22px,4vw,28px)!important;line-height:1.15!important;letter-spacing:-.8px!important;color:#14264b!important}
+#dashboard .app-page[data-page="WhatsApp"] .section-heading p{margin:0!important;font-size:13px!important;line-height:1.65!important;color:#687791!important}
+#dashboard .app-page[data-page="WhatsApp"] .whatsapp-config-note{
+  position:relative;margin:0 0 20px!important;padding:15px 16px 15px 46px!important;
+  border:1px solid #d9eee4!important;border-radius:16px!important;
+  background:linear-gradient(110deg,#effbf4,#f6fcf8)!important;color:#3c6653!important;
+  font:13px/1.7 'DM Sans','Hind',sans-serif!important;box-shadow:inset 3px 0 #16a66a;
+}
+#dashboard .app-page[data-page="WhatsApp"] .whatsapp-config-note:before{
+  content:"i";position:absolute;left:15px;top:15px;width:20px;height:20px;display:grid;place-items:center;
+  border-radius:50%;background:#d6f4e3;color:#087b50;font:bold 13px Georgia,serif;
+}
+#dashboard .app-page[data-page="WhatsApp"] #waComposer{
+  margin:0!important;padding:clamp(15px,2.5vw,22px)!important;border:1px solid #e3eaf5!important;
+  border-radius:20px!important;background:rgba(255,255,255,.88)!important;
+  box-shadow:0 8px 26px rgba(26,49,91,.045)!important;
+}
+#dashboard .app-page[data-page="WhatsApp"] #waComposer .builder-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:15px!important}
+#dashboard .app-page[data-page="WhatsApp"] #waComposer label{display:grid!important;gap:8px!important;font-size:12px!important;font-weight:800!important;color:#3d4e6d!important}
+#dashboard .app-page[data-page="WhatsApp"] #waComposer label:before{content:none!important}
+#dashboard .app-page[data-page="WhatsApp"] #waComposer .publish-field{grid-column:1/-1!important}
+#dashboard .app-page[data-page="WhatsApp"] #waComposer select,
+#dashboard .app-page[data-page="WhatsApp"] #waComposer textarea{
+  width:100%!important;min-height:48px!important;padding:13px 14px!important;border:1px solid #dce5f1!important;
+  border-radius:12px!important;background:#f9fbff!important;color:#1b2e51!important;
+  font:14px/1.5 'DM Sans','Hind',sans-serif!important;outline:none!important;transition:border-color .2s,box-shadow .2s,background .2s!important;
+}
+#dashboard .app-page[data-page="WhatsApp"] #waComposer textarea{min-height:118px!important;resize:vertical!important}
+#dashboard .app-page[data-page="WhatsApp"] #waComposer select:focus,
+#dashboard .app-page[data-page="WhatsApp"] #waComposer textarea:focus{border-color:#16a66a!important;background:#fff!important;box-shadow:0 0 0 4px rgba(22,166,106,.11)!important}
+#dashboard .app-page[data-page="WhatsApp"] #waComposer .save-test-btn,
+#dashboard .app-page[data-page="WhatsApp"] #waOpenNext{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+  min-height:49px!important;padding:13px 20px!important;border:0!important;border-radius:13px!important;
+  background:linear-gradient(110deg,#0b8756,#16ad70)!important;color:#fff!important;
+  font-size:13px!important;font-weight:900!important;letter-spacing:.15px!important;
+  box-shadow:0 9px 22px rgba(13,145,88,.2)!important;transition:transform .2s,box-shadow .2s,filter .2s!important;
+}
+#dashboard .app-page[data-page="WhatsApp"] #waComposer .save-test-btn{width:100%!important;margin-top:17px!important}
+#dashboard .app-page[data-page="WhatsApp"] #waComposer .save-test-btn:before{content:"✦";font-size:15px}
+#dashboard .app-page[data-page="WhatsApp"] #waComposer .save-test-btn:hover,
+#dashboard .app-page[data-page="WhatsApp"] #waOpenNext:hover{transform:translateY(-2px)!important;filter:brightness(1.04)!important;box-shadow:0 13px 26px rgba(13,145,88,.25)!important}
+#dashboard .app-page[data-page="WhatsApp"] #waComposer .save-test-btn:active,
+#dashboard .app-page[data-page="WhatsApp"] #waOpenNext:active{transform:scale(.985)!important}
+#dashboard .app-page[data-page="WhatsApp"] #waRecipients{margin-top:22px!important;animation:waFadeUp .45s ease both}
+#dashboard .app-page[data-page="WhatsApp"] .wa-bulk-toolbar{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;
+  padding:17px!important;border:1px solid #e2eaf5!important;border-radius:17px 17px 0 0!important;
+  background:linear-gradient(110deg,#f4f8ff,#fbfdff)!important;
+}
+#dashboard .app-page[data-page="WhatsApp"] .wa-bulk-toolbar>div:first-child b{display:block;font-size:15px!important;color:#172b50!important}
+#dashboard .app-page[data-page="WhatsApp"] .wa-bulk-toolbar>div:first-child p{margin:5px 0 0!important;font-size:12px!important;color:#7b879c!important}
+#dashboard .app-page[data-page="WhatsApp"] .wa-select-actions{display:flex!important;gap:7px!important;flex-wrap:wrap!important}
+#dashboard .app-page[data-page="WhatsApp"] .wa-select-actions button,
+#dashboard .app-page[data-page="WhatsApp"] #waResetQueue{
+  min-height:35px!important;padding:8px 12px!important;border:1px solid #dce5f1!important;border-radius:10px!important;
+  background:#fff!important;color:#405575!important;font-size:11px!important;font-weight:800!important;transition:.2s!important;
+}
+#dashboard .app-page[data-page="WhatsApp"] .wa-select-actions button:hover,
+#dashboard .app-page[data-page="WhatsApp"] #waResetQueue:hover{border-color:#9db4eb!important;background:#f2f6ff!important}
+#dashboard .app-page[data-page="WhatsApp"] .wa-queue-toolbar{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;
+  padding:13px 16px!important;background:#f6fbf8!important;border-left:1px solid #dceee4!important;border-right:1px solid #dceee4!important;
+}
+#dashboard .app-page[data-page="WhatsApp"] #waSelectedCount{font-size:12px!important;font-weight:900!important;color:#087b50!important}
+#dashboard .app-page[data-page="WhatsApp"] .wa-queue-toolbar>div{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important}
+#dashboard .app-page[data-page="WhatsApp"] #waOpenNext{min-height:37px!important;padding:9px 13px!important;font-size:11px!important}
+#dashboard .app-page[data-page="WhatsApp"] #waOpenNext:before{content:"↗";font-size:14px}
+#dashboard .app-page[data-page="WhatsApp"] #waOpenNext:disabled,
+#dashboard .app-page[data-page="WhatsApp"] #waResetQueue:disabled{opacity:.45!important;cursor:not-allowed!important;transform:none!important}
+#dashboard .app-page[data-page="WhatsApp"] .wa-bulk-list{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;
+  padding:14px!important;border:1px solid #e2eaf5!important;border-top:0!important;border-radius:0 0 17px 17px!important;background:#fff!important;
+}
+#dashboard .app-page[data-page="WhatsApp"] .wa-bulk-row{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;
+  min-width:0!important;margin:0!important;padding:12px!important;border:1px solid #e8edf5!important;
+  border-radius:13px!important;background:#fff!important;transition:transform .2s,border-color .2s,box-shadow .2s!important;
+}
+#dashboard .app-page[data-page="WhatsApp"] .wa-bulk-row:hover{transform:translateY(-2px)!important;border-color:#c9d8f5!important;box-shadow:0 8px 20px rgba(24,48,91,.07)!important}
+#dashboard .app-page[data-page="WhatsApp"] .wa-select-label{display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;cursor:pointer!important}
+#dashboard .app-page[data-page="WhatsApp"] .wa-select-label input{width:18px!important;height:18px!important;flex:0 0 18px!important;accent-color:#119665!important}
+#dashboard .app-page[data-page="WhatsApp"] .wa-select-label span{display:grid!important;gap:4px!important;min-width:0!important}
+#dashboard .app-page[data-page="WhatsApp"] .wa-select-label b{font-size:13px!important;line-height:1.3!important;color:#1a2e51!important;overflow-wrap:anywhere!important}
+#dashboard .app-page[data-page="WhatsApp"] .wa-select-label small{font-size:10px!important;color:#7c899e!important;line-height:1.4!important}
+#dashboard .app-page[data-page="WhatsApp"] .wa-link{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;
+  min-width:54px!important;min-height:34px!important;padding:8px 11px!important;border-radius:9px!important;
+  background:#e9f8f0!important;color:#087b50!important;text-decoration:none!important;font-size:11px!important;font-weight:900!important;
+  transition:.2s!important;
+}
+#dashboard .app-page[data-page="WhatsApp"] .wa-link:hover{background:#0e9b62!important;color:#fff!important;transform:translateY(-1px)!important}
+#dashboard .app-page[data-page="WhatsApp"] .resource-note{margin:12px 0 0!important;padding:12px 14px!important;border-radius:12px!important;font-size:11px!important;line-height:1.6!important}
+@keyframes waCardEnter{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes waFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes waGlowFloat{from{transform:translate3d(0,0,0)}to{transform:translate3d(-18px,16px,0)}}
+@media(max-width:600px){
+ #dashboard .app-page[data-page="WhatsApp"] .dash-card{padding:16px!important;border-radius:21px!important}
+ #dashboard .app-page[data-page="WhatsApp"] .section-heading{gap:11px;margin-bottom:15px!important;padding-bottom:15px}
+ #dashboard .app-page[data-page="WhatsApp"] .section-heading:before{flex-basis:42px;width:42px;height:42px;border-radius:14px}
+ #dashboard .app-page[data-page="WhatsApp"] .section-heading:after{left:11px;top:11px;width:20px;height:20px}
+ #dashboard .app-page[data-page="WhatsApp"] .section-heading h3{font-size:21px!important}
+ #dashboard .app-page[data-page="WhatsApp"] .section-heading p{font-size:11px!important}
+ #dashboard .app-page[data-page="WhatsApp"] #waComposer{padding:13px!important}
+ #dashboard .app-page[data-page="WhatsApp"] #waComposer .builder-grid{grid-template-columns:1fr!important;gap:12px!important}
+ #dashboard .app-page[data-page="WhatsApp"] #waComposer .publish-field{grid-column:auto!important}
+ #dashboard .app-page[data-page="WhatsApp"] .wa-bulk-toolbar{align-items:flex-start!important;flex-direction:column!important;padding:13px!important}
+ #dashboard .app-page[data-page="WhatsApp"] .wa-queue-toolbar{align-items:flex-start!important;flex-direction:column!important;padding:12px!important}
+ #dashboard .app-page[data-page="WhatsApp"] .wa-queue-toolbar>div{width:100%!important}
+ #dashboard .app-page[data-page="WhatsApp"] #waOpenNext{flex:1!important}
+ #dashboard .app-page[data-page="WhatsApp"] .wa-bulk-list{grid-template-columns:1fr!important;padding:10px!important}
+ #dashboard .app-page[data-page="WhatsApp"] .wa-bulk-row{padding:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #dashboard .app-page[data-page="WhatsApp"] .dash-card,
+ #dashboard .app-page[data-page="WhatsApp"] #waRecipients,
+ #dashboard .app-page[data-page="WhatsApp"] .dash-card:before{animation:none!important}
+ #dashboard .app-page[data-page="WhatsApp"] *{transition:none!important}
+}
