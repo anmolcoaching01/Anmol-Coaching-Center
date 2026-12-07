@@ -1152,3 +1152,32 @@ body{
 @media(prefers-reduced-motion:reduce){
  #dashboard .portal-menu-button{animation:none!important;transition:none!important}
 }
+
+
+/* 2026-12-07: readable mobile typography and consistent portal spacing */
+#app,.shell,#dashboard{font-size:15px!important}
+.panel label{font-size:14px!important;line-height:1.45!important}
+.panel input,.panel select{font-size:16px!important;min-height:48px!important}
+.panel .muted,.panel p{font-size:14px!important;line-height:1.65!important}
+#dashboard .portal-menu-label{font-size:15px!important;line-height:1.4!important}
+#dashboard .app-page-heading .page-heading-top span{font-size:11px!important}
+#dashboard .app-page-heading h2{font-size:clamp(25px,4vw,32px)!important}
+#dashboard .app-page.active button,#dashboard .app-page.active input,#dashboard .app-page.active select,#dashboard .app-page.active textarea{font-size:14px}
+#dashboard .app-page.active input,#dashboard .app-page.active select,#dashboard .app-page.active textarea{min-height:46px}
+#dashboard .app-page.active p,#dashboard .app-page.active label,#dashboard .app-page.active .muted{font-size:14px;line-height:1.6}
+@media(max-width:600px){
+ #dashboard .portal-menu-button{min-height:112px!important;grid-template-columns:44px minmax(0,1fr) 8px!important;gap:9px!important;padding:13px 10px!important}
+ #dashboard .portal-menu-icon{width:44px!important;height:44px!important}
+ #dashboard .portal-menu-label{font-size:14px!important;line-height:1.35!important}
+ #dashboard>.dash-head h1{font-size:21px!important}
+ #dashboard>.dash-head .logout{font-size:13px!important}
+ #dashboard .app-page-heading .page-heading-top span{font-size:11px!important}
+ #dashboard .app-page-heading .page-back{font-size:13px!important;padding:10px 13px!important}
+ #dashboard .app-page-heading h2{font-size:25px!important}
+ #dashboard .app-page.active>.dash-card{padding:17px!important}
+}
+@media(max-width:360px){
+ #dashboard .portal-menu-button{grid-template-columns:40px minmax(0,1fr) 7px!important;padding:11px 8px!important}
+ #dashboard .portal-menu-icon{width:40px!important;height:40px!important}
+ #dashboard .portal-menu-label{font-size:13px!important}
+}
