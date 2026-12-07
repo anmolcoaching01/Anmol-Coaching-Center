@@ -1200,3 +1200,9 @@ body{
 .student-video-subject .video-list-row{margin:9px 0 0}
 .student-video-subject .video-list-details p{font-size:13px}
 @media(max-width:600px){.student-video-subject{padding:11px;margin:12px 0 16px}.student-video-subject>h4{font-size:16px}}
+
+/* Subject-wise student video library */
+.student-video-subject{margin:16px 0 22px;padding:14px;border:1px solid #f0e5df;border-radius:16px;background:#fff}
+.student-video-subject>h4{margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid #f0e5df;color:#e7653a;font-size:17px;font-weight:800}
+.student-video-subject .video-list-row{margin:9px 0 0}
+@media(max-width:600px){.student-video-subject{padding:11px;margin:12px 0 16px}.student-video-subject>h4{font-size:16px}}
