@@ -687,3 +687,27 @@ body:has(main.app-home) .app-bottom-nav a.active{background:#fff0e8!important;co
  body:has(main.app-home) .app-welcome-copy h1{font-size:28px!important}
  body:has(main.app-home) .app-tile b{font-size:15px!important}
 }
+
+
+/* PAYMENT GUIDE: restore natural vertical touch scrolling and keep CTA reachable */
+html:has(body.payment-guide-page),body.payment-guide-page{height:100%!important;min-height:100%!important;overflow:hidden!important;overscroll-behavior:auto!important}
+body.payment-guide-page{position:fixed!important;inset:0!important;display:flex!important;flex-direction:column!important}
+body.payment-guide-page>main{display:block!important;flex:1 1 auto!important;min-height:0!important;height:auto!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;overscroll-behavior-y:contain!important;padding-bottom:24px!important}
+body.payment-guide-page>main>.page-hero{padding:26px 0!important}
+body.payment-guide-page>main>.section{display:block!important;overflow:visible!important;min-height:max-content!important;padding:22px 0 38px!important}
+body.payment-guide-page>main>.section>.container{height:auto!important;min-height:0!important;overflow:visible!important;padding-bottom:22px!important}
+body.payment-guide-page .steps{display:grid!important;grid-template-columns:1fr!important;max-height:none!important;overflow:visible!important;gap:13px!important}
+body.payment-guide-page .step{min-height:0!important;padding:18px!important}
+body.payment-guide-page .notice{margin-top:18px!important}
+body.payment-guide-page .guide-fee-cta{display:flex!important;justify-content:center!important;align-items:center!important;min-height:54px!important;width:min(100%,360px)!important;margin:24px auto 12px!important;padding:15px 22px!important;font-size:15px!important;border-radius:14px!important;visibility:visible!important;opacity:1!important}
+body.payment-guide-page .app-bottom-nav{position:relative!important;flex:0 0 auto!important}
+@media(max-width:600px){
+ body.payment-guide-page>main>.page-hero{padding:20px 0!important}
+ body.payment-guide-page>main>.page-hero h1{font-size:27px!important;line-height:1.25!important}
+ body.payment-guide-page>main>.page-hero p{font-size:14px!important;line-height:1.6!important}
+ body.payment-guide-page>main>.section{padding:16px 0 30px!important}
+ body.payment-guide-page .step{padding:15px!important}
+ body.payment-guide-page .step h3{font-size:15px!important}
+ body.payment-guide-page .step p{font-size:14px!important;line-height:1.65!important}
+ body.payment-guide-page .guide-fee-cta{width:100%!important;margin:20px auto 12px!important}
+}
