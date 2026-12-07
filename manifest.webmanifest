@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "ANMOL Learning Platform",
-  "short_name": "ANMOL",
-  "description": "Anmol Coaching Center student learning and support platform",
+  "name": "ANVPS LEARNING PLATFORM",
+  "short_name": "ANVPS",
+  "description": "ANVPS Learning Platform for Anmol Coaching Center students",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
