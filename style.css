@@ -822,3 +822,72 @@ body.payment-guide-page nav.app-bottom-nav{
  body.payment-guide-page .guide-fee-cta{width:calc(100% - 32px)!important;margin:22px auto 30px!important}
  body.payment-guide-page nav.app-bottom-nav{position:static!important;min-height:70px!important;padding-bottom:calc(8px + env(safe-area-inset-bottom))!important}
 }
+
+
+/* GUIDE PAGE: fixed bottom navigation + independently scrollable page content */
+html:has(body.payment-guide-page){
+ position:static!important;
+ width:100%!important;
+ height:auto!important;
+ min-height:100%!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+}
+body.payment-guide-page{
+ position:static!important;
+ inset:auto!important;
+ display:block!important;
+ width:100%!important;
+ height:auto!important;
+ min-height:100vh!important;
+ max-height:none!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ padding:0 0 calc(76px + env(safe-area-inset-bottom))!important;
+ touch-action:pan-y!important;
+ -webkit-overflow-scrolling:touch!important;
+}
+body.payment-guide-page>main{
+ display:block!important;
+ position:relative!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ overflow:visible!important;
+ padding:0 0 24px!important;
+}
+body.payment-guide-page .guide-fee-cta{
+ position:relative!important;
+ display:flex!important;
+ visibility:visible!important;
+ opacity:1!important;
+ z-index:2!important;
+ width:min(100%,360px)!important;
+ min-height:54px!important;
+ margin:24px auto 32px!important;
+}
+body.payment-guide-page nav.app-bottom-nav{
+ position:fixed!important;
+ left:0!important;
+ right:0!important;
+ bottom:0!important;
+ top:auto!important;
+ z-index:9999!important;
+ display:grid!important;
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ width:100%!important;
+ height:72px!important;
+ min-height:72px!important;
+ margin:0!important;
+ flex:none!important;
+ background:#fff!important;
+ border-top:1px solid #eee3dc!important;
+ box-shadow:0 -5px 20px rgba(40,30,20,.10)!important;
+ padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;
+}
+@media(max-width:600px){
+ body.payment-guide-page{padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
+ body.payment-guide-page>main{padding-bottom:12px!important}
+ body.payment-guide-page .guide-fee-cta{width:calc(100% - 32px)!important;margin:22px auto 30px!important}
+ body.payment-guide-page nav.app-bottom-nav{height:72px!important;min-height:72px!important}
+}
