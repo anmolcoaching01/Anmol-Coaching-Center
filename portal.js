@@ -142,9 +142,9 @@ async function renderAdmin(user){
     const linkInput=$("waGroupLink"),messageInput=$("waGroupMessage"),status=$("waGroupStatus"),template=$("waGroupTemplate");
     try{linkInput.value=localStorage.getItem("anmolWaGroupInvite")||"";}catch{}
     const templates={
-      test:"Namaste sabhi students, ANVPS LEARNING PLATFORM par aapki class ke liye naya test LIVE ho gaya hai. Kripya login karke Live Tests section check karein. - ANMOL Coaching Center",
-      notice:"Namaste sabhi students, ANVPS LEARNING PLATFORM par naya notice publish hua hai. Kripya login karke Notices section check karein. - ANMOL Coaching Center",
-      fee:"Namaste parents, kripya apne bachche ki pending tuition fee jald jama kar dein. Dhanyavaad. - ANMOL Coaching Center"
+      test:"Namaste sabhi students, ANVPS LEARNING PLATFORM par aapki class ke liye naya test LIVE ho gaya hai. Kripya login karke Live Tests section check karein. - ANVPS LEARNING PLATFORM",
+      notice:"Namaste sabhi students, ANVPS LEARNING PLATFORM par naya notice publish hua hai. Kripya login karke Notices section check karein. - ANVPS LEARNING PLATFORM",
+      fee:"Namaste parents, kripya apne bachche ki pending tuition fee jald jama kar dein. Dhanyavaad. - ANVPS LEARNING PLATFORM"
     };
     template.onchange=()=>{if(templates[template.value])messageInput.value=templates[template.value];};
     const validGroupUrl=()=>{try{const u=new URL(linkInput.value.trim());return u.protocol==="https:"&&u.hostname==="chat.whatsapp.com";}catch{return false;}};
@@ -172,8 +172,8 @@ async function renderAdmin(user){
     const waTemplate=$("waTemplate"), waMessage=$("waMessage"), waRecipients=$("waRecipients");
     let preparedRecipients=[], queueIndexes=[], queuePosition=0;
     waTemplate.onchange=()=>{
-      if(waTemplate.value==="test") waMessage.value="Namaste Student, ANVPS LEARNING PLATFORM par aapki class ke liye naya test LIVE ho gaya hai. Kripya login karke Live Tests section check karein. - ANMOL Coaching Center";
-      else if(waTemplate.value==="notice") waMessage.value="Namaste Student, ANVPS LEARNING PLATFORM par aapke liye naya notice publish hua hai. Kripya login karke Notices section check karein. - ANMOL Coaching Center";
+      if(waTemplate.value==="test") waMessage.value="Namaste Student, ANVPS LEARNING PLATFORM par aapki class ke liye naya test LIVE ho gaya hai. Kripya login karke Live Tests section check karein. - ANVPS LEARNING PLATFORM";
+      else if(waTemplate.value==="notice") waMessage.value="Namaste Student, ANVPS LEARNING PLATFORM par aapke liye naya notice publish hua hai. Kripya login karke Notices section check karein. - ANVPS LEARNING PLATFORM";
     };
     const renderQueueState=()=>{
       const selected=[...waRecipients.querySelectorAll("[data-wa-select]:checked")].map(el=>Number(el.dataset.waSelect));
