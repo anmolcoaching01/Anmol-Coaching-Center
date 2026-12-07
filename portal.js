@@ -1,4 +1,4 @@
-// Firebase client setup for ANMOL Learning Platform.
+// Firebase client setup for ANVPS LEARNING PLATFORM.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, getDocs, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
@@ -31,7 +31,7 @@ function message(id,text,type=""){const el=$(id);el.textContent=text;el.classNam
 function setBusy(button,busy,label){button.disabled=busy;if(busy)button.dataset.old=button.textContent;button.textContent=busy?label:(button.dataset.old||button.textContent)}
 function requireConfig(){}
 function showDashboard(html){const intro=$("introScreen");if(intro)intro.classList.add("hidden");if(loginScreen)loginScreen.classList.add("hidden");const switcher=$("authSwitcher");if(switcher)switcher.classList.add("hidden");const dashboard=$("dashboard");if(dashboard){dashboard.classList.remove("hidden");dashboard.innerHTML=html;}window.scrollTo({top:0,behavior:"smooth"});}
-function shell(title,subtitle,body){return `<div class="dash-head"><div><div class="eyebrow">ANMOL LEARNING PLATFORM</div><h1>${title}</h1></div><button class="logout" id="logoutBtn">Sign out</button></div>${body}`;}
+function shell(title,subtitle,body){return `<div class="dash-head"><div><div class="eyebrow">ANVPS LEARNING PLATFORM</div><h1>${title}</h1></div><button class="logout" id="logoutBtn">Sign out</button></div>${body}`;}
 
 function mountPageNavigation(items,initial="Overview"){
  const root=$("dashboard"),pages=document.createElement("div"),menu=document.createElement("div");
@@ -82,7 +82,7 @@ function mountPageNavigation(items,initial="Overview"){
   head.querySelector(".page-back").onclick=showHome;
  });
  const home=document.createElement("section");home.className="portal-home-screen";
- const homeTitle=document.createElement("div");homeTitle.className="portal-home-title";homeTitle.innerHTML='<span>ANMOL LEARNING PLATFORM</span><h2>Dashboard</h2>';
+ const homeTitle=document.createElement("div");homeTitle.className="portal-home-title";homeTitle.innerHTML='<span>ANVPS LEARNING PLATFORM</span><h2>Dashboard</h2>';
  home.append(homeTitle,menu);root.append(home,pages);
  function showHome(){home.hidden=false;pages.hidden=true;pages.querySelectorAll(".app-page").forEach(p=>p.classList.remove("active"));}
  function activate(name){home.hidden=true;pages.hidden=false;pages.querySelectorAll(".app-page").forEach(p=>p.classList.toggle("active",p.dataset.page===name));}
@@ -142,8 +142,8 @@ async function renderAdmin(user){
     const linkInput=$("waGroupLink"),messageInput=$("waGroupMessage"),status=$("waGroupStatus"),template=$("waGroupTemplate");
     try{linkInput.value=localStorage.getItem("anmolWaGroupInvite")||"";}catch{}
     const templates={
-      test:"Namaste sabhi students, ANMOL Learning Platform par aapki class ke liye naya test LIVE ho gaya hai. Kripya login karke Live Tests section check karein. - ANMOL Coaching Center",
-      notice:"Namaste sabhi students, ANMOL Learning Platform par naya notice publish hua hai. Kripya login karke Notices section check karein. - ANMOL Coaching Center",
+      test:"Namaste sabhi students, ANVPS LEARNING PLATFORM par aapki class ke liye naya test LIVE ho gaya hai. Kripya login karke Live Tests section check karein. - ANMOL Coaching Center",
+      notice:"Namaste sabhi students, ANVPS LEARNING PLATFORM par naya notice publish hua hai. Kripya login karke Notices section check karein. - ANMOL Coaching Center",
       fee:"Namaste parents, kripya apne bachche ki pending tuition fee jald jama kar dein. Dhanyavaad. - ANMOL Coaching Center"
     };
     template.onchange=()=>{if(templates[template.value])messageInput.value=templates[template.value];};
@@ -172,8 +172,8 @@ async function renderAdmin(user){
     const waTemplate=$("waTemplate"), waMessage=$("waMessage"), waRecipients=$("waRecipients");
     let preparedRecipients=[], queueIndexes=[], queuePosition=0;
     waTemplate.onchange=()=>{
-      if(waTemplate.value==="test") waMessage.value="Namaste Student, ANMOL Learning Platform par aapki class ke liye naya test LIVE ho gaya hai. Kripya login karke Live Tests section check karein. - ANMOL Coaching Center";
-      else if(waTemplate.value==="notice") waMessage.value="Namaste Student, ANMOL Learning Platform par aapke liye naya notice publish hua hai. Kripya login karke Notices section check karein. - ANMOL Coaching Center";
+      if(waTemplate.value==="test") waMessage.value="Namaste Student, ANVPS LEARNING PLATFORM par aapki class ke liye naya test LIVE ho gaya hai. Kripya login karke Live Tests section check karein. - ANMOL Coaching Center";
+      else if(waTemplate.value==="notice") waMessage.value="Namaste Student, ANVPS LEARNING PLATFORM par aapke liye naya notice publish hua hai. Kripya login karke Notices section check karein. - ANMOL Coaching Center";
     };
     const renderQueueState=()=>{
       const selected=[...waRecipients.querySelectorAll("[data-wa-select]:checked")].map(el=>Number(el.dataset.waSelect));
@@ -195,7 +195,7 @@ async function renderAdmin(user){
       const valid=preparedRecipients.filter(st=>st.valid);
       const missing=preparedRecipients.length-valid.length;
       const prepared=valid.map(st=>{
-        const personalized=body.replace(/\bStudent\b/g,st.name||"Student")+"\n\nANMOL Learning Platform: https://anmolcoaching01.github.io/Anmol-Coaching-Center/portal.html";
+        const personalized=body.replace(/\bStudent\b/g,st.name||"Student")+"\n\nANVPS LEARNING PLATFORM: https://anmolcoaching01.github.io/Anmol-Coaching-Center/portal.html";
         return {...st,url:"https://wa.me/91"+st.phone+"?text="+encodeURIComponent(personalized)};
       });
       preparedRecipients=prepared;
