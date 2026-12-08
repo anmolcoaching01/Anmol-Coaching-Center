@@ -1294,3 +1294,65 @@ body{
 .student-fee-step p{margin:4px 0 0;color:#707789;font-size:12px;line-height:1.5}
 .student-fee-warning{margin-top:15px;padding:13px;border-radius:11px;background:#fff7e6;color:#82621e;font-size:12px;line-height:1.6}
 @media(max-width:560px){.student-fee-card,.student-fee-guide{padding:15px}.student-fee-heading h3,.student-fee-guide h3{font-size:19px}.student-fee-tabs button{font-size:11px;padding:11px 5px}}
+
+
+/* HOME SLIDES ADMIN: contained thumbnails and clean responsive slide rows */
+#dashboard .home-slide-admin-row{
+  display:grid!important;
+  grid-template-columns:180px minmax(0,1fr)!important;
+  align-items:start!important;
+  gap:14px!important;
+  padding:14px!important;
+  margin:12px 0!important;
+  border:1px solid #e7ebf2!important;
+  border-radius:14px!important;
+  background:#fff!important;
+  overflow:hidden!important;
+}
+#dashboard .home-slide-admin-row .slide-preview{
+  display:block!important;
+  width:100%!important;
+  max-width:180px!important;
+  height:110px!important;
+  max-height:110px!important;
+  min-width:0!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  background:#f4f6fa!important;
+  border:1px solid #edf0f5!important;
+  border-radius:10px!important;
+}
+#dashboard .home-slide-admin-info{min-width:0!important;overflow-wrap:anywhere!important}
+#dashboard .home-slide-admin-info>b{display:block!important;overflow-wrap:anywhere!important}
+#dashboard .home-slide-admin-info p{margin:5px 0 10px!important;font-size:12px!important;color:#6b7890!important}
+#dashboard .home-slide-admin-info .slide-replace-label{display:grid!important;gap:6px!important;font-size:12px!important}
+#dashboard .home-slide-admin-info input[type=file]{max-width:100%!important;font-size:11px!important}
+#dashboard .home-slide-admin-row>.item-actions{
+  grid-column:1/-1!important;
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:7px!important;
+  min-width:0!important;
+}
+#dashboard .home-slide-admin-row>.item-actions button{
+  min-height:36px!important;
+  padding:8px 11px!important;
+  border-radius:9px!important;
+  font-size:11px!important;
+}
+@media(max-width:600px){
+ #dashboard .home-slide-admin-row{
+   grid-template-columns:minmax(0,1fr)!important;
+   gap:10px!important;
+   padding:12px!important;
+ }
+ #dashboard .home-slide-admin-row .slide-preview{
+   width:100%!important;
+   max-width:none!important;
+   height:auto!important;
+   max-height:190px!important;
+   aspect-ratio:16/9!important;
+   object-fit:contain!important;
+ }
+ #dashboard .home-slide-admin-row>.item-actions{grid-column:1!important}
+}
