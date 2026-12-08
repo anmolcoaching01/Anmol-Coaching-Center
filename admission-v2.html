@@ -110,9 +110,9 @@ body.admission-page nav.app-bottom-nav{position:fixed!important;left:0!important
 <div class="admission-field"><label for="mobile">WhatsApp mobile number *</label><input id="mobile" name="mobile" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required placeholder="10 अंकों का मोबाइल नंबर"></div>
 <div class="admission-field"><label for="className">Admission class *</label><select id="className" name="className" required><option value="">कक्षा चुनें</option><option>Nursery</option><option>LKG</option><option>UKG</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Other</option></select></div>
 <div class="admission-field"><label for="dob">Date of birth</label><input id="dob" name="dob" type="date"></div>
-<div class="admission-field"><label for="school">Previous school (optional)</label><input id="school" name="school" maxlength="100" placeholder="पिछले विद्यालय का नाम"></div>
+<div class="admission-field"><label for="aadhaar">Student Aadhaar number (optional)</label><input id="aadhaar" name="aadhaar" type="text" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" placeholder="12 अंकों का आधार नंबर"></div>
 <div class="admission-field full"><label for="address">Village / Address *</label><input id="address" name="address" required maxlength="180" placeholder="गाँव, पोस्ट या पूरा पता"></div>
-<div class="admission-field full"><label for="message">Any other information (optional)</label><textarea id="message" name="message" maxlength="500" placeholder="कोई अन्य जानकारी..."></textarea></div>
+
 </div>
 <button class="admission-submit" type="submit">Send Enquiry on WhatsApp&nbsp; →</button>
 
@@ -129,7 +129,7 @@ body.admission-page nav.app-bottom-nav{position:fixed!important;left:0!important
 document.getElementById("admissionForm").addEventListener("submit",function(e){
  e.preventDefault();if(!this.reportValidity())return;
  const v=id=>document.getElementById(id).value.trim();
- const lines=["*ANVPS LEARNING PLATFORM - NEW ADMISSION ENQUIRY*","", "*Student name:* "+v("studentName"),"*Father / Guardian:* "+v("parentName"),"*Mobile:* "+v("mobile"),"*Admission class:* "+v("className"),"*Date of birth:* "+(v("dob")||"Not provided"),"*Previous school:* "+(v("school")||"Not provided"),"*Address:* "+v("address"),"*Other information:* "+(v("message")||"None")];
+ const lines=["*ANVPS LEARNING PLATFORM - NEW ADMISSION ENQUIRY*","", "*Student name:* "+v("studentName"),"*Father / Guardian:* "+v("parentName"),"*Mobile:* "+v("mobile"),"*Admission class:* "+v("className"),"*Date of birth:* "+(v("dob")||"Not provided"),"*Aadhaar number:* "+(v("aadhaar")||"Not provided"),"*Address:* "+v("address")];
  const url="https://wa.me/919756201099?text="+encodeURIComponent(lines.join("\n"));
  window.location.href=url;
 });
