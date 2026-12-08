@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#3157d5"><meta name="description" content="ANVPS LEARNING PLATFORM student and parent education portal"><title>ANVPS Learning Platform | ANVPS LEARNING PLATFORM</title><link rel="stylesheet" href="style.css?v=20261208slider-fit-v1"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="app-icon.svg?v=premium3" type="image/svg+xml"></head><body>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#3157d5"><meta name="description" content="ANVPS LEARNING PLATFORM student and parent education portal"><title>ANVPS Learning Platform | ANVPS LEARNING PLATFORM</title><link rel="stylesheet" href="style.css?v=20261208slider-copy-admission-v1"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="app-icon.svg?v=premium3" type="image/svg+xml"></head><body>
 <div class="topline"><div class="container"><span>Quality Learning • Better Future</span><span>Student & Parent Support</span></div></div>
 <header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><img class="brand-mark brand-logo-img" src="logo.svg?v=premium3" alt="ANVPS LEARNING PLATFORM"><span>ANVPS LEARNING PLATFORM<small>LEARN • GROW • SUCCEED</small></span></a><button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button><nav class="nav-links"><a class="active" href="index.html">Home</a><a class="" href="portal.html">Learning Portal</a><a class="" href="contact.html">Contact</a></nav><a class="nav-cta" href="portal.html">Open Learning Portal</a></div></header>
 <main class="app-home">
@@ -13,10 +13,13 @@ const db=getFirestore(app),slider=document.getElementById("homeSlider"),dots=doc
 let slides=[],current=0,timer=null;
 function paint(){
  if(!slider)return;
- if(!slides.length){slides=[{title:"Learn Today. Lead Tomorrow.",subtitle:"हर विद्यार्थी के बेहतर भविष्य की ओर एक कदम।",url:"portal.html"}];}
- slider.innerHTML=slides.map((s,i)=>'<article class="home-slide '+(s.imageUrl?'has-image':'home-slide-fallback')+'" data-slide="'+i+'" '+(s.imageUrl?'style="background-image:linear-gradient(90deg,rgba(10,22,49,.78),rgba(10,22,49,.08)),url(&quot;'+String(s.imageUrl).replace(/&/g,"&amp;").replace(/&quot;/g,"")+'&quot;)"':'')+'><div class="home-slide-copy"><span>ANVPS LEARNING PLATFORM</span><h1>'+safe(s.title||"Learn Today. Lead Tomorrow.")+'</h1>'+(s.subtitle?'<p>'+safe(s.subtitle)+'</p>':'')+(s.buttonText?'<a href="'+safeUrl(s.buttonUrl||"portal.html")+'">'+safe(s.buttonText)+' <b>→</b></a>':'')+'</div></article>').join("");
+ if(!slides.length){slides=[{title:"Learn Today. Lead Tomorrow.",subtitle:"हर विद्यार्थी के बेहतर भविष्य की ओर एक कदम।",buttonText:"Join Now"}];}
+ slider.innerHTML=slides.map((s,i)=>'<article class="home-slide '+(s.imageUrl?'has-image':'home-slide-fallback')+'" data-slide="'+i+'">'+
+ (s.imageUrl?'<div class="home-slide-media"><img src="'+safe(s.imageUrl)+'" alt="'+safe(s.title||"ANVPS Learning Platform advertisement")+'"></div>':'<div class="home-slide-media home-slide-placeholder"><span>ANVPS</span></div>')+
+ '<div class="home-slide-copy"><span>ANVPS LEARNING PLATFORM</span><h1>'+safe(s.title||"Learn Today. Lead Tomorrow.")+'</h1>'+(s.subtitle?'<p>'+safe(s.subtitle)+'</p>':'')+
+ '<a href="admission.html">Join Now <b>→</b></a></div></article>').join("");
  dots.innerHTML=slides.map((_,i)=>'<button type="button" aria-label="Go to slide '+(i+1)+'" data-dot="'+i+'"></button>').join("");
- dots.querySelectorAll("button").forEach(b=>b.onclick=()=>show(Number(b.dataset.dot)));
+ dots.querySelectorAll("button").forEach(b=>b.onclick=()=>{show(Number(b.dataset.dot));restart()});
  show(0);clearInterval(timer);if(slides.length>1)timer=setInterval(()=>show((current+1)%slides.length),5000);
 }
 function safe(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
