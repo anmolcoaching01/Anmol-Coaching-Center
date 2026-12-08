@@ -165,17 +165,19 @@ async function renderAdmin(user){
   studentsManager.querySelectorAll("[data-open-student-class]").forEach(tile=>tile.addEventListener("click",()=>{
     const className=tile.dataset.openStudentClass;
     const rows=students.docs.filter(d=>(d.data().className||"")===className);
-    const pages=studentsPage?.parentElement;
-    if(!pages)return;
-    pages.querySelectorAll(".student-class-detail-page").forEach(p=>p.remove());
+    const dashboardRoot=$("dashboard");
+    if(!dashboardRoot||!studentsPage)return;
+    dashboardRoot.querySelectorAll(".student-class-detail-page").forEach(p=>p.remove());
     studentsPage.classList.remove("active");
     const detailPage=document.createElement("section");
     detailPage.className="app-page active student-class-detail-page";
+    detailPage.style.cssText="position:fixed!important;inset:0!important;z-index:99999!important;display:block!important;visibility:visible!important;opacity:1!important;overflow-y:auto!important;box-sizing:border-box!important;width:100%!important;height:100%!important;max-height:100dvh!important;margin:0!important;padding:18px 16px 40px!important;background:#f5f6fb!important;";
     detailPage.dataset.page="class-"+className.toLowerCase().replace(/[^a-z0-9]+/g,"-");
     detailPage.innerHTML='<div class="app-page-heading"><div class="page-heading-top"><button type="button" class="page-back" id="backToClassList">← Back to Classes</button><span>STUDENT MANAGEMENT</span></div><h2>'+escapeHtml(className)+' Students</h2></div><section class="dash-card admin-main-card"><div class="section-heading"><div><span class="section-kicker">'+escapeHtml(className)+'</span><h3>Student List</h3><p>Is class ke students ko yahan edit ya delete karein.</p></div><span class="count-chip">'+rows.length+' students</span></div><div class="student-class-detail-list">'+
       (rows.map(d=>{const st=d.data();return '<article class="item student-manage-row"><div><b>'+escapeHtml(st.name||"Student")+'</b><p>'+escapeHtml(st.email||"")+' · '+escapeHtml(st.mobile||"")+'</p></div><div class="item-actions"><button type="button" data-edit-student="'+d.id+'">Edit</button><button type="button" data-delete-student="'+d.id+'">Delete</button></div></article>';}).join("")||'<p class="empty-state">Is class mein abhi koi student nahi hai.</p>')+'</div></section>';
-    pages.appendChild(detailPage);
-    detailPage.querySelector("#backToClassList").onclick=()=>{detailPage.remove();studentsPage.classList.add("active");};
+    dashboardRoot.appendChild(detailPage);
+    window.scrollTo({top:0,behavior:"instant"});
+    detailPage.querySelector("#backToClassList").onclick=()=>{detailPage.remove();studentsPage.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});};
     detailPage.querySelectorAll("[data-edit-student]").forEach(btn=>btn.onclick=async()=>{
       const id=btn.dataset.editStudent,d=students.docs.find(x=>x.id===id);if(!d)return;
       const st=d.data();
