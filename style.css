@@ -971,3 +971,72 @@ body:has(main.app-home) .app-welcome{display:none!important}
 
 /* Ensure uploaded-slide heading and Join Now CTA remain visible below the banner */
 .home-slide.has-image .home-slide-copy{display:block!important;}
+
+
+/* FINAL HOMEPAGE SLIDER LAYOUT FIX */
+.home-slider:has(.home-slide.has-image){
+  min-height:0!important;
+  height:auto!important;
+  aspect-ratio:auto!important;
+  background:transparent!important;
+  overflow:visible!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.home-slider .home-slide{
+  background:transparent!important;
+}
+.home-slide-details{
+  display:block!important;
+  width:100%!important;
+  margin:0!important;
+  padding:22px 18px 26px!important;
+  min-height:0!important;
+  background:#fff!important;
+  color:#252b3b!important;
+  border-radius:0 0 18px 18px!important;
+  box-sizing:border-box!important;
+}
+.home-slide-details>span{
+  display:inline-flex!important;
+  padding:7px 12px!important;
+  border-radius:30px!important;
+  background:#fff0e8!important;
+  color:#df6036!important;
+  font-size:11px!important;
+  font-weight:800!important;
+  letter-spacing:1.5px!important;
+}
+.home-slide-details h1{
+  margin:13px 0 8px!important;
+  color:#252b3b!important;
+  font-size:clamp(24px,4vw,34px)!important;
+  line-height:1.2!important;
+}
+.home-slide-details p{
+  margin:0!important;
+  color:#656b78!important;
+  font-size:15px!important;
+  line-height:1.65!important;
+}
+.home-slide-details>a{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:16px!important;
+  min-height:50px!important;
+  margin-top:16px!important;
+  padding:12px 22px!important;
+  border-radius:13px!important;
+  background:#ed6a3d!important;
+  color:#fff!important;
+  font-weight:800!important;
+  text-decoration:none!important;
+  box-shadow:0 9px 20px #ed6a3d30!important;
+}
+.home-slide-details>a b{font-size:20px!important}
+@media(max-width:700px){
+ .home-slide-details{padding:18px 8px 22px!important}
+ .home-slide-details h1{font-size:25px!important}
+ .home-slide-details p{font-size:14px!important}
+}
