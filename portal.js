@@ -161,14 +161,22 @@ async function renderAdmin(user){
   if(adminLayout)adminLayout.remove();
   mountPageNavigation([{name:"Overview",nodes:overview},{name:"Create Student Account",nodes:[createStudentCard]},{name:"Home Page Slides",nodes:homeSlideManager?[homeSlideManager]:[]},{name:"Students",nodes:[studentsManager]},{name:"Test Creator",nodes:creator},{name:"Notices",nodes:notice?[notice]:[]},{name:"WhatsApp",nodes:whatsapp?[whatsapp]:[]},{name:"WhatsApp Group",nodes:groupCardNode?[groupCardNode]:[]},{name:"Results",nodes:grading?[grading]:[]},{name:"Tests",nodes:testsPage?[testsPage]:[]},{name:"Library",nodes:library?[library]:[]},{name:"Videos",nodes:videoManager?[videoManager]:[]}]);
   bindLogout();
-  const classDetail=$("studentClassDetail");
+  const studentsPage=studentsManager.closest(".app-page");
   studentsManager.querySelectorAll("[data-open-student-class]").forEach(tile=>tile.addEventListener("click",()=>{
     const className=tile.dataset.openStudentClass;
     const rows=students.docs.filter(d=>(d.data().className||"")===className);
-    classDetail.hidden=false;
-    classDetail.innerHTML='<div class="section-heading"><div><span class="section-kicker">'+escapeHtml(className)+'</span><h3>'+escapeHtml(className)+' Students</h3></div><span class="count-chip">'+rows.length+' students</span></div>'+
-      (rows.map(d=>{const st=d.data();return '<article class="item student-manage-row"><div><b>'+escapeHtml(st.name||"Student")+'</b><p>'+escapeHtml(st.email||"")+' · '+escapeHtml(st.mobile||"")+'</p></div><div class="item-actions"><button type="button" data-edit-student="'+d.id+'">Edit</button><button type="button" data-delete-student="'+d.id+'">Delete</button></div></article>';}).join("")||'<p class="empty-state">Is class mein abhi koi student nahi hai.</p>');
-    classDetail.querySelectorAll("[data-edit-student]").forEach(btn=>btn.onclick=async()=>{
+    const pages=studentsPage?.parentElement;
+    if(!pages)return;
+    pages.querySelectorAll(".student-class-detail-page").forEach(p=>p.remove());
+    studentsPage.classList.remove("active");
+    const detailPage=document.createElement("section");
+    detailPage.className="app-page active student-class-detail-page";
+    detailPage.dataset.page="class-"+className.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+    detailPage.innerHTML='<div class="app-page-heading"><div class="page-heading-top"><button type="button" class="page-back" id="backToClassList">← Back to Classes</button><span>STUDENT MANAGEMENT</span></div><h2>'+escapeHtml(className)+' Students</h2></div><section class="dash-card admin-main-card"><div class="section-heading"><div><span class="section-kicker">'+escapeHtml(className)+'</span><h3>Student List</h3><p>Is class ke students ko yahan edit ya delete karein.</p></div><span class="count-chip">'+rows.length+' students</span></div><div class="student-class-detail-list">'+
+      (rows.map(d=>{const st=d.data();return '<article class="item student-manage-row"><div><b>'+escapeHtml(st.name||"Student")+'</b><p>'+escapeHtml(st.email||"")+' · '+escapeHtml(st.mobile||"")+'</p></div><div class="item-actions"><button type="button" data-edit-student="'+d.id+'">Edit</button><button type="button" data-delete-student="'+d.id+'">Delete</button></div></article>';}).join("")||'<p class="empty-state">Is class mein abhi koi student nahi hai.</p>')+'</div></section>';
+    pages.appendChild(detailPage);
+    detailPage.querySelector("#backToClassList").onclick=()=>{detailPage.remove();studentsPage.classList.add("active");};
+    detailPage.querySelectorAll("[data-edit-student]").forEach(btn=>btn.onclick=async()=>{
       const id=btn.dataset.editStudent,d=students.docs.find(x=>x.id===id);if(!d)return;
       const st=d.data();
       const name=prompt("Student name:",st.name||"");if(name===null)return;
@@ -179,7 +187,7 @@ async function renderAdmin(user){
       try{await setDoc(doc(db,"students",id),{name:name.trim(),mobile:mobile.trim(),fatherName:fatherName.trim(),className:nextClass.trim(),updatedAt:serverTimestamp()},{merge:true});await renderAdmin(user);}
       catch(e){alert("Student update nahi hua: "+(e.message||"Error"));}
     });
-    classDetail.querySelectorAll("[data-delete-student]").forEach(btn=>btn.onclick=async()=>{
+    detailPage.querySelectorAll("[data-delete-student]").forEach(btn=>btn.onclick=async()=>{
       const uid=btn.dataset.deleteStudent,d=students.docs.find(x=>x.id===uid);if(!d)return;
       const st=d.data();if(!confirm("Kya "+(st.name||"is student")+" ka login account aur profile permanently delete karna hai?"))return;
       btn.disabled=true;btn.textContent="Deleting…";
