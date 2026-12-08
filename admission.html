@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3157d5"><title>Admission Enquiry | ANVPS LEARNING PLATFORM</title>
+<link rel="stylesheet" href="style.css?v=20261208slider-copy-admission-v1"><link rel="icon" href="app-icon.svg" type="image/svg+xml">
+<style>
+.admission-wrap{min-height:calc(100vh - 150px);padding:28px 0 50px;background:linear-gradient(145deg,#fff7f1,#f8faff)}
+.admission-card{max-width:720px;margin:auto;background:#fff;border:1px solid #f0e4dc;border-radius:24px;padding:clamp(20px,4vw,34px);box-shadow:0 16px 45px rgba(50,40,30,.08)}
+.admission-kicker{display:inline-block;padding:7px 12px;border-radius:20px;background:#fff0e8;color:#df6036;font-size:11px;font-weight:800;letter-spacing:1.4px}
+.admission-card h1{margin:14px 0 8px;font-size:clamp(27px,5vw,38px);color:#292b3b}
+.admission-intro{color:#6d6870;font:15px/1.7 'Hind',sans-serif;margin-bottom:24px}
+.admission-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.admission-field{display:flex;flex-direction:column;gap:7px}
+.admission-field.full{grid-column:1/-1}
+.admission-field label{font-size:14px;font-weight:700;color:#35445f}
+.admission-field input,.admission-field select,.admission-field textarea{width:100%;min-height:50px;padding:13px 14px;border:1px solid #e5e1df;border-radius:12px;background:#fffdfc;color:#252b3b;font:15px 'DM Sans','Hind',sans-serif;outline:none}
+.admission-field textarea{min-height:90px;resize:vertical}
+.admission-field input:focus,.admission-field select:focus,.admission-field textarea:focus{border-color:#ed6a3d;box-shadow:0 0 0 3px #ed6a3d1a}
+.admission-submit{width:100%;min-height:54px;margin-top:22px;border:0;border-radius:13px;background:#ed6a3d;color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 10px 22px #ed6a3d30}
+.admission-note{margin:14px 0 0;color:#77717a;font:13px/1.6 'Hind',sans-serif;text-align:center}
+@media(max-width:560px){.admission-wrap{padding:18px 0 35px}.admission-grid{grid-template-columns:1fr;gap:14px}.admission-field.full{grid-column:auto}.admission-card{border-radius:18px}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><img class="brand-mark brand-logo-img" src="logo.svg?v=premium3" alt="ANVPS logo"><span>ANVPS LEARNING PLATFORM<small>LEARN • GROW • SUCCEED</small></span></a><a class="nav-cta" href="index.html">Home</a></div></header>
+<main class="admission-wrap"><div class="container"><section class="admission-card">
+<span class="admission-kicker">NEW ADMISSION ENQUIRY</span>
+<h1>Admission Enquiry Form</h1>
+<p class="admission-intro">कृपया विद्यार्थी की सही जानकारी भरें। Submit करने पर आपके विवरण WhatsApp पर संदेश के रूप में खुलेंगे।</p>
+<form id="admissionForm">
+<div class="admission-grid">
+<div class="admission-field"><label for="studentName">Student full name *</label><input id="studentName" name="studentName" autocomplete="name" required maxlength="80" placeholder="विद्यार्थी का पूरा नाम"></div>
+<div class="admission-field"><label for="parentName">Father / Guardian name *</label><input id="parentName" name="parentName" required maxlength="80" placeholder="पिता / अभिभावक का नाम"></div>
+<div class="admission-field"><label for="mobile">WhatsApp mobile number *</label><input id="mobile" name="mobile" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required placeholder="10 अंकों का मोबाइल नंबर"></div>
+<div class="admission-field"><label for="className">Admission class *</label><select id="className" name="className" required><option value="">कक्षा चुनें</option><option>Nursery</option><option>LKG</option><option>UKG</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Other</option></select></div>
+<div class="admission-field"><label for="dob">Date of birth</label><input id="dob" name="dob" type="date"></div>
+<div class="admission-field"><label for="school">Previous school (optional)</label><input id="school" name="school" maxlength="100" placeholder="पिछले विद्यालय का नाम"></div>
+<div class="admission-field full"><label for="address">Village / Address *</label><input id="address" name="address" required maxlength="180" placeholder="गाँव, पोस्ट या पूरा पता"></div>
+<div class="admission-field full"><label for="message">Any other information (optional)</label><textarea id="message" name="message" maxlength="500" placeholder="कोई अन्य जानकारी..."></textarea></div>
+</div>
+<button class="admission-submit" type="submit">Send Enquiry on WhatsApp&nbsp; →</button>
+<p class="admission-note">WhatsApp खुलने पर संदेश जाँचकर Send दबाएँ।</p>
+</form>
+</section></div></main>
+<nav class="app-bottom-nav" aria-label="Main navigation"><a href="index.html"><span class="nav-ico">⌂</span><span>Home</span></a><a href="portal.html"><span class="nav-ico">◇</span><span>Learning</span></a><a href="contact.html"><span class="nav-ico">☏</span><span>Support</span></a></nav>
+<script>
+document.getElementById("admissionForm").addEventListener("submit",function(e){
+ e.preventDefault();if(!this.reportValidity())return;
+ const v=id=>document.getElementById(id).value.trim();
+ const lines=["*ANVPS LEARNING PLATFORM - NEW ADMISSION ENQUIRY*","", "*Student name:* "+v("studentName"),"*Father / Guardian:* "+v("parentName"),"*Mobile:* "+v("mobile"),"*Admission class:* "+v("className"),"*Date of birth:* "+(v("dob")||"Not provided"),"*Previous school:* "+(v("school")||"Not provided"),"*Address:* "+v("address"),"*Other information:* "+(v("message")||"None")];
+ const url="https://wa.me/919756201099?text="+encodeURIComponent(lines.join("\n"));
+ window.location.href=url;
+});
+</script>
+</body></html>
