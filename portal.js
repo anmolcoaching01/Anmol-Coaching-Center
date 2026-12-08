@@ -132,7 +132,7 @@ async function renderAdmin(user){
   const approval=parts[0]?[parts[0]]:[],creator=parts[1]?[parts[1]]:[];
   const cards=[...adminRoot.querySelectorAll(".dash-card.admin-main-card")];
   const cardByHeading=(heading)=>cards.find(card=>card.querySelector("h3")?.textContent.trim()===heading);
-  const homeSlideManager=cardByHeading("Home Page Slides"),const notice=cardByHeading("Publish a notice"),whatsapp=cardByHeading("Student notifications"),groupCardNode=adminRoot.querySelector(".wa-group-card"),grading=cardByHeading("Grade & release results"),videoManager=cardByHeading("Video Management");
+  const homeSlideManager=cardByHeading("Home Page Slides"),notice=cardByHeading("Publish a notice"),whatsapp=cardByHeading("Student notifications"),groupCardNode=adminRoot.querySelector(".wa-group-card"),grading=cardByHeading("Grade & release results"),videoManager=cardByHeading("Video Management");
   const testsPage=adminRoot.querySelector(".existing-tests"),library=adminRoot.querySelector(".resource-summary");
   if(adminLayout)adminLayout.remove();
   mountPageNavigation([{name:"Overview",nodes:overview},{name:"Home Page Slides",nodes:homeSlideManager?[homeSlideManager]:[]},{name:"Students",nodes:approval},{name:"Test Creator",nodes:creator},{name:"Notices",nodes:notice?[notice]:[]},{name:"WhatsApp",nodes:whatsapp?[whatsapp]:[]},{name:"WhatsApp Group",nodes:groupCardNode?[groupCardNode]:[]},{name:"Results",nodes:grading?[grading]:[]},{name:"Tests",nodes:testsPage?[testsPage]:[]},{name:"Library",nodes:library?[library]:[]},{name:"Videos",nodes:videoManager?[videoManager]:[]}]);
