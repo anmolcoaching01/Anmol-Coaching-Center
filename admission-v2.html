@@ -86,9 +86,18 @@ nav.app-bottom-nav a{display:flex!important;flex-direction:column!important;alig
 nav.app-bottom-nav .nav-ico{display:grid!important;place-items:center!important;width:24px!important;height:24px!important}
 nav.app-bottom-nav .nav-ico svg{display:block!important;width:21px!important;height:21px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 @media(max-width:560px){.admission-wrap{padding:16px 0 24px}.admission-grid{grid-template-columns:1fr;gap:14px}.admission-field.full{grid-column:auto}.admission-card{border-radius:18px}.brand{font-size:14px}.brand-mark{width:38px;height:38px}}
+
+/* Reliable mobile scrolling: use a dedicated scroll viewport instead of body scrolling */
+html,body{width:100%!important;height:100%!important;min-height:100%!important;max-height:100%!important;overflow:hidden!important;margin:0!important}
+body.admission-page{position:relative!important;display:block!important;padding:0!important;overscroll-behavior:none!important}
+body.admission-page .admission-scroll{position:fixed!important;inset:0 0 72px 0!important;width:100%!important;height:auto!important;overflow-x:hidden!important;overflow-y:scroll!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important;touch-action:pan-y!important;}
+
+/* Keep the navigation outside the scrolling area */
+body.admission-page nav.app-bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;height:72px!important;z-index:999999!important}
 </style>
 </head>
 <body class="admission-page">
+<div class="admission-scroll">
 <header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><img class="brand-mark brand-logo-img" src="logo.svg?v=premium3" alt="ANVPS logo"><span>ANVPS LEARNING PLATFORM<small>LEARN • GROW • SUCCEED</small></span></a><a class="nav-cta" href="index.html">Home</a></div></header>
 <main class="admission-wrap"><div class="container"><section class="admission-card">
 <span class="admission-kicker">NEW ADMISSION ENQUIRY</span>
@@ -109,6 +118,7 @@ nav.app-bottom-nav .nav-ico svg{display:block!important;width:21px!important;hei
 <p class="admission-note">WhatsApp खुलने पर संदेश जाँचकर Send दबाएँ।</p>
 </form>
 </section></div></main>
+</div>
 <nav class="app-bottom-nav" aria-label="Main navigation">
 <a href="index.html" data-nav="index.html"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Home</span></a>
 <a href="portal.html" data-nav="portal.html"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 10 10-5 10 5-10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5M22 10v6"/></svg></span><span>Learning</span></a>
