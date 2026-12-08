@@ -968,3 +968,6 @@ body:has(main.app-home) .app-welcome{display:none!important}
  .home-slide-copy h1{font-size:25px!important;letter-spacing:-.5px!important}
  .home-slide-copy p{font-size:14px!important}
 }
+
+/* Ensure uploaded-slide heading and Join Now CTA remain visible below the banner */
+.home-slide.has-image .home-slide-copy{display:block!important;}
