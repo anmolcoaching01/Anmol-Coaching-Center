@@ -173,8 +173,30 @@ async function renderAdmin(user){
     detailPage.className="app-page active student-class-detail-page";
     detailPage.style.cssText="position:fixed!important;inset:0!important;z-index:99999!important;display:block!important;visibility:visible!important;opacity:1!important;overflow-y:auto!important;box-sizing:border-box!important;width:100%!important;height:100%!important;max-height:100dvh!important;margin:0!important;padding:18px 16px 40px!important;background:#f5f6fb!important;";
     detailPage.dataset.page="class-"+className.toLowerCase().replace(/[^a-z0-9]+/g,"-");
-    detailPage.innerHTML='<div class="app-page-heading"><div class="page-heading-top"><button type="button" class="page-back" id="backToClassList">← Back to Classes</button><span>STUDENT MANAGEMENT</span></div><h2>'+escapeHtml(className)+' Students</h2></div><section class="dash-card admin-main-card"><div class="section-heading"><div><span class="section-kicker">'+escapeHtml(className)+'</span><h3>Student List</h3><p>Is class ke students ko yahan edit ya delete karein.</p></div><span class="count-chip">'+rows.length+' students</span></div><div class="student-class-detail-list">'+
-      (rows.map(d=>{const st=d.data();return '<article class="item student-manage-row"><div><b>'+escapeHtml(st.name||"Student")+'</b><p>'+escapeHtml(st.email||"")+' · '+escapeHtml(st.mobile||"")+'</p></div><div class="item-actions"><button type="button" data-edit-student="'+d.id+'">Edit</button><button type="button" data-delete-student="'+d.id+'">Delete</button></div></article>';}).join("")||'<p class="empty-state">Is class mein abhi koi student nahi hai.</p>')+'</div></section>';
+    detailPage.innerHTML='<div class="class-detail-shell"><div class="class-detail-top"><button type="button" class="page-back" id="backToClassList">← Back to Classes</button><span>STUDENT MANAGEMENT</span></div><header class="class-detail-heading"><h2>'+escapeHtml(className)+' Students</h2><p>Class-wise student records</p></header><section class="class-detail-card"><div class="class-detail-summary"><div><span class="section-kicker">'+escapeHtml(className)+'</span><h3>Student List</h3><p>Students ke records yahan manage karein.</p></div><span class="count-chip">'+rows.length+' students</span></div><div class="class-detail-list">'+
+      (rows.map(d=>{const st=d.data();return '<article class="class-student-row"><div class="class-student-info"><b>'+escapeHtml(st.name||"Student")+'</b><p>'+escapeHtml(st.email||"")+'</p><small>'+escapeHtml(st.mobile||"")+'</small></div><div class="class-student-actions"><button type="button" data-edit-student="'+d.id+'">Edit</button><button type="button" data-delete-student="'+d.id+'">Delete</button></div></article>';}).join("")||'<p class="empty-state">Is class mein abhi koi student nahi hai.</p>')+'</div></section></div>';
+    const shell=detailPage.querySelector(".class-detail-shell");
+    shell.style.cssText="width:100%;max-width:760px;margin:0 auto;padding:8px 0 32px;box-sizing:border-box;color:#20263a;";
+    detailPage.style.cssText="position:fixed!important;inset:0!important;z-index:99999!important;display:block!important;visibility:visible!important;opacity:1!important;overflow-y:auto!important;box-sizing:border-box!important;width:100%!important;height:100%!important;max-height:100dvh!important;margin:0!important;padding:16px!important;background:#f5f6fb!important;";
+    detailPage.querySelector(".class-detail-top").style.cssText="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 22px;";
+    detailPage.querySelector(".class-detail-top span").style.cssText="font-size:11px;letter-spacing:2px;font-weight:800;color:#d77855;";
+    detailPage.querySelector(".class-detail-heading").style.cssText="display:block!important;margin:0 0 18px!important;padding:0!important;";
+    detailPage.querySelector(".class-detail-heading h2").style.cssText="font-size:26px;line-height:1.25;margin:0 0 5px;font-weight:800;color:#20263a;";
+    detailPage.querySelector(".class-detail-heading p").style.cssText="margin:0;color:#7b8291;font-size:13px;";
+    detailPage.querySelector(".class-detail-card").style.cssText="display:block!important;background:#fff;border:1px solid #e9ebf1;border-radius:18px;padding:18px 16px;box-shadow:0 8px 24px #203d7409;";
+    detailPage.querySelector(".class-detail-summary").style.cssText="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:0 0 14px;padding:0 0 14px;border-bottom:1px solid #edf0f5;";
+    detailPage.querySelector(".class-detail-summary h3").style.cssText="font-size:19px;margin:4px 0;color:#20263a;";
+    detailPage.querySelector(".class-detail-summary p").style.cssText="font-size:12px;margin:0;color:#7b8291;";
+    detailPage.querySelectorAll(".class-student-row").forEach(row=>{
+      row.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid #edf0f5;min-width:0;";
+      const info=row.querySelector(".class-student-info");info.style.cssText="flex:1;min-width:0;overflow-wrap:anywhere;";
+      const name=info.querySelector("b");name.style.cssText="display:block;font-size:14px;color:#20263a;margin:0 0 4px;";
+      const email=info.querySelector("p");email.style.cssText="font-size:11px;line-height:1.45;color:#737b8b;margin:0 0 3px;overflow-wrap:anywhere;";
+      const mobile=info.querySelector("small");mobile.style.cssText="font-size:11px;color:#737b8b;";
+      const actions=row.querySelector(".class-student-actions");actions.style.cssText="display:flex;flex-direction:row;flex:none;gap:6px;align-items:center;";
+      actions.querySelectorAll("button").forEach(btn=>btn.style.cssText="border:0;border-radius:9px;padding:9px 11px;background:#edf2ff;color:#d66e4c;font-size:12px;font-weight:700;min-height:36px;");
+    });
+    if(window.innerWidth<420)detailPage.querySelectorAll(".class-student-row").forEach(row=>{row.style.alignItems="flex-start";row.style.gap="8px";row.querySelector(".class-student-actions").style.gap="4px";row.querySelectorAll("button").forEach(btn=>btn.style.padding="8px 9px");});
     dashboardRoot.appendChild(detailPage);
     window.scrollTo({top:0,behavior:"instant"});
     detailPage.querySelector("#backToClassList").onclick=()=>{detailPage.remove();studentsPage.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});};
