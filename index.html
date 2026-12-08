@@ -23,7 +23,7 @@ function paint(){
 }
 function safe(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function safeUrl(v){try{const u=new URL(v,location.href);return ["https:","http:"].includes(u.protocol)?safe(u.href):"portal.html"}catch{return "portal.html"}}
-function show(i){current=(i+slides.length)%slides.length;slider.querySelectorAll(".home-slide").forEach((e,n)=>e.classList.toggle("active",n===current));dots.querySelectorAll("button").forEach((e,n)=>e.classList.toggle("active",n===current));const s=slides[current]||{};const box=document.getElementById("homeSlideDetails");if(box)box.innerHTML='<span>ANVPS LEARNING PLATFORM</span><h1>'+safe(s.title||"Learn Today. Lead Tomorrow.")+'</h1>'+(s.subtitle?'<p>'+safe(s.subtitle)+'</p>':'')+'<a href="admission.html">Join Now <b>→</b></a>';}
+function show(i){current=(i+slides.length)%slides.length;slider.querySelectorAll(".home-slide").forEach((e,n)=>e.classList.toggle("active",n===current));dots.querySelectorAll("button").forEach((e,n)=>e.classList.toggle("active",n===current));const s=slides[current]||{};const box=document.getElementById("homeSlideDetails");if(box)box.innerHTML='<span>ANVPS LEARNING PLATFORM</span><h1>'+safe(s.title||"Learn Today. Lead Tomorrow.")+'</h1>'+(s.subtitle?'<p>'+safe(s.subtitle)+'</p>':'')+'<a href="admission-v2.html">Join Now <b>→</b></a>';}
 document.getElementById("homeSlidePrev")?.addEventListener("click",()=>{show(current-1);restart()});
 document.getElementById("homeSlideNext")?.addEventListener("click",()=>{show(current+1);restart()});
 function restart(){clearInterval(timer);if(slides.length>1)timer=setInterval(()=>show((current+1)%slides.length),5000)}
