@@ -1356,3 +1356,31 @@ body{
  }
  #dashboard .home-slide-admin-row>.item-actions{grid-column:1!important}
 }
+
+
+/* ANVPS PREMIUM MOTION SYSTEM */
+:root{--anv-orange:#ed6a3d;--anv-orange-soft:#fff0e8}
+body{
+ background-image:radial-gradient(ellipse at 8% 8%,rgba(255,190,145,.20),transparent 34%),radial-gradient(ellipse at 92% 24%,rgba(91,133,225,.11),transparent 36%),linear-gradient(135deg,#fbfcff,#f5f7fc 55%,#fffaf7)!important;
+ background-size:150% 150%!important;animation:anvPortalAmbient 22s ease-in-out infinite alternate;
+}
+@keyframes anvPortalAmbient{0%{background-position:0% 0%}100%{background-position:100% 100%}}
+.panel,.dash-card,.admin-main-card,.admin-welcome,.auth-switcher,.student-card,.test-card,.notice-card{
+ animation:anvPortalIn .6s cubic-bezier(.2,.75,.25,1) both;
+ transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;
+}
+@keyframes anvPortalIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.panel:hover,.dash-card:hover,.admin-main-card:hover,.student-card:hover,.test-card:hover,.notice-card:hover{
+ transform:translateY(-2px);box-shadow:0 18px 42px rgba(27,48,92,.12);
+}
+button,.save-test-btn,.approve-btn,.action-btn,.switch-tab{
+ transition:transform .2s ease,box-shadow .2s ease,filter .2s ease,background .2s ease!important;
+}
+button:hover,.save-test-btn:hover,.approve-btn:hover,.action-btn:hover{transform:translateY(-2px);filter:saturate(1.08);box-shadow:0 9px 20px rgba(27,48,92,.15)}
+button:active,.save-test-btn:active,.approve-btn:active,.action-btn:active{transform:translateY(1px) scale(.985)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid rgba(237,106,61,.30)!important;outline-offset:2px}
+.logo,.panel-icon,.student-avatar,.admin-avatar{transition:transform .25s ease,box-shadow .25s ease}
+.logo:hover,.panel-icon:hover{transform:translateY(-2px) rotate(-3deg);box-shadow:0 10px 22px rgba(49,91,214,.18)}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
