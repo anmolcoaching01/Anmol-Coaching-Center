@@ -40,7 +40,7 @@ function mountPageNavigation(items,initial="Overview"){
  pages.className="app-pages";menu.className="portal-dashboard-menu";
  const homeItems=items.find(x=>x.name==="Overview");
  if(homeItems)(homeItems.nodes||[]).forEach(n=>{if(n&&n.parentNode)n.remove();});
- root.querySelectorAll(".dash-grid,.admin-welcome,.admin-stats").forEach(n=>n.remove());
+ root.querySelectorAll(":scope > .dash-grid, :scope > .admin-welcome, :scope > .admin-stats").forEach(n=>n.remove());
  items.filter(item=>item.name!=="Overview").forEach(item=>{
   const page=document.createElement("section");page.className="app-page";page.dataset.page=item.name;
   const head=document.createElement("div");head.className="app-page-heading";
