@@ -1384,3 +1384,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+/* Approved ANVPS LP monochrome logo */
+.portal-brand-logo{object-fit:contain!important;background:#000!important;border-radius:10px!important;box-shadow:none!important;filter:none!important;}
