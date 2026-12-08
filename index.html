@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#3157d5"><meta name="description" content="ANVPS LEARNING PLATFORM student and parent education portal"><title>ANVPS Learning Platform | ANVPS LEARNING PLATFORM</title><link rel="stylesheet" href="style.css?v=20261208slider-details-below-controls-v2"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="app-icon.svg?v=premium3" type="image/svg+xml"></head><body>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#3157d5"><meta name="description" content="ANVPS LEARNING PLATFORM student and parent education portal"><title>ANVPS Learning Platform | ANVPS LEARNING PLATFORM</title><link rel="stylesheet" href="style.css?v=20261208slider-white-details-v3"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="app-icon.svg?v=premium3" type="image/svg+xml"></head><body>
 <div class="topline"><div class="container"><span>Quality Learning • Better Future</span><span>Student & Parent Support</span></div></div>
 <header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><img class="brand-mark brand-logo-img" src="logo.svg?v=premium3" alt="ANVPS LEARNING PLATFORM"><span>ANVPS LEARNING PLATFORM<small>LEARN • GROW • SUCCEED</small></span></a><button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button><nav class="nav-links"><a class="active" href="index.html">Home</a><a class="" href="portal.html">Learning Portal</a><a class="" href="contact.html">Contact</a></nav><a class="nav-cta" href="portal.html">Open Learning Portal</a></div></header>
 <main class="app-home">
@@ -27,7 +27,7 @@ function show(i){current=(i+slides.length)%slides.length;slider.querySelectorAll
 document.getElementById("homeSlidePrev")?.addEventListener("click",()=>{show(current-1);restart()});
 document.getElementById("homeSlideNext")?.addEventListener("click",()=>{show(current+1);restart()});
 function restart(){clearInterval(timer);if(slides.length>1)timer=setInterval(()=>show((current+1)%slides.length),5000)}
-try{const snap=await getDocs(query(collection(db,"homeSlides"),where("active","==",true)));slides=snap.docs.map(d=>d.data()).sort((a,b)=>Number(a.order||0)-Number(b.order||0));}catch(e){console.warn("Homepage slides unavailable",e)}
+try{const snap=await getDocs(query(collection(db,"homeSlides"),where("active","==",true)));slides=snap.docs.map(d=>d.data()).filter(s=>s.imageUrl&&String(s.imageUrl).trim()).sort((a,b)=>Number(a.order||0)-Number(b.order||0));}catch(e){console.warn("Homepage slides unavailable",e)}
 paint();
 </script><nav class="app-bottom-nav" aria-label="Main navigation">
 <a href="index.html" data-nav="index.html"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Home</span></a>
