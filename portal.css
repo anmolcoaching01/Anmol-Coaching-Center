@@ -1263,3 +1263,34 @@ body{
  body.print-student-result .result-actions{display:none!important}
  body.print-student-result .result-question{break-inside:avoid}
 }
+
+
+/* Student portal fee payment pages */
+.student-fee-card,.student-fee-guide{padding:20px}
+.student-fee-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.student-fee-kicker{display:block;color:#e7653a;font-size:10px;font-weight:900;letter-spacing:1.4px}
+.student-fee-heading h3,.student-fee-guide h3{margin:6px 0;color:#252b3d;font-size:21px}
+.student-fee-heading p,.student-fee-guide>p{margin:0 0 16px;color:#72788a;font-size:13px}
+.student-fee-heading>strong{font-size:24px;color:#e7653a}
+.student-fee-tabs{display:flex;gap:9px;margin:10px 0 18px}
+.student-fee-tabs button{flex:1;border:1px solid #e8eaf0;border-radius:12px;padding:12px 8px;background:#f7f8fb;color:#596174;font-weight:800}
+.student-fee-tabs button.active{background:#ed663d;border-color:#ed663d;color:white}
+.student-fee-panel[hidden]{display:none!important}
+.student-fee-panel label{display:block;margin:0 0 13px;color:#3d4355;font-size:13px;font-weight:800}
+.student-fee-panel input,.student-fee-panel select{display:block;width:100%;height:46px;margin-top:6px;padding:10px 12px;border:1px solid #dfe3eb;border-radius:11px;background:#fff;color:#252b3d;font:inherit}
+.student-fee-price{display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:12px;background:#fff4ee;color:#596174}
+.student-fee-price b{font-size:22px;color:#e7653a}
+.student-fee-note{padding:11px 12px;border-radius:10px;background:#fff8e8;color:#84621b;font-size:12px;line-height:1.55}
+.student-fee-primary,.student-fee-secondary{width:100%;border:0;border-radius:11px;padding:13px 15px;background:#ed663d;color:#fff;font-weight:900;cursor:pointer;margin-top:8px}
+.student-fee-secondary{background:#f0f2f6;color:#4b5264}
+.student-fee-qr{text-align:center}
+.student-fee-qr h4{margin:8px 0;font-size:20px;color:#292e40}
+.student-fee-qr>p{font-size:13px;color:#777f90}
+.student-fee-qr img{display:block;width:min(260px,85%);height:auto;margin:16px auto;border:1px solid #edf0f4;border-radius:12px;background:#fff}
+.student-fee-qr-price{display:block;color:#e7653a;font-size:28px}
+.student-fee-step{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid #edf0f4}
+.student-fee-step>b{flex:0 0 36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#fff0e8;color:#e7653a}
+.student-fee-step strong{color:#33394b;font-size:14px}
+.student-fee-step p{margin:4px 0 0;color:#707789;font-size:12px;line-height:1.5}
+.student-fee-warning{margin-top:15px;padding:13px;border-radius:11px;background:#fff7e6;color:#82621e;font-size:12px;line-height:1.6}
+@media(max-width:560px){.student-fee-card,.student-fee-guide{padding:15px}.student-fee-heading h3,.student-fee-guide h3{font-size:19px}.student-fee-tabs button{font-size:11px;padding:11px 5px}}
