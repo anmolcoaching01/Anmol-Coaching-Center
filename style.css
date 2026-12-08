@@ -944,3 +944,27 @@ body:has(main.app-home) .app-welcome{display:none!important}
     border-radius:18px!important;
   }
 }
+
+
+/* HOMEPAGE SLIDER: image first, title and Join Now action below it */
+.home-slider{position:relative!important;min-height:0!important;height:auto!important;aspect-ratio:auto!important;background:transparent!important;overflow:visible!important;border-radius:0!important;box-shadow:none!important}
+.home-slide{display:none!important;position:relative!important;inset:auto!important;width:100%!important;padding:0!important;min-height:0!important;opacity:1!important;visibility:visible!important;transform:none!important;background:none!important;color:#252b3b!important;flex-direction:column!important;align-items:stretch!important;gap:0!important}
+.home-slide.active{display:flex!important}
+.home-slide-media{width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:22px;background:#172d5c;box-shadow:0 18px 45px rgba(21,39,78,.13)}
+.home-slide-media img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#172d5c}
+.home-slide-placeholder{display:grid;place-items:center;color:#fff;font-size:clamp(34px,8vw,68px);font-weight:900;letter-spacing:3px}
+.home-slide-copy{position:relative!important;z-index:1!important;max-width:none!important;padding:22px 8px 8px!important;color:#252b3b!important}
+.home-slide-copy>span{border:0!important;background:#fff0e8!important;color:#df6036!important;padding:7px 12px!important;letter-spacing:1.5px!important}
+.home-slide-copy h1{margin:12px 0 7px!important;color:#252b3b!important;font-size:clamp(24px,4vw,36px)!important;line-height:1.2!important;letter-spacing:-.7px!important}
+.home-slide-copy h1 em{color:#ed6a3d!important}
+.home-slide-copy p{margin:0!important;color:#6d6870!important;font-size:15px!important;line-height:1.6!important;max-width:720px!important}
+.home-slide-copy>a{display:inline-flex!important;margin-top:15px!important;min-height:48px!important;align-items:center!important;justify-content:center!important;gap:18px!important;padding:12px 22px!important;border-radius:13px!important;background:#ed6a3d!important;color:#fff!important;box-shadow:0 9px 20px #ed6a3d30!important}
+.home-slide-copy>a b{font-size:20px!important}
+.home-slider-controls{padding:15px 4px 0!important}
+@media(max-width:700px){
+ .home-slider-section{padding:16px 0 30px!important}
+ .home-slide-media{border-radius:17px!important;aspect-ratio:16/9!important}
+ .home-slide-copy{padding:17px 4px 8px!important}
+ .home-slide-copy h1{font-size:25px!important;letter-spacing:-.5px!important}
+ .home-slide-copy p{font-size:14px!important}
+}
