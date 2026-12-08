@@ -920,3 +920,27 @@ body:has(main.app-home) .app-welcome{display:none!important}
 .admin-slide-manager .slide-preview{width:92px;height:58px;object-fit:cover;border-radius:9px;background:#eef2fa}
 .admin-slide-manager .item{align-items:center}
 @media(max-width:700px){.home-slider-section{padding:16px 0 30px}.home-slider-section>.container{width:calc(100% - 28px)}.home-slider{min-height:390px;border-radius:22px}.home-slide{padding:25px 22px;align-items:flex-start}.home-slide-copy{padding-top:20px}.home-slide-copy h1{font-size:clamp(31px,9vw,43px);letter-spacing:-1px;margin:17px 0 10px}.home-slide-copy p{font-size:14px;max-width:90%}.home-slide-copy>a{margin-top:12px;padding:12px 14px;font-size:13px}.home-slide-art{right:3%;top:auto;bottom:0;width:45%;height:38%;opacity:.65}.home-art-book{width:90px;height:112px;font-size:40px}.home-art-orbit{width:140px}.home-art-cap{font-size:10px;bottom:4%}}
+
+
+/* HOMEPAGE SLIDER IMAGE FIT FIX: show the complete uploaded banner without cropping */
+.home-slider:has(.home-slide.has-image){
+  min-height:0!important;
+  height:auto!important;
+  aspect-ratio:16 / 9!important;
+  background:#172d5c!important;
+}
+.home-slide.has-image{
+  background-size:contain!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+  background-color:#172d5c!important;
+  padding:0!important;
+}
+.home-slide.has-image .home-slide-copy{display:none!important}
+@media(max-width:700px){
+  .home-slider:has(.home-slide.has-image){
+    min-height:0!important;
+    aspect-ratio:16 / 9!important;
+    border-radius:18px!important;
+  }
+}
