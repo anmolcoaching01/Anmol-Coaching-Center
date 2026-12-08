@@ -1387,3 +1387,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 /* Approved ANVPS LP monochrome logo */
 .portal-brand-logo{object-fit:contain!important;background:#000!important;border-radius:10px!important;box-shadow:none!important;filter:none!important;}
+
+/* ANVPS original full logo */
+.brand img.logo,.brand img.portal-brand-logo{width:154px!important;height:68px!important;max-width:56vw!important;object-fit:contain!important;object-position:left center!important;display:block!important;flex:0 0 auto!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}.brand:has(img.portal-brand-logo)>span{display:none!important}.brand:has(img.portal-brand-logo){gap:0!important}@media(max-width:600px){.brand img.logo,.brand img.portal-brand-logo{width:136px!important;height:62px!important}}
