@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3157d5"><title>Admission Enquiry | ANVPS LEARNING PLATFORM</title>
-<link rel="stylesheet" href="style.css?v=20261208slider-copy-admission-v1"><link rel="icon" href="app-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=20261208-admission-scroll-icons-v2"><link rel="icon" href="app-icon.svg" type="image/svg+xml">
 <style>
 .admission-wrap{min-height:calc(100vh - 150px);padding:28px 0 50px;background:linear-gradient(145deg,#fff7f1,#f8faff)}
 .admission-card{max-width:720px;margin:auto;background:#fff;border:1px solid #f0e4dc;border-radius:24px;padding:clamp(20px,4vw,34px);box-shadow:0 16px 45px rgba(50,40,30,.08)}
@@ -20,9 +20,45 @@
 .admission-submit{width:100%;min-height:54px;margin-top:22px;border:0;border-radius:13px;background:#ed6a3d;color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 10px 22px #ed6a3d30}
 .admission-note{margin:14px 0 0;color:#77717a;font:13px/1.6 'Hind',sans-serif;text-align:center}
 @media(max-width:560px){.admission-wrap{padding:18px 0 35px}.admission-grid{grid-template-columns:1fr;gap:14px}.admission-field.full{grid-column:auto}.admission-card{border-radius:18px}}
+
+/* ADMISSION PAGE: allow full-page vertical scrolling and reserve room for fixed nav */
+html:has(body.admission-page){
+  height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;
+  position:static!important;
+}
+body.admission-page{
+  display:block!important;position:static!important;inset:auto!important;
+  width:100%!important;height:auto!important;min-height:100vh!important;max-height:none!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  padding:0 0 calc(92px + env(safe-area-inset-bottom))!important;
+  touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;
+}
+body.admission-page .admission-wrap{
+  display:block!important;position:relative!important;height:auto!important;min-height:0!important;
+  max-height:none!important;overflow:visible!important;padding-bottom:28px!important;
+}
+body.admission-page .admission-wrap>.container,
+body.admission-page .admission-card,
+body.admission-page #admissionForm{height:auto!important;max-height:none!important;overflow:visible!important}
+body.admission-page nav.app-bottom-nav{
+  position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
+  z-index:9999!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  width:100%!important;height:72px!important;min-height:72px!important;margin:0!important;
+  background:#fff!important;border-top:1px solid #e7ebf3!important;
+  box-shadow:0 -5px 20px rgba(27,48,92,.10)!important;
+  padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;
+}
+body.admission-page nav.app-bottom-nav a{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important}
+body.admission-page nav.app-bottom-nav .nav-ico{display:grid!important;place-items:center!important;width:24px!important;height:24px!important}
+body.admission-page nav.app-bottom-nav .nav-ico svg{display:block!important;width:21px!important;height:21px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+@media(max-width:600px){
+ body.admission-page{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+ body.admission-page .admission-wrap{padding:18px 0 28px!important}
+ body.admission-page .admission-card{margin-bottom:8px!important}
+}
 </style>
 </head>
-<body>
+<body class="admission-page">
 <header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><img class="brand-mark brand-logo-img" src="logo.svg?v=premium3" alt="ANVPS logo"><span>ANVPS LEARNING PLATFORM<small>LEARN • GROW • SUCCEED</small></span></a><a class="nav-cta" href="index.html">Home</a></div></header>
 <main class="admission-wrap"><div class="container"><section class="admission-card">
 <span class="admission-kicker">NEW ADMISSION ENQUIRY</span>
@@ -43,7 +79,12 @@
 <p class="admission-note">WhatsApp खुलने पर संदेश जाँचकर Send दबाएँ।</p>
 </form>
 </section></div></main>
-<nav class="app-bottom-nav" aria-label="Main navigation"><a href="index.html"><span class="nav-ico">⌂</span><span>Home</span></a><a href="portal.html"><span class="nav-ico">◇</span><span>Learning</span></a><a href="contact.html"><span class="nav-ico">☏</span><span>Support</span></a></nav>
+<nav class="app-bottom-nav" aria-label="Main navigation">
+<a href="index.html" data-nav="index.html"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Home</span></a>
+<a href="portal.html" data-nav="portal.html"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 10 10-5 10 5-10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5M22 10v6"/></svg></span><span>Learning</span></a>
+<a href="contact.html" data-nav="contact.html"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13v-2a9 9 0 0 1 18 0v2"/><path d="M5 13h2v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2zm14 0h-2v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2zM17 19c-1 2-3 3-6 3"/></svg></span><span>Support</span></a>
+</nav>
+<script>document.querySelectorAll('.app-bottom-nav a').forEach(a=>{if(a.dataset.nav===location.pathname.split('/').pop())a.classList.add('active')});</script>
 <script>
 document.getElementById("admissionForm").addEventListener("submit",function(e){
  e.preventDefault();if(!this.reportValidity())return;
