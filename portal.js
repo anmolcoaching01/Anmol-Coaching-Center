@@ -132,13 +132,62 @@ async function renderAdmin(user){
   const adminRoot=$("dashboard"),adminLayout=adminRoot.querySelector(".admin-layout"),parts=adminLayout?[...adminLayout.children]:[];
   const overview=[adminRoot.querySelector(".admin-welcome"),adminRoot.querySelector(".admin-stats")].filter(Boolean);
   const approval=parts[0]?[parts[0]]:[],creator=parts[1]?[parts[1]]:[];
+  const createStudentCard=document.createElement("section");
+  createStudentCard.className="dash-card admin-main-card";
+  createStudentCard.innerHTML=`
+   <div class="section-heading"><div><span class="section-kicker">STUDENT MANAGEMENT</span><h3>Create Student Account</h3><p>Yahin se student ka email aur password banayein. Credentials student ko de sakte hain.</p></div></div>
+   <form id="createStudentForm" class="test-builder">
+    <div class="builder-grid">
+     <label>Student name<input id="newStudentName" required maxlength="80" placeholder="Student ka poora naam"></label>
+     <label>Class<select id="newStudentClass" required><option value="">Select class</option><option>Nursery</option><option>LKG</option><option>UKG</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></label>
+     <label>Student email<input id="newStudentEmail" type="email" required maxlength="254" placeholder="student@example.com" autocomplete="off"></label>
+     <label>Password<div class="password-create-row"><input id="newStudentPassword" type="text" required minlength="6" maxlength="128" placeholder="Generate ya khud likhein"><button type="button" id="generateStudentPassword">Generate</button></div></label>
+    </div>
+    <button class="save-test-btn" id="createStudentSubmit" type="submit">＋ Create Student Account</button>
+    <div id="createStudentMessage" class="message" aria-live="polite"></div>
+   </form>
+   <div id="createdStudentCredentials" class="dash-card" hidden></div>`;
+  adminRoot.appendChild(createStudentCard);
   const cards=[...adminRoot.querySelectorAll(".dash-card.admin-main-card")];
   const cardByHeading=(heading)=>cards.find(card=>card.querySelector("h3")?.textContent.trim()===heading);
   const homeSlideManager=cardByHeading("Home Page Slides"),notice=cardByHeading("Publish a notice"),whatsapp=cardByHeading("Student notifications"),groupCardNode=adminRoot.querySelector(".wa-group-card"),grading=cardByHeading("Grade & release results"),videoManager=cardByHeading("Video Management");
   const testsPage=adminRoot.querySelector(".existing-tests"),library=adminRoot.querySelector(".resource-summary");
   if(adminLayout)adminLayout.remove();
-  mountPageNavigation([{name:"Overview",nodes:overview},{name:"Home Page Slides",nodes:homeSlideManager?[homeSlideManager]:[]},{name:"Students",nodes:approval},{name:"Test Creator",nodes:creator},{name:"Notices",nodes:notice?[notice]:[]},{name:"WhatsApp",nodes:whatsapp?[whatsapp]:[]},{name:"WhatsApp Group",nodes:groupCardNode?[groupCardNode]:[]},{name:"Results",nodes:grading?[grading]:[]},{name:"Tests",nodes:testsPage?[testsPage]:[]},{name:"Library",nodes:library?[library]:[]},{name:"Videos",nodes:videoManager?[videoManager]:[]}]);
+  mountPageNavigation([{name:"Overview",nodes:overview},{name:"Create Student Account",nodes:[createStudentCard]},{name:"Home Page Slides",nodes:homeSlideManager?[homeSlideManager]:[]},{name:"Students",nodes:approval},{name:"Test Creator",nodes:creator},{name:"Notices",nodes:notice?[notice]:[]},{name:"WhatsApp",nodes:whatsapp?[whatsapp]:[]},{name:"WhatsApp Group",nodes:groupCardNode?[groupCardNode]:[]},{name:"Results",nodes:grading?[grading]:[]},{name:"Tests",nodes:testsPage?[testsPage]:[]},{name:"Library",nodes:library?[library]:[]},{name:"Videos",nodes:videoManager?[videoManager]:[]}]);
   bindLogout();
+  const createStudentForm=$("createStudentForm");
+  const createStudentMessage=(text,type="")=>{const el=$("createStudentMessage");if(el){el.textContent=text;el.className="message "+type;}};
+  $("generateStudentPassword")?.addEventListener("click",()=>{
+    const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789@#$";
+    const bytes=new Uint8Array(12);crypto.getRandomValues(bytes);
+    $("newStudentPassword").value=Array.from(bytes,b=>alphabet[b%alphabet.length]).join("");
+  });
+  createStudentForm?.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const btn=$("createStudentSubmit"),credentialBox=$("createdStudentCredentials");
+    const name=$("newStudentName").value.trim(),className=$("newStudentClass").value,email=$("newStudentEmail").value.trim().toLowerCase(),password=$("newStudentPassword").value;
+    if(!name||!className||!email||password.length<6){createStudentMessage("Sabhi details bharein. Password kam se kam 6 characters ka hona chahiye.","error");return;}
+    btn.disabled=true;btn.textContent="Creating account…";createStudentMessage("Student account banaya ja raha hai…");
+    if(credentialBox){credentialBox.hidden=true;credentialBox.innerHTML="";}
+    try{
+      const idToken=await user.getIdToken(true);
+      const response=await fetch("https://divine-dream-d3e5anvps-student-account-api.anmolkashyap6768.workers.dev/create-student",{
+        method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},
+        body:JSON.stringify({name,className,email,password})
+      });
+      const result=await response.json();
+      if(!response.ok||!result.success)throw new Error(result.error||"Account create nahi ho paya.");
+      createStudentMessage("Student account successfully create ho gaya. Credentials neeche diye gaye hain.","success");
+      if(credentialBox){
+        credentialBox.hidden=false;
+        credentialBox.innerHTML='<h3>Student Login Credentials</h3><p><b>Name:</b> '+escapeHtml(name)+'</p><p><b>Class:</b> '+escapeHtml(className)+'</p><p><b>Email:</b> '+escapeHtml(email)+'</p><p><b>Password:</b> <strong id="createdStudentPassword"></strong></p><p class="resource-note">Is password ko student ko surakshit tareeke se dein. Dobara yahan display nahi hoga.</p><button type="button" id="copyStudentCredentials" class="save-test-btn">Copy Login Details</button>';
+        $("createdStudentPassword").textContent=password;
+        $("copyStudentCredentials").onclick=()=>navigator.clipboard?.writeText("ANVPS LEARNING PLATFORM Login\nName: "+name+"\nClass: "+className+"\nEmail: "+email+"\nPassword: "+password).then(()=>createStudentMessage("Login details copied.","success")).catch(()=>createStudentMessage("Copy nahi hua. Details manually copy karein.","error"));
+      }
+      createStudentForm.reset();
+    }catch(err){createStudentMessage(err?.message||"Account create nahi ho paya.","error");}
+    finally{btn.disabled=false;btn.textContent="＋ Create Student Account";}
+  });
   const homeSlideForm=$("homeSlideForm");
   const slideMessage=(message,type="")=>{const el=$("homeSlideMessage");if(el){el.textContent=message;el.className="message "+type;}};
   const uploadSlideImage=async(file)=>{
