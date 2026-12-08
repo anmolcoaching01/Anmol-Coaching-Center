@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3157d5"><title>Admission Enquiry | ANVPS LEARNING PLATFORM</title>
+<link rel="icon" href="app-icon.svg" type="image/svg+xml">
+<style>
+.admission-wrap{min-height:calc(100vh - 150px);padding:28px 0 50px;background:linear-gradient(145deg,#fff7f1,#f8faff)}
+.admission-card{max-width:720px;margin:auto;background:#fff;border:1px solid #f0e4dc;border-radius:24px;padding:clamp(20px,4vw,34px);box-shadow:0 16px 45px rgba(50,40,30,.08)}
+.admission-kicker{display:inline-block;padding:7px 12px;border-radius:20px;background:#fff0e8;color:#df6036;font-size:11px;font-weight:800;letter-spacing:1.4px}
+.admission-card h1{margin:14px 0 8px;font-size:clamp(27px,5vw,38px);color:#292b3b}
+.admission-intro{color:#6d6870;font:15px/1.7 'Hind',sans-serif;margin-bottom:24px}
+.admission-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.admission-field{display:flex;flex-direction:column;gap:7px}
+.admission-field.full{grid-column:1/-1}
+.admission-field label{font-size:14px;font-weight:700;color:#35445f}
+.admission-field input,.admission-field select,.admission-field textarea{width:100%;min-height:50px;padding:13px 14px;border:1px solid #e5e1df;border-radius:12px;background:#fffdfc;color:#252b3b;font:15px 'DM Sans','Hind',sans-serif;outline:none}
+.admission-field textarea{min-height:90px;resize:vertical}
+.admission-field input:focus,.admission-field select:focus,.admission-field textarea:focus{border-color:#ed6a3d;box-shadow:0 0 0 3px #ed6a3d1a}
+.admission-submit{width:100%;min-height:54px;margin-top:22px;border:0;border-radius:13px;background:#ed6a3d;color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 10px 22px #ed6a3d30}
+.admission-note{margin:14px 0 0;color:#77717a;font:13px/1.6 'Hind',sans-serif;text-align:center}
+@media(max-width:560px){.admission-wrap{padding:18px 0 35px}.admission-grid{grid-template-columns:1fr;gap:14px}.admission-field.full{grid-column:auto}.admission-card{border-radius:18px}}
+
+/* ADMISSION PAGE: allow full-page vertical scrolling and reserve room for fixed nav */
+html:has(body.admission-page){
+  height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;
+  position:static!important;
+}
+body.admission-page{
+  display:block!important;position:static!important;inset:auto!important;
+  width:100%!important;height:auto!important;min-height:100vh!important;max-height:none!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  padding:0 0 calc(92px + env(safe-area-inset-bottom))!important;
+  touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;
+}
+body.admission-page .admission-wrap{
+  display:block!important;position:relative!important;height:auto!important;min-height:0!important;
+  max-height:none!important;overflow:visible!important;padding-bottom:28px!important;
+}
+body.admission-page .admission-wrap>.container,
+body.admission-page .admission-card,
+body.admission-page #admissionForm{height:auto!important;max-height:none!important;overflow:visible!important}
+body.admission-page nav.app-bottom-nav{
+  position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
+  z-index:9999!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  width:100%!important;height:72px!important;min-height:72px!important;margin:0!important;
+  background:#fff!important;border-top:1px solid #e7ebf3!important;
+  box-shadow:0 -5px 20px rgba(27,48,92,.10)!important;
+  padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;
+}
+body.admission-page nav.app-bottom-nav a{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important}
+body.admission-page nav.app-bottom-nav .nav-ico{display:grid!important;place-items:center!important;width:24px!important;height:24px!important}
+body.admission-page nav.app-bottom-nav .nav-ico svg{display:block!important;width:21px!important;height:21px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+@media(max-width:600px){
+ body.admission-page{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+ body.admission-page .admission-wrap{padding:18px 0 28px!important}
+ body.admission-page .admission-card{margin-bottom:8px!important}
+}
+
+*{box-sizing:border-box}
+html,body{margin:0!important;width:100%!important;height:auto!important;min-height:100%!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;position:static!important;display:block!important;overscroll-behavior-y:contain!important;touch-action:pan-y!important}
+body{padding:0 0 calc(92px + env(safe-area-inset-bottom))!important;background:#fffaf7;color:#292b3b;font-family:Arial,sans-serif;-webkit-overflow-scrolling:touch}
+a{color:inherit;text-decoration:none}
+.container{width:min(1160px,calc(100% - 28px));margin:0 auto}
+.site-header{height:auto!important;min-height:68px!important;position:relative!important;inset:auto!important;display:block!important;background:#fff;border-bottom:1px solid #f0e4dd}
+.nav-wrap{height:68px!important;min-height:68px!important;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:800}
+.brand-mark{width:44px;height:44px;object-fit:contain}
+.brand small{display:block;font-size:10px;letter-spacing:1.5px;color:#8b8490;margin-top:3px}
+.nav-cta{padding:10px 14px;border-radius:10px;background:#ed6a3d;color:#fff;font-size:13px;font-weight:700}
+.admission-wrap{display:block!important;position:relative!important;width:100%;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding:20px 0 30px;background:linear-gradient(145deg,#fff7f1,#f8faff)}
+.admission-card{display:block;width:min(720px,100%);height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:0 auto;background:#fff;border:1px solid #f0e4dc;border-radius:20px;padding:clamp(18px,4vw,34px);box-shadow:0 16px 45px rgba(50,40,30,.08)}
+.admission-kicker{display:inline-block;padding:7px 12px;border-radius:20px;background:#fff0e8;color:#df6036;font-size:11px;font-weight:800;letter-spacing:1.4px}
+.admission-card h1{margin:14px 0 8px;font-size:clamp(27px,5vw,38px);color:#292b3b}
+.admission-intro{color:#6d6870;font-size:15px;line-height:1.7;margin-bottom:24px}
+.admission-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.admission-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.admission-field.full{grid-column:1/-1}
+.admission-field label{font-size:14px;font-weight:700;color:#35445f}
+.admission-field input,.admission-field select,.admission-field textarea{width:100%;min-height:50px;padding:13px 14px;border:1px solid #e5e1df;border-radius:12px;background:#fffdfc;color:#252b3b;font-size:15px;outline:none}
+.admission-field textarea{min-height:90px;resize:vertical}
+.admission-submit{width:100%;min-height:54px;margin-top:22px;border:0;border-radius:13px;background:#ed6a3d;color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+.admission-note{margin:14px 0 0;color:#77717a;font-size:13px;line-height:1.6;text-align:center}
+nav.app-bottom-nav{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;z-index:99999!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important;height:72px!important;min-height:72px!important;margin:0!important;padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;background:#fff!important;border-top:1px solid #e7ebf3!important;box-shadow:0 -5px 20px rgba(27,48,92,.10)!important}
+nav.app-bottom-nav a{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;font-size:11px!important;color:#77717a!important}
+nav.app-bottom-nav .nav-ico{display:grid!important;place-items:center!important;width:24px!important;height:24px!important}
+nav.app-bottom-nav .nav-ico svg{display:block!important;width:21px!important;height:21px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+@media(max-width:560px){.admission-wrap{padding:16px 0 24px}.admission-grid{grid-template-columns:1fr;gap:14px}.admission-field.full{grid-column:auto}.admission-card{border-radius:18px}.brand{font-size:14px}.brand-mark{width:38px;height:38px}}
+</style>
+</head>
+<body class="admission-page">
+<header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><img class="brand-mark brand-logo-img" src="logo.svg?v=premium3" alt="ANVPS logo"><span>ANVPS LEARNING PLATFORM<small>LEARN • GROW • SUCCEED</small></span></a><a class="nav-cta" href="index.html">Home</a></div></header>
+<main class="admission-wrap"><div class="container"><section class="admission-card">
+<span class="admission-kicker">NEW ADMISSION ENQUIRY</span>
+<h1>Admission Enquiry Form</h1>
+<p class="admission-intro">कृपया विद्यार्थी की सही जानकारी भरें। Submit करने पर आपके विवरण WhatsApp पर संदेश के रूप में खुलेंगे।</p>
+<form id="admissionForm">
+<div class="admission-grid">
+<div class="admission-field"><label for="studentName">Student full name *</label><input id="studentName" name="studentName" autocomplete="name" required maxlength="80" placeholder="विद्यार्थी का पूरा नाम"></div>
+<div class="admission-field"><label for="parentName">Father / Guardian name *</label><input id="parentName" name="parentName" required maxlength="80" placeholder="पिता / अभिभावक का नाम"></div>
+<div class="admission-field"><label for="mobile">WhatsApp mobile number *</label><input id="mobile" name="mobile" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required placeholder="10 अंकों का मोबाइल नंबर"></div>
+<div class="admission-field"><label for="className">Admission class *</label><select id="className" name="className" required><option value="">कक्षा चुनें</option><option>Nursery</option><option>LKG</option><option>UKG</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Other</option></select></div>
+<div class="admission-field"><label for="dob">Date of birth</label><input id="dob" name="dob" type="date"></div>
+<div class="admission-field"><label for="school">Previous school (optional)</label><input id="school" name="school" maxlength="100" placeholder="पिछले विद्यालय का नाम"></div>
+<div class="admission-field full"><label for="address">Village / Address *</label><input id="address" name="address" required maxlength="180" placeholder="गाँव, पोस्ट या पूरा पता"></div>
+<div class="admission-field full"><label for="message">Any other information (optional)</label><textarea id="message" name="message" maxlength="500" placeholder="कोई अन्य जानकारी..."></textarea></div>
+</div>
+<button class="admission-submit" type="submit">Send Enquiry on WhatsApp&nbsp; →</button>
+<p class="admission-note">WhatsApp खुलने पर संदेश जाँचकर Send दबाएँ।</p>
+</form>
+</section></div></main>
+<nav class="app-bottom-nav" aria-label="Main navigation">
+<a href="index.html" data-nav="index.html"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Home</span></a>
+<a href="portal.html" data-nav="portal.html"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 10 10-5 10 5-10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5M22 10v6"/></svg></span><span>Learning</span></a>
+<a href="contact.html" data-nav="contact.html"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13v-2a9 9 0 0 1 18 0v2"/><path d="M5 13h2v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2zm14 0h-2v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2zM17 19c-1 2-3 3-6 3"/></svg></span><span>Support</span></a>
+</nav>
+<script>document.querySelectorAll('.app-bottom-nav a').forEach(a=>{if(a.dataset.nav===location.pathname.split('/').pop())a.classList.add('active')});</script>
+<script>
+document.getElementById("admissionForm").addEventListener("submit",function(e){
+ e.preventDefault();if(!this.reportValidity())return;
+ const v=id=>document.getElementById(id).value.trim();
+ const lines=["*ANVPS LEARNING PLATFORM - NEW ADMISSION ENQUIRY*","", "*Student name:* "+v("studentName"),"*Father / Guardian:* "+v("parentName"),"*Mobile:* "+v("mobile"),"*Admission class:* "+v("className"),"*Date of birth:* "+(v("dob")||"Not provided"),"*Previous school:* "+(v("school")||"Not provided"),"*Address:* "+v("address"),"*Other information:* "+(v("message")||"None")];
+ const url="https://wa.me/919756201099?text="+encodeURIComponent(lines.join("\n"));
+ window.location.href=url;
+});
+</script>
+</body></html>
