@@ -1135,3 +1135,9 @@ img{transition:filter .25s ease}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+/* ANVPS complete original logo */
+.brand img.brand-mark,.brand img.brand-logo-img{width:clamp(112px,18vw,158px)!important;height:64px!important;max-width:46vw!important;object-fit:contain!important;object-position:left center!important;display:block!important;flex:0 0 auto!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.brand:has(img.brand-logo-img)>span{display:none!important}.brand:has(img.brand-logo-img){gap:0!important}
+.footer .brand img.brand-mark,.footer .brand img.brand-logo-img{width:150px!important;height:68px!important}
+@media(max-width:560px){.brand img.brand-mark,.brand img.brand-logo-img{width:124px!important;height:58px!important;max-width:44vw!important}}
