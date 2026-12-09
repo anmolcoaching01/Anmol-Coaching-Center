@@ -1325,3 +1325,32 @@ img{transition:filter .25s ease}
  body.home-page>header.site-header .nav-wrap.container>a.brand>span{font-size:16px!important;white-space:normal!important}
  body.home-page>header.site-header .nav-wrap.container>a.brand>span>small{font-size:8px!important;letter-spacing:1.4px!important}
 }
+
+/* Homepage: full-width two-line brand lockup beside the circular logo */
+@media(max-width:760px){
+ body.home-page>header.site-header .nav-wrap.container>a.brand{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:flex-start!important;width:100%!important;max-width:100%!important;
+  gap:14px!important;box-sizing:border-box!important;
+ }
+ body.home-page>header.site-header .nav-wrap.container>a.brand>img.brand-logo-img{
+  width:96px!important;height:96px!important;min-width:96px!important;max-width:96px!important;
+  min-height:96px!important;max-height:96px!important;flex:0 0 96px!important;
+  object-fit:contain!important;border-radius:50%!important;
+ }
+ body.home-page>header.site-header .nav-wrap.container>a.brand>span{
+  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+  justify-content:center!important;align-items:stretch!important;
+  width:calc(100% - 110px)!important;min-width:0!important;max-width:none!important;
+  margin:0!important;padding:0!important;font-size:30px!important;
+  line-height:1.05!important;font-weight:850!important;letter-spacing:.3px!important;
+  text-align:left!important;white-space:nowrap!important;overflow:visible!important;
+ }
+ body.home-page>header.site-header .nav-wrap.container>a.brand>span>small{
+  display:block!important;width:100%!important;max-width:100%!important;
+  margin-top:9px!important;font-size:clamp(9px,2.8vw,15px)!important;
+  line-height:1.15!important;font-weight:750!important;letter-spacing:clamp(1px,1.1vw,4px)!important;
+  text-align:justify!important;text-align-last:justify!important;
+  white-space:nowrap!important;overflow:visible!important;
+ }
+}
