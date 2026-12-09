@@ -2170,3 +2170,77 @@ body.home-page nav.app-bottom-nav>a.active{
  body.home-page nav.app-bottom-nav>a{font-size:15px!important}
  body.home-page nav.app-bottom-nav>a>span:last-child{font-size:15px!important}
 }
+
+
+/* ANVPS HOME PAGE: stylish colourful typography */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+body.home-page{
+ --anv-font-display:'Baloo 2','Poppins',system-ui,sans-serif;
+ --anv-font-body:'Poppins',system-ui,sans-serif;
+ font-family:var(--anv-font-body)!important;
+}
+body.home-page .site-header .brand>span{
+ font-family:var(--anv-font-display)!important;
+ font-weight:800!important;letter-spacing:.4px!important;
+ background:linear-gradient(100deg,#2447a7 5%,#7a3fc1 52%,#ed7042 95%);
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;
+}
+body.home-page .site-header .brand small{
+ font-family:var(--anv-font-body)!important;
+ font-weight:700!important;letter-spacing:2.2px!important;
+ color:#737b91!important;-webkit-text-fill-color:#737b91!important;
+}
+body.home-page .home-slide-details>span{
+ font-family:var(--anv-font-body)!important;font-weight:800!important;
+ letter-spacing:2px!important;
+ color:#d85e39!important;
+ background:linear-gradient(100deg,#fff0e6,#f4eaff,#eaf2ff)!important;
+ border:1px solid #f4dfeb!important;
+}
+body.home-page .home-slide-details>h1{
+ font-family:var(--anv-font-display)!important;
+ font-weight:800!important;letter-spacing:.2px!important;
+ line-height:1.08!important;
+ background:linear-gradient(100deg,#2349a8 0%,#7645c3 48%,#e76645 100%);
+ -webkit-background-clip:text!important;background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+ text-wrap:balance;
+}
+body.home-page .home-slide-details>p{
+ font-family:var(--anv-font-body)!important;
+ font-weight:500!important;color:#58647a!important;
+ letter-spacing:.1px!important;line-height:1.75!important;
+}
+body.home-page .home-slide-details>a{
+ font-family:var(--anv-font-display)!important;
+ font-weight:800!important;letter-spacing:.3px!important;
+}
+body.home-page .app-home h2,
+body.home-page .app-home h3,
+body.home-page .app-home .section-title{
+ font-family:var(--anv-font-display)!important;font-weight:800!important;
+ background:linear-gradient(100deg,#2449a7,#7445bd 55%,#e36a43);
+ -webkit-background-clip:text!important;background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+}
+body.home-page .app-home p,
+body.home-page .app-home li,
+body.home-page .app-home .description{
+ font-family:var(--anv-font-body)!important;
+}
+body.home-page .topline{
+ font-family:var(--anv-font-body)!important;font-weight:600!important;
+ letter-spacing:.2px!important;
+}
+body.home-page nav.app-bottom-nav>a{
+ font-family:var(--anv-font-body)!important;font-weight:700!important;
+}
+@media(max-width:600px){
+ body.home-page .home-slide-details>h1{font-size:clamp(30px,8vw,42px)!important}
+ body.home-page .home-slide-details>p{font-size:15px!important}
+ body.home-page .home-slide-details>span{font-size:12px!important;letter-spacing:1.4px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body.home-page *{scroll-behavior:auto!important}
+}
