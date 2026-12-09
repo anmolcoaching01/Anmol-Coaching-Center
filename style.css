@@ -2007,3 +2007,44 @@ body.home-page .home-slider-section .home-slider-controls{
  .student-live-class-card,.live-class-admin{overflow:hidden}
  .live-class-admin #liveClassToggle{width:100%;margin:12px 0 0}
 }
+
+
+/* ANVPS Motion UI refresh */
+:root{--motion-ease:cubic-bezier(.2,.75,.25,1);--motion-shadow:0 14px 34px rgba(35,65,125,.13)}
+@keyframes anvpsAmbient{0%,100%{background-position:0% 0%}50%{background-position:100% 70%}}
+@keyframes anvpsRise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes anvpsGlow{0%,100%{box-shadow:0 8px 22px rgba(49,87,213,.16)}50%{box-shadow:0 12px 30px rgba(49,87,213,.28)}}
+@keyframes anvpsShine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+body{background-size:160% 160%;animation:anvpsAmbient 28s ease-in-out infinite}
+button,.button,.btn,.nav-cta,.switch-tab,.app-bottom-nav a,.tile,.dash-card,.item,.student-video-subject-card,.auth-card,.auth-panel,.app-page{
+ transition:transform .22s var(--motion-ease),box-shadow .25s var(--motion-ease),border-color .22s ease,background-color .22s ease,filter .22s ease
+}
+button,.button,.btn,.nav-cta,.switch-tab,.app-bottom-nav a{
+ position:relative;isolation:isolate;overflow:hidden;transform:translateZ(0)
+}
+button:not(:disabled):active,.button:active,.btn:active,.nav-cta:active,.switch-tab:active,.app-bottom-nav a:active{
+ transform:translateY(2px) scale(.975);filter:brightness(.96)
+}
+button:not(:disabled):hover,.button:hover,.btn:hover,.nav-cta:hover{
+ transform:translateY(-2px);filter:saturate(1.08)
+}
+button:not(:disabled)::after,.button::after,.btn::after,.nav-cta::after{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.22) 45%,transparent 70%);
+ background-size:220% 100%;background-position:100% 0;transition:background-position .55s ease
+}
+button:not(:disabled):hover::after,.button:hover::after,.btn:hover::after,.nav-cta:hover::after{background-position:-100% 0}
+.tile,.dash-card,.item,.auth-card,.auth-panel,.student-video-subject-card{
+ animation:anvpsRise .48s both;box-shadow:0 5px 18px rgba(30,55,100,.045)
+}
+.tile:hover,.dash-card:hover,.item:hover,.student-video-subject-card:hover{
+ transform:translateY(-3px);box-shadow:var(--motion-shadow);border-color:rgba(65,105,210,.25)
+}
+.brand-mark,.logo,.brand-logo-img,.portal-brand-logo{transition:transform .35s var(--motion-ease),filter .35s ease}
+.brand:hover .brand-mark,.brand:hover .logo,.brand:hover .brand-logo-img,.brand:hover .portal-brand-logo{transform:rotate(-5deg) scale(1.06);filter:drop-shadow(0 7px 12px rgba(49,87,213,.2))}
+.nav-cta,.save-test-btn,.auth-submit,.primary-btn{background-size:200% 100%;animation:anvpsShine 7s linear infinite}
+input,textarea,select{transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 4px rgba(49,87,213,.10)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid rgba(49,87,213,.45);outline-offset:3px}
+@media(hover:none){button:hover,.button:hover,.btn:hover,.nav-cta:hover,.tile:hover,.dash-card:hover,.item:hover,.student-video-subject-card:hover{transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
