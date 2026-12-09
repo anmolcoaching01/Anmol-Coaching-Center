@@ -2,16 +2,16 @@
   "id": "./",
   "name": "ANVPS LEARNING PLATFORM",
   "short_name": "ANVPS",
-  "description": "ANVPS Learning Platform for Anmol Coaching Center students",
+  "description": "ANVPS Learning Platform for students",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
-      "src": "app-icon.svg?v=anvps-original-20261208",
+      "src": "./app-icon.svg?v=anvps-install-icon-fix-20261209",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
