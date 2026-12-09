@@ -21,6 +21,32 @@ service cloud.firestore {
     && resource.data.studentId == request.auth.uid;
   }
   // Homepage slider: public visitors can read only published slides; admins manage all slides.
+  // Live class: students can read only the currently active class assigned to them.
+  match /liveClasses/{id}{
+   allow get: if isAdmin() || (id == "current" && isApprovedStudent()
+    && resource.data.active == true
+    && (resource.data.targetClass == "all"
+     || resource.data.targetClass == get(/databases/$(database)/documents/students/$(request.auth.uid)).data.className));
+   allow list: if isAdmin();
+   allow create, update, delete: if isAdmin();
+  }
+  // Students may submit questions for themselves; only admins can read them.
+  match /liveQuestions/{id}{
+   allow create: if isApprovedStudent()
+    && request.resource.data.keys().hasOnly(["studentId","studentName","className","liveId","message","createdAt"])
+    && request.resource.data.studentId == request.auth.uid
+    && request.resource.data.className == get(/databases/$(database)/documents/students/$(request.auth.uid)).data.className
+    && request.resource.data.studentName == get(/databases/$(database)/documents/students/$(request.auth.uid)).data.name
+    && request.resource.data.liveId == "current"
+    && request.resource.data.message is string
+    && request.resource.data.message.size() > 0
+    && request.resource.data.message.size() <= 800
+    && get(/databases/$(database)/documents/liveClasses/current).data.active == true
+    && (get(/databases/$(database)/documents/liveClasses/current).data.targetClass == "all"
+     || get(/databases/$(database)/documents/liveClasses/current).data.targetClass == request.resource.data.className);
+   allow read: if isAdmin();
+   allow update, delete: if isAdmin();
+  }
   match /homeSlides/{id}{
    allow read: if isAdmin() || resource.data.active == true;
    allow create: if isAdmin()
