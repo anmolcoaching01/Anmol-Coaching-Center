@@ -1491,3 +1491,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(prefers-reduced-motion:reduce){
  .btn,.nav-cta,.primary,.dark,#studentForm button,#adminForm button{animation:none!important}
 }
+
+/* Stylish button typography and real SVG live camera */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Poppins:wght@500;600;700;800&display=swap');
+button,input[type="button"],input[type="submit"],input[type="reset"],.btn,.button,.portal-menu-button,.logout,.primary,.dark,.save-test-btn,.action-btn{
+ font-family:'Baloo 2','Poppins',system-ui,sans-serif!important;font-weight:800!important;letter-spacing:.2px;
+}
+.live-camera-icon{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#fff0e8;color:#df6038;margin-right:10px;vertical-align:middle}
+.live-camera-svg{width:26px;height:26px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.portal-menu-icon svg.real-icon{width:29px;height:29px;display:block}
