@@ -11,7 +11,7 @@
   "theme_color": "#050505",
   "icons": [
     {
-      "src": "./app-icon.svg?v=anvps-full-circle-20261209",
+      "src": "./app-icon.svg?v=full-circle-logo-20261209",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any"
