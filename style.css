@@ -1529,3 +1529,44 @@ body.home-page .site-header .nav-wrap>a.brand>span>small{
  body.home-page>header.site-header .nav-wrap>.menu-btn{display:none!important}
  body.home-page>main{top:58px!important}
 }
+
+
+/* FINAL OVERRIDE: home header matches the compact Contact page brand */
+@media(max-width:760px){
+ body.home-page>header.site-header{
+  position:absolute!important;top:0!important;left:0!important;right:0!important;
+  height:104px!important;min-height:104px!important;background:#fff!important;overflow:visible!important;
+ }
+ body.home-page>header.site-header .nav-wrap{
+  height:104px!important;min-height:104px!important;width:100%!important;max-width:none!important;
+  margin:0!important;padding:0 24px!important;display:flex!important;align-items:center!important;
+  justify-content:flex-start!important;gap:12px!important;box-sizing:border-box!important;
+ }
+ body.home-page>header.site-header .nav-wrap>a.brand{
+  display:flex!important;flex:0 1 auto!important;flex-direction:row!important;align-items:center!important;
+  justify-content:flex-start!important;gap:14px!important;width:auto!important;max-width:100%!important;
+  min-width:0!important;height:104px!important;margin:0!important;padding:0!important;
+ }
+ body.home-page>header.site-header .nav-wrap>a.brand>img.brand-logo-img{
+  display:block!important;flex:0 0 104px!important;width:104px!important;height:104px!important;
+  min-width:104px!important;max-width:104px!important;min-height:104px!important;max-height:104px!important;
+  object-fit:cover!important;object-position:center!important;border-radius:50%!important;
+  background:#050505!important;margin:0!important;padding:0!important;
+ }
+ body.home-page>header.site-header .nav-wrap>a.brand>span{
+  display:block!important;flex:0 1 auto!important;width:auto!important;min-width:0!important;
+  max-width:none!important;margin:0!important;padding:0!important;font-size:28px!important;
+  line-height:1.12!important;font-weight:800!important;letter-spacing:.2px!important;
+  text-align:left!important;white-space:nowrap!important;color:#202638!important;
+ }
+ body.home-page>header.site-header .nav-wrap>a.brand>span>small{
+  display:block!important;width:auto!important;min-width:0!important;max-width:none!important;
+  margin:7px 0 0!important;padding:0!important;font-size:14px!important;
+  line-height:1.2!important;letter-spacing:2.2px!important;font-weight:700!important;
+  text-align:left!important;white-space:nowrap!important;color:#8b817d!important;
+ }
+ body.home-page>header.site-header .nav-wrap>.menu-btn{display:none!important}
+ body.home-page>header.site-header .nav-wrap>.nav-links,
+ body.home-page>header.site-header .nav-wrap>.nav-cta{display:none!important}
+ body.home-page>main{top:104px!important}
+}
