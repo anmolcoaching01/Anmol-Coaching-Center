@@ -24,9 +24,9 @@ service cloud.firestore {
   // Live class: students can read only the currently active class assigned to them.
   match /liveClasses/{id}{
    allow get: if isAdmin() || (id == "current" && isApprovedStudent()
-    && resource.data.active == true
-    && (resource.data.targetClass == "all"
-     || resource.data.targetClass == get(/databases/$(database)/documents/students/$(request.auth.uid)).data.className));
+    && (resource == null || (resource.data.active == true
+     && (resource.data.targetClass == "all"
+      || resource.data.targetClass == get(/databases/$(database)/documents/students/$(request.auth.uid)).data.className))));
    allow list: if isAdmin();
    allow create, update, delete: if isAdmin();
   }
