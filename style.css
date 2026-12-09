@@ -2075,3 +2075,50 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
  .btn::before,.nav-cta::before,.admission-submit::before,.auth-submit::before,.save-test-btn::before,.approve-btn::before,.action-btn::before{font-size:17px;top:-13px;right:6px}
 }
 @media(prefers-reduced-motion:reduce){.btn::before,.nav-cta::before,.admission-submit::before,.auth-submit::before,.save-test-btn::before,.approve-btn::before,.action-btn::before{animation:none!important}}
+
+
+/* ANVPS VISIBLE 3D CARTOON CONTROLS v2 */
+@keyframes anvpsBearIdle{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-7px) rotate(7deg)}}
+@keyframes anvpsBearTap{0%{transform:scale(1) rotate(0)}45%{transform:scale(1.28) rotate(-12deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes anvpsBtnShine{0%{left:-65%}100%{left:130%}}
+.btn,.nav-cta,.admission-submit,.auth-submit,.save-test-btn,.approve-btn,.action-btn,
+.primary,.dark,.logout,.home-slide-copy>a,.homeSlideDetails a,
+#studentForm button,#adminForm button,#dashboard .portal-menu-button{
+ position:relative!important;isolation:isolate;overflow:visible!important;
+ border-top:2px solid rgba(255,255,255,.72)!important;
+ box-shadow:0 6px 0 rgba(20,38,75,.30),0 11px 20px rgba(30,60,130,.18)!important;
+ transform:translateY(0);transition:transform .18s ease,box-shadow .18s ease,filter .18s ease!important;
+}
+.btn:active,.nav-cta:active,.admission-submit:active,.auth-submit:active,.save-test-btn:active,
+.approve-btn:active,.action-btn:active,.primary:active,.dark:active,.logout:active,
+.home-slide-copy>a:active,#studentForm button:active,#adminForm button:active,
+#dashboard .portal-menu-button:active{
+ transform:translateY(5px) scale(.985)!important;
+ box-shadow:0 1px 0 rgba(20,38,75,.3),0 3px 8px rgba(30,60,130,.14)!important;
+}
+.btn::before,.nav-cta::before,.admission-submit::before,.auth-submit::before,
+.save-test-btn::before,.approve-btn::before,.action-btn::before,.primary::before,.dark::before,
+.logout::before,.home-slide-copy>a::before,#studentForm button::before,#adminForm button::before,
+#dashboard .portal-menu-button::before{
+ content:"🐻";position:absolute;right:8px;top:-18px;font-size:22px;line-height:1;
+ filter:drop-shadow(0 3px 2px rgba(20,35,70,.25));
+ animation:anvpsBearIdle 2.1s ease-in-out infinite;pointer-events:none;z-index:5;
+}
+.btn::after,.nav-cta::after,.primary::after,.dark::after,.home-slide-copy>a::after{
+ content:"";position:absolute;top:0;bottom:0;width:34%;left:-65%;
+ background:linear-gradient(110deg,transparent,rgba(255,255,255,.38),transparent);
+ transform:skewX(-18deg);animation:anvpsBtnShine 3.4s ease-in-out infinite;pointer-events:none;border-radius:inherit;
+}
+.btn:hover::before,.nav-cta:hover::before,.primary:hover::before,.dark:hover::before,
+#dashboard .portal-menu-button:hover::before{animation:anvpsBearTap .55s ease-in-out}
+#dashboard .portal-menu-button{overflow:visible!important;margin-top:5px}
+@media(max-width:600px){
+ .btn::before,.nav-cta::before,.primary::before,.dark::before,.logout::before,
+ #studentForm button::before,#adminForm button::before,#dashboard .portal-menu-button::before,
+ .home-slide-copy>a::before{font-size:19px;top:-15px;right:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .btn::before,.nav-cta::before,.primary::before,.dark::before,.logout::before,
+ #studentForm button::before,#adminForm button::before,#dashboard .portal-menu-button::before,
+ .home-slide-copy>a::before,.btn::after,.nav-cta::after,.primary::after,.dark::after{animation:none!important}
+}
