@@ -1,4 +1,4 @@
-const CACHE_NAME = "anvps-shell-v3-home-header";
+const CACHE_NAME = "anvps-shell-v4-contact-header";
 const APP_SHELL = ["./", "./index.html", "./portal.html", "./contact.html", "./style.css", "./app.js", "./manifest.webmanifest", "./app-icon.svg"];
 
 self.addEventListener("install", event => {
