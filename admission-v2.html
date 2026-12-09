@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3157d5"><title>Admission Enquiry | ANVPS LEARNING PLATFORM</title>
-<link rel="icon" href="app-icon.svg?v=anvps-original-20261208" type="image/svg+xml">
+<link rel="icon" href="app-icon.svg?v=20261209-unified-circle" type="image/svg+xml">
 <style>
 .admission-wrap{min-height:calc(100vh - 150px);padding:28px 0 50px;background:linear-gradient(145deg,#fff7f1,#f8faff)}
 .admission-card{max-width:720px;margin:auto;background:#fff;border:1px solid #f0e4dc;border-radius:24px;padding:clamp(20px,4vw,34px);box-shadow:0 16px 45px rgba(50,40,30,.08)}
@@ -110,10 +110,16 @@ body{background-size:150% 150%;animation:admissionAmbient 22s ease-in-out infini
 /* Original ANVPS complete logo on admission page */
 .brand img.brand-mark,.brand img.brand-logo-img{width:136px!important;height:64px!important;max-width:48vw!important;object-fit:contain!important;object-position:left center!important;display:block!important;flex:0 0 auto!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}.brand:has(img.brand-logo-img)>span{display:none!important}.brand:has(img.brand-logo-img){gap:0!important}
 </style>
-</head>
+<style>
+/* Unified circular ANVPS logo */
+.brand img.brand-logo-img,.brand img.brand-mark{width:58px!important;height:58px!important;min-width:58px!important;max-width:58px!important;object-fit:cover!important;object-position:center!important;border-radius:50%!important;background:#050505!important;flex:0 0 58px!important;display:block!important}
+.brand:has(img.brand-logo-img)>span,.brand:has(img.brand-mark)>span{display:none!important}
+.brand:has(img.brand-logo-img),.brand:has(img.brand-mark){gap:0!important}
+@media(max-width:560px){.brand img.brand-logo-img,.brand img.brand-mark{width:52px!important;height:52px!important;min-width:52px!important;max-width:52px!important;flex-basis:52px!important}}
+</style></head>
 <body class="admission-page">
 <div class="admission-scroll">
-<header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><img class="brand-mark brand-logo-img" src="logo-mark.svg?v=20261209-round2" alt="ANVPS LP logo"><span>ANVPS<small>LEARNING PLATFORM</small></span></a><a class="nav-cta" href="index.html">Home</a></div></header>
+<header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><img class="brand-mark brand-logo-img" src="logo-mark.svg?v=20261209-unified-circle" alt="ANVPS LP logo"><span>ANVPS<small>LEARNING PLATFORM</small></span></a><a class="nav-cta" href="index.html">Home</a></div></header>
 <main class="admission-wrap"><div class="container"><section class="admission-card">
 <span class="admission-kicker">NEW ADMISSION ENQUIRY</span>
 <h1>Admission Enquiry Form</h1>
