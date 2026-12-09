@@ -1773,3 +1773,104 @@ body.home-page .home-slider-section .home-slider-controls{
  body.home-page>header.site-header .brand>span{display:block!important;flex:1 1 auto!important;min-width:0!important;font-size:clamp(30px,6vw,44px)!important;line-height:1.12!important;font-weight:800!important;letter-spacing:.1px!important;color:#202638!important;white-space:nowrap!important}
  body.home-page>header.site-header .brand>span>small{display:block!important;margin-top:12px!important;font-size:clamp(15px,3.2vw,23px)!important;line-height:1.2!important;letter-spacing:3px!important;font-weight:700!important;color:#8b817d!important;white-space:nowrap!important}
 }
+
+
+/* FINAL COMPACT HOME PAGE OVERRIDE - reference screenshot 2 */
+@media(max-width:760px){
+ html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
+ body{position:static!important;inset:auto!important;display:block!important;padding:0 0 66px!important}
+ body.home-page>header.site-header,
+ body.home-page>header.site-header>.nav-wrap.container,
+ body.home-page>header.site-header .brand{
+  height:102px!important;min-height:102px!important;max-height:102px!important;
+ }
+ body.home-page>header.site-header{position:relative!important;overflow:hidden!important;background:#fff!important}
+ body.home-page>header.site-header>.nav-wrap.container{
+  width:100%!important;padding:0 24px!important;margin:0!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ }
+ body.home-page>header.site-header .brand{
+  display:flex!important;width:auto!important;flex:0 1 auto!important;
+  align-items:center!important;gap:20px!important;margin:0!important;padding:0!important;
+ }
+ body.home-page>header.site-header .brand img.brand-mark,
+ body.home-page>header.site-header .brand img.brand-logo-img{
+  display:block!important;width:92px!important;height:92px!important;
+  min-width:92px!important;max-width:92px!important;min-height:92px!important;
+  max-height:92px!important;flex:0 0 92px!important;object-fit:cover!important;
+  border-radius:50%!important;
+ }
+ body.home-page>header.site-header .brand>span{
+  display:block!important;min-width:0!important;font-size:29px!important;
+  line-height:1.1!important;font-weight:800!important;white-space:nowrap!important;
+  color:#202638!important;letter-spacing:0!important;
+ }
+ body.home-page>header.site-header .brand>span>small{
+  display:block!important;margin-top:7px!important;font-size:14px!important;
+  line-height:1.2!important;letter-spacing:2.2px!important;font-weight:700!important;
+  white-space:nowrap!important;color:#8b817d!important;
+ }
+ body.home-page>main.app-home,body.home-page>main{
+  display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+  max-height:none!important;overflow:visible!important;padding:0!important;
+ }
+ body.home-page .home-slider-section{
+  display:block!important;padding:28px 0 18px!important;
+  background:linear-gradient(180deg,#f4f6fb,#fff)!important;
+ }
+ body.home-page .home-slider-section>.container{
+  width:calc(100% - 48px)!important;max-width:none!important;margin:0 auto!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ }
+ body.home-page .home-slider-section .home-slider{
+  order:1!important;position:relative!important;inset:auto!important;
+  display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+  aspect-ratio:auto!important;border-radius:22px!important;overflow:hidden!important;
+  box-shadow:0 16px 34px rgba(20,35,70,.09)!important;
+ }
+ body.home-page .home-slider-section .home-slider .home-slide{
+  position:relative!important;inset:auto!important;display:none!important;
+  width:100%!important;height:auto!important;min-height:0!important;padding:0!important;
+ }
+ body.home-page .home-slider-section .home-slider .home-slide.active{display:flex!important}
+ body.home-page .home-slider-section .home-slide-media{
+  display:block!important;width:100%!important;height:auto!important;aspect-ratio:16/9!important;
+  border-radius:22px!important;overflow:hidden!important;
+ }
+ body.home-page .home-slider-section .home-slide-media img{
+  display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
+ }
+ body.home-page .home-slider-section .home-slider-controls{
+  order:2!important;display:flex!important;justify-content:space-between!important;
+  align-items:center!important;padding:20px 8px 0!important;min-height:0!important;
+ }
+ body.home-page .home-slider-section .home-slide-details{
+  order:3!important;position:relative!important;display:block!important;
+  margin-top:18px!important;padding:20px 14px 28px!important;
+  background:#fff!important;border-radius:16px!important;
+ }
+ body.home-page .home-slide-details>span{
+  display:inline-block!important;font-size:13px!important;padding:8px 14px!important;
+  letter-spacing:1.8px!important;
+ }
+ body.home-page .home-slide-details h1{
+  font-size:clamp(27px,6.2vw,42px)!important;line-height:1.2!important;
+  margin:20px 0 14px!important;letter-spacing:-.8px!important;
+ }
+ body.home-page .home-slide-details p{
+  font-size:clamp(17px,3.8vw,25px)!important;line-height:1.6!important;margin:0!important;
+ }
+ body.home-page .home-slide-details>a{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:90px!important;width:min(263px,100%)!important;padding:16px 28px!important;
+  margin-top:26px!important;border-radius:22px!important;font-size:22px!important;gap:16px!important;
+ }
+ body.home-page .app-bottom-nav{
+  position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
+  z-index:1000!important;height:66px!important;min-height:66px!important;
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  padding:6px 12px calc(6px + env(safe-area-inset-bottom))!important;
+ }
+ body.home-page .app-bottom-nav a{font-size:14px!important;gap:3px!important}
+ body.home-page .app-bottom-nav a .nav-ico{font-size:22px!important}
+}
