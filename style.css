@@ -1698,3 +1698,23 @@ body.home-page .site-header .nav-wrap>a.brand>span>small{
   letter-spacing:1.4px!important;margin-top:4px!important;white-space:nowrap!important;
  }
 }
+
+
+/* HARD FIX: homepage order must be heading/details, then uploaded image slider */
+body.home-page .home-slider-section>.container{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+}
+body.home-page .home-slider-section .home-slide-details{
+  order:1!important;
+  position:relative!important;
+  display:block!important;
+}
+body.home-page .home-slider-section .home-slider{
+  order:2!important;
+  position:relative!important;
+}
+body.home-page .home-slider-section .home-slider-controls{
+  order:3!important;
+}
