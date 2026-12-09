@@ -2088,19 +2088,3 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(prefers-reduced-motion:reduce){
  .btn,.nav-cta,.primary,.dark,#studentForm button,#adminForm button{animation:none!important}
 }
-
-
-/* ANVPS HOMEPAGE COLOR MOTION + 3D SURFACES */
-@keyframes anvHomeColorFlow{0%{background-position:0% 30%,100% 0%,50% 100%}50%{background-position:100% 70%,0% 100%,70% 0%}100%{background-position:0% 30%,100% 0%,50% 100%}}
-body.home-page{background-color:#f7f8ff!important;background-image:radial-gradient(ellipse at 12% 12%,rgba(255,190,130,.34),transparent 34%),radial-gradient(ellipse at 88% 22%,rgba(132,164,255,.32),transparent 36%),radial-gradient(ellipse at 55% 88%,rgba(180,135,255,.22),transparent 40%)!important;background-size:180% 180%,180% 180%,180% 180%!important;animation:anvHomeColorFlow 22s ease-in-out infinite!important}
-body.home-page .home-slider-section{background:linear-gradient(125deg,rgba(255,255,255,.72),rgba(236,243,255,.68),rgba(255,238,222,.68))!important;background-size:220% 220%!important;animation:anvHomeColorFlow 18s ease-in-out infinite!important;border-radius:0 0 34px 34px}
-body.home-page .home-slider{border-radius:28px!important;box-shadow:0 18px 0 rgba(43,67,130,.10),0 28px 55px rgba(42,68,140,.18)!important;border:1px solid rgba(255,255,255,.85)!important;transform:perspective(1100px) rotateX(.5deg)}
-body.home-page .home-slide-details{background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(244,247,255,.91),rgba(255,245,235,.92))!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:24px!important;box-shadow:0 8px 0 rgba(43,67,130,.08),0 18px 38px rgba(44,70,135,.12)!important}
-body.home-page .home-slide-details>a,body.home-page .home-slide-copy>a,body.home-page .nav-cta,body.home-page .app-bottom-nav a{border:1px solid rgba(255,255,255,.8)!important;border-bottom:4px solid rgba(30,48,105,.28)!important;box-shadow:0 5px 0 rgba(30,48,105,.18),0 10px 20px rgba(49,87,213,.16)!important;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease!important}
-body.home-page .home-slide-details>a:active,body.home-page .home-slide-copy>a:active,body.home-page .nav-cta:active,body.home-page .app-bottom-nav a:active{transform:translateY(4px) scale(.98)!important;box-shadow:0 1px 0 rgba(30,48,105,.2),0 3px 8px rgba(49,87,213,.12)!important}
-body.home-page .feature,body.home-page .surface,body.home-page .fee-banner,body.home-page .contact-card{border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 7px 0 rgba(43,67,130,.07),0 18px 36px rgba(44,70,135,.10)!important;transition:transform .24s ease,box-shadow .24s ease!important}
-body.home-page .feature:hover,body.home-page .surface:hover,body.home-page .contact-card:hover{transform:translateY(-5px)!important;box-shadow:0 10px 0 rgba(43,67,130,.07),0 24px 42px rgba(44,70,135,.15)!important}
-body.home-page .home-slider-arrows button,body.home-page .home-slider-dots button{box-shadow:0 3px 0 rgba(36,59,112,.12),0 7px 14px rgba(36,59,112,.10)!important;transition:transform .2s ease,box-shadow .2s ease!important}
-body.home-page .home-slider-arrows button:active{transform:translateY(3px)!important;box-shadow:0 1px 0 rgba(36,59,112,.12)!important}
-@media(max-width:600px){body.home-page .home-slider{border-radius:20px!important}body.home-page .home-slide-details{border-radius:18px!important}}
-@media(prefers-reduced-motion:reduce){body.home-page,body.home-page .home-slider-section{animation:none!important}}
