@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ANVPS LP app icon"><rect width="512" height="512" rx="92" fill="#000"/><svg x="28" y="20" width="456" height="456" viewBox="0 0 256 160" preserveAspectRatio="xMidYMid meet"><image href="logo.svg?v=anvps-original-20261208" width="256" height="226"/></svg></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<circle cx="100" cy="100" r="98" fill="#050505"/>
+<path d="M39 61 100 29 161 61 100 92Z" fill="#fff"/>
+<path d="M65 70Q100 53 135 70v22Q100 79 65 92Z" fill="#050505" stroke="#fff" stroke-width="4"/>
+<path d="M160 62v30m0 0q-9 0-9 9t9 9 9-9-9-9m0 18-6 22h12Z" fill="#fff"/>
+<path d="M53 144 80 91l20 30 20-30 27 53" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+<text x="100" y="142" fill="#fff" font-family="Georgia,serif" font-size="39" font-weight="bold" text-anchor="middle">LP</text>
+<path d="M39 158Q100 136 161 158Q132 151 100 174Q68 151 39 158Z" fill="#fff"/>
+<path d="M100 173v-17m0 17q-20-17-43-15m43 15q20-17 43-15" fill="none" stroke="#050505" stroke-width="3"/>
+</svg>
