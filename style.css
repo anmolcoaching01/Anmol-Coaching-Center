@@ -2088,3 +2088,39 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(prefers-reduced-motion:reduce){
  .btn,.nav-cta,.primary,.dark,#studentForm button,#adminForm button{animation:none!important}
 }
+
+
+/* Improve homepage bottom navigation visibility on mobile */
+body.home-page nav.app-bottom-nav{
+ height:86px!important;min-height:86px!important;
+ padding:9px 12px calc(9px + env(safe-area-inset-bottom))!important;
+ align-items:center!important;background:#fff!important;
+ border-top:1px solid #e4e8f0!important;
+ box-shadow:0 -5px 20px rgba(28,45,80,.10)!important;
+}
+body.home-page nav.app-bottom-nav a{
+ min-width:0!important;min-height:64px!important;
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;
+ gap:5px!important;padding:5px 3px!important;
+ color:#555f70!important;font-size:14px!important;
+ font-weight:700!important;line-height:1.2!important;
+ opacity:1!important;white-space:nowrap!important;
+}
+body.home-page nav.app-bottom-nav a.active{
+ color:#d85e39!important;background:#fff0e8!important;
+}
+body.home-page nav.app-bottom-nav .nav-ico{
+ width:30px!important;height:28px!important;display:flex!important;
+ align-items:center!important;justify-content:center!important;
+ color:inherit!important;opacity:1!important;flex:0 0 auto!important;
+}
+body.home-page nav.app-bottom-nav .nav-ico svg{
+ width:27px!important;height:27px!important;display:block!important;
+ stroke:currentColor!important;fill:none!important;stroke-width:1.9!important;
+ opacity:1!important;
+}
+@media(max-width:600px){
+ body.home-page nav.app-bottom-nav{height:86px!important;min-height:86px!important}
+ body.home-page nav.app-bottom-nav a{font-size:14px!important}
+}
