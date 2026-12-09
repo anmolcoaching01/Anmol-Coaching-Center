@@ -1648,3 +1648,24 @@ body.home-page .site-header .nav-wrap>a.brand>span>small{
   height:68px!important;min-height:68px!important;
  }
 }
+
+
+/* LAST WORD: Home logo must match the compact inner-page circle */
+@media(max-width:760px){
+ body.home-page>header.site-header>.nav-wrap.container>a.brand>img.brand-mark.brand-logo-img{
+  width:60px!important;height:60px!important;min-width:60px!important;max-width:60px!important;
+  min-height:60px!important;max-height:60px!important;flex:0 0 60px!important;
+  object-fit:cover!important;border-radius:50%!important;
+ }
+ body.home-page>header.site-header,
+ body.home-page>header.site-header>.nav-wrap.container,
+ body.home-page>header.site-header>.nav-wrap.container>a.brand{
+  height:68px!important;min-height:68px!important;max-height:68px!important;
+ }
+ body.home-page>header.site-header>.nav-wrap.container>a.brand>span{
+  font-size:18px!important;line-height:1.15!important;
+ }
+ body.home-page>header.site-header>.nav-wrap.container>a.brand>span>small{
+  font-size:9px!important;line-height:1.2!important;
+ }
+}
