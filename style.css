@@ -1669,3 +1669,32 @@ body.home-page .site-header .nav-wrap>a.brand>span>small{
   font-size:9px!important;line-height:1.2!important;
  }
 }
+
+
+/* FINAL FIX: Home header logo matches Contact/Login logo size */
+@media(max-width:760px){
+ body.home-page>header.site-header>.nav-wrap.container>a.brand>img.brand-mark.brand-logo-img{
+  display:block!important;box-sizing:border-box!important;
+  width:58px!important;height:58px!important;
+  min-width:58px!important;max-width:58px!important;
+  min-height:58px!important;max-height:58px!important;
+  flex:0 0 58px!important;object-fit:cover!important;
+  object-position:center!important;border-radius:50%!important;
+ }
+ body.home-page>header.site-header,
+ body.home-page>header.site-header>.nav-wrap.container,
+ body.home-page>header.site-header>.nav-wrap.container>a.brand{
+  height:68px!important;min-height:68px!important;max-height:68px!important;
+ }
+ body.home-page>header.site-header>.nav-wrap.container>a.brand{
+  gap:10px!important;align-items:center!important;
+ }
+ body.home-page>header.site-header>.nav-wrap.container>a.brand>span{
+  display:block!important;font-size:16px!important;line-height:1.15!important;
+  font-weight:800!important;white-space:nowrap!important;
+ }
+ body.home-page>header.site-header>.nav-wrap.container>a.brand>span>small{
+  display:block!important;font-size:8px!important;line-height:1.2!important;
+  letter-spacing:1.4px!important;margin-top:4px!important;white-space:nowrap!important;
+ }
+}
