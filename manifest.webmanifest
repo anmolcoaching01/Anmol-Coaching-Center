@@ -11,10 +11,16 @@
   "theme_color": "#ffffff",
   "icons": [
     {
-      "src": "./app-icon.svg?v=anvps-install-icon-fix-20261209",
-      "sizes": "any",
+      "src": "./app-icon.svg?v=install-20261209b",
+      "sizes": "192x192",
       "type": "image/svg+xml",
       "purpose": "any"
+    },
+    {
+      "src": "./app-icon.svg?v=install-20261209b",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }
