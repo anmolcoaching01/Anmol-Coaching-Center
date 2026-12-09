@@ -1390,3 +1390,50 @@ body.home-page .site-header .nav-wrap.container>a.brand>span>small{
  body.home-page .site-header .nav-wrap.container>a.brand>img.brand-logo-img{width:84px!important;height:84px!important;min-width:84px!important;max-width:84px!important;flex-basis:84px!important}
  body.home-page .site-header .nav-wrap.container>a.brand>span{font-size:29px!important}
 }
+
+/* DEFINITIVE HOME BRAND LAYOUT: logo left, full-width two-line wordmark right */
+@media(max-width:760px){
+ body.home-page header.site-header{height:112px!important;min-height:112px!important;overflow:visible!important}
+ body.home-page header.site-header .nav-wrap{
+  height:112px!important;min-height:112px!important;padding:0 18px!important;
+  width:100%!important;max-width:none!important;margin:0!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  gap:0!important;box-sizing:border-box!important;
+ }
+ body.home-page header.site-header .nav-wrap>a.brand{
+  display:grid!important;grid-template-columns:82px minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;column-gap:14px!important;
+  align-items:center!important;align-content:center!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  height:100%!important;flex:1 1 100%!important;margin:0!important;padding:0!important;
+  box-sizing:border-box!important;white-space:normal!important;
+ }
+ body.home-page header.site-header .nav-wrap>a.brand>img.brand-logo-img{
+  grid-column:1!important;grid-row:1 / span 2!important;
+  display:block!important;width:82px!important;height:82px!important;
+  min-width:82px!important;max-width:82px!important;min-height:82px!important;
+  max-height:82px!important;flex:0 0 82px!important;
+  object-fit:contain!important;object-position:center!important;
+  border-radius:50%!important;background:#050505!important;margin:0!important;padding:0!important;
+ }
+ body.home-page header.site-header .nav-wrap>a.brand>span{
+  grid-column:2!important;grid-row:1!important;
+  display:block!important;position:static!important;transform:none!important;top:auto!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  flex:none!important;align-self:end!important;justify-self:stretch!important;
+  margin:0!important;padding:0!important;
+  font-size:clamp(25px,7vw,32px)!important;line-height:1!important;
+  font-weight:850!important;letter-spacing:.2px!important;text-align:left!important;
+  white-space:nowrap!important;overflow:visible!important;color:#202638!important;
+ }
+ body.home-page header.site-header .nav-wrap>a.brand>span>small{
+  grid-column:2!important;grid-row:2!important;
+  display:block!important;position:static!important;transform:none!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  margin:7px 0 0!important;padding:0!important;
+  font-size:clamp(10px,3.1vw,13px)!important;line-height:1.1!important;
+  font-weight:750!important;letter-spacing:clamp(1px,.8vw,2.2px)!important;
+  text-align:justify!important;text-align-last:justify!important;
+  white-space:nowrap!important;color:#8b817d!important;
+ }
+}
