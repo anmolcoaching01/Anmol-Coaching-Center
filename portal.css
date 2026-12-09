@@ -1454,3 +1454,40 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 
 
 
+
+
+/* ANVPS 3D BUTTONS WITHOUT CARTOONS */
+@keyframes anvps3DGlow{0%,100%{filter:brightness(1);box-shadow:0 6px 0 #18336b44,0 10px 18px #3157d52b}50%{filter:brightness(1.08);box-shadow:0 7px 0 #18336b55,0 14px 24px #3157d544}}
+@keyframes anvps3DShine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.btn,.nav-cta,.admission-submit,.auth-submit,.save-test-btn,.approve-btn,.action-btn,
+.primary,.dark,.logout,.home-slide-copy>a,#studentForm button,#adminForm button,
+#dashboard .portal-menu-button{
+ position:relative!important;
+ border:1px solid rgba(255,255,255,.55)!important;
+ border-bottom:4px solid rgba(18,39,88,.32)!important;
+ box-shadow:0 6px 0 rgba(20,38,75,.25),0 10px 20px rgba(30,60,130,.15)!important;
+ transform:translateY(0);
+ transition:transform .18s ease,box-shadow .18s ease,filter .18s ease!important;
+}
+.btn:not(:disabled),.nav-cta,.primary:not(:disabled),.dark:not(:disabled),
+#studentForm button:not(:disabled),#adminForm button:not(:disabled){
+ background-image:linear-gradient(110deg,#3157d5,#527cf0,#3157d5)!important;
+ background-size:200% 100%!important;
+ animation:anvps3DShine 6s linear infinite,anvps3DGlow 3.5s ease-in-out infinite;
+}
+.btn:active,.nav-cta:active,.admission-submit:active,.auth-submit:active,.save-test-btn:active,
+.approve-btn:active,.action-btn:active,.primary:active,.dark:active,.logout:active,
+.home-slide-copy>a:active,#studentForm button:active,#adminForm button:active,
+#dashboard .portal-menu-button:active{
+ transform:translateY(5px) scale(.985)!important;
+ border-bottom-width:1px!important;
+ box-shadow:0 1px 0 rgba(20,38,75,.2),0 3px 7px rgba(30,60,130,.12)!important;
+}
+.btn:hover,.nav-cta:hover,.primary:hover,.dark:hover,#dashboard .portal-menu-button:hover{
+ transform:translateY(-3px)!important;
+ filter:brightness(1.06);
+}
+#dashboard .portal-menu-button{border-radius:18px!important}
+@media(prefers-reduced-motion:reduce){
+ .btn,.nav-cta,.primary,.dark,#studentForm button,#adminForm button{animation:none!important}
+}
