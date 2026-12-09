@@ -11,7 +11,7 @@
   "theme_color": "#050505",
   "icons": [
     {
-      "src": "./app-icon.svg?v=20261209-unified-circle",
+      "src": "./app-icon.svg?v=20261209-reference-logo-8",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any"
