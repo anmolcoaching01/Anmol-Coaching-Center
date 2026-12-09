@@ -1764,3 +1764,11 @@ body.home-page .home-slider-section .home-slider-controls{
  body.home-page>header.site-header .brand>span{display:block!important;flex:1 1 auto!important;min-width:0!important;font-size:clamp(30px,6vw,44px)!important;line-height:1.12!important;font-weight:800!important;letter-spacing:.1px!important;color:#202638!important;white-space:nowrap!important}
  body.home-page>header.site-header .brand>span>small{display:block!important;margin-top:12px!important;font-size:clamp(15px,3.2vw,23px)!important;line-height:1.2!important;letter-spacing:3px!important;font-weight:700!important;color:#8b817d!important;white-space:nowrap!important}
 }
+
+/* Reference header wordmark beside the round monochrome logo */
+@media(max-width:760px){
+ body.home-page>header.site-header>.nav-wrap.container{gap:24px!important}
+ body.home-page>header.site-header .brand{width:auto!important;flex:1 1 auto!important;gap:24px!important}
+ body.home-page>header.site-header .brand>span{display:block!important;flex:1 1 auto!important;min-width:0!important;font-size:clamp(30px,6vw,44px)!important;line-height:1.12!important;font-weight:800!important;letter-spacing:.1px!important;color:#202638!important;white-space:nowrap!important}
+ body.home-page>header.site-header .brand>span>small{display:block!important;margin-top:12px!important;font-size:clamp(15px,3.2vw,23px)!important;line-height:1.2!important;letter-spacing:3px!important;font-weight:700!important;color:#8b817d!important;white-space:nowrap!important}
+}
