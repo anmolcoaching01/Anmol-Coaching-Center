@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-<defs><clipPath id="circle"><circle cx="256" cy="256" r="254"/></clipPath></defs>
-<circle cx="256" cy="256" r="254" fill="#050505"/>
-<g clip-path="url(#circle)" transform="translate(35 90) scale(.5525)">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="ANVPS Learning Platform"><defs><clipPath id="circle"><circle cx="256" cy="256" r="254"/></clipPath></defs><circle cx="256" cy="256" r="254" fill="#050505"/><g clip-path="url(#circle)"><svg x="6" y="93.5" width="500" height="325" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid meet">
+
 <g fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
 <path d="M245 128 400 54 555 128 400 204Z" fill="#fff" stroke="none"/>
 <path d="M315 155 Q400 111 485 155 L485 205 Q400 171 315 205Z" fill="#050505" stroke="#fff" stroke-width="11"/>
@@ -13,4 +11,4 @@
 <text x="400" y="330" fill="#050505" font-family="Georgia,serif" font-size="112" font-weight="bold" text-anchor="middle">LP</text>
 <text x="400" y="474" fill="#fff" font-family="Georgia,serif" font-size="86" font-weight="bold" letter-spacing="8" text-anchor="middle">ANVPS</text>
 <text x="400" y="507" fill="#fff" font-family="Arial,sans-serif" font-size="22" letter-spacing="9" text-anchor="middle">LEARNING PLATFORM</text>
-</g></svg>
+</svg></g></svg>
