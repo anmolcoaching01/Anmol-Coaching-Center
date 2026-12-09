@@ -1260,3 +1260,7 @@ img{transition:filter .25s ease}
 
 /* Unified circular ANVPS logo on public pages */
 .brand img.brand-logo-img,.brand img.brand-mark{width:58px!important;height:58px!important;min-width:58px!important;max-width:58px!important;object-fit:cover!important;object-position:center!important;border-radius:50%!important;background:#050505!important;flex:0 0 58px!important;display:block!important}.brand:has(img.brand-logo-img)>span,.brand:has(img.brand-mark)>span{display:none!important}.brand:has(img.brand-logo-img),.brand:has(img.brand-mark){gap:0!important}@media(max-width:560px){.brand img.brand-logo-img,.brand img.brand-mark{width:52px!important;height:52px!important;min-width:52px!important;max-width:52px!important;flex-basis:52px!important}}
+
+
+/* Unified circular ANVPS logo on public pages */
+.brand img.brand-logo-img,.brand img.brand-mark{width:58px!important;height:58px!important;min-width:58px!important;max-width:58px!important;object-fit:cover!important;object-position:center!important;border-radius:50%!important;background:#050505!important;flex:0 0 58px!important;display:block!important}.brand:has(img.brand-logo-img)>span,.brand:has(img.brand-mark)>span{display:none!important}.brand:has(img.brand-logo-img),.brand:has(img.brand-mark){gap:0!important}@media(max-width:560px){.brand img.brand-logo-img,.brand img.brand-mark{width:52px!important;height:52px!important;min-width:52px!important;max-width:52px!important;flex-basis:52px!important}}
