@@ -1354,3 +1354,39 @@ img{transition:filter .25s ease}
   white-space:nowrap!important;overflow:visible!important;
  }
 }
+
+/* HOME HEADER BRAND: explicit full-width text column */
+body.home-page .site-header .nav-wrap.container{
+ display:flex!important;justify-content:flex-start!important;align-items:center!important;
+}
+body.home-page .site-header .nav-wrap.container>a.brand{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:flex-start!important;gap:14px!important;
+ width:100%!important;max-width:100%!important;flex:1 1 100%!important;
+ min-width:0!important;margin:0!important;padding:0!important;
+}
+body.home-page .site-header .nav-wrap.container>a.brand>img.brand-logo-img{
+ display:block!important;width:84px!important;height:84px!important;
+ min-width:84px!important;max-width:84px!important;min-height:84px!important;
+ max-height:84px!important;flex:0 0 84px!important;object-fit:contain!important;
+ border-radius:50%!important;background:#050505!important;
+}
+body.home-page .site-header .nav-wrap.container>a.brand>span{
+ display:block!important;flex:1 1 0%!important;width:0!important;
+ min-width:0!important;max-width:none!important;box-sizing:border-box!important;
+ margin:0!important;padding:0!important;text-align:left!important;
+ font-size:29px!important;line-height:1.05!important;font-weight:850!important;
+ letter-spacing:.2px!important;white-space:nowrap!important;overflow:visible!important;
+}
+body.home-page .site-header .nav-wrap.container>a.brand>span>small{
+ display:block!important;width:100%!important;max-width:none!important;
+ margin:8px 0 0!important;padding:0!important;
+ font-size:clamp(9px,3vw,14px)!important;line-height:1.15!important;
+ font-weight:750!important;letter-spacing:clamp(1px,1vw,3px)!important;
+ white-space:nowrap!important;text-align:justify!important;text-align-last:justify!important;
+}
+@media(max-width:600px){
+ body.home-page .site-header .nav-wrap.container{height:112px!important;min-height:112px!important}
+ body.home-page .site-header .nav-wrap.container>a.brand>img.brand-logo-img{width:84px!important;height:84px!important;min-width:84px!important;max-width:84px!important;flex-basis:84px!important}
+ body.home-page .site-header .nav-wrap.container>a.brand>span{font-size:29px!important}
+}
