@@ -13,6 +13,7 @@
     {
       "src": "./app-icon.png?v=anvps-circle-20261209",
       "sizes": "512x512",
+      "type": "image/jpeg",
       "purpose": "any"
     }
   ]
