@@ -65,7 +65,8 @@ service cloud.firestore {
     && request.resource.data.status == resource.data.status
     && request.resource.data.className == resource.data.className
     && request.resource.data.email == resource.data.email
-    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["name","mobile","fatherName","dob","address","updatedAt"])
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["name","mobile","fatherName","dob","address","photoURL","updatedAt"])
+    && (!("photoURL" in request.resource.data) || (request.resource.data.photoURL is string && request.resource.data.photoURL.size() <= 2048))
    );
    allow delete: if isAdmin();
   }
