@@ -1515,3 +1515,11 @@ button,input[type="button"],input[type="submit"],input[type="reset"],.btn,.butto
 .student-photo-picker input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .student-photo-controls small{color:var(--muted);font:11px 'Hind',sans-serif}
 @media(max-width:520px){.student-dashboard-profile{padding:14px}.student-dashboard-avatar{width:58px;height:58px}.student-photo-editor{align-items:flex-start}.student-photo-preview{width:68px;height:68px}}
+
+/* Fix narrow mobile student management rows: keep names horizontal and actions below */
+.student-class-detail-page .class-student-row{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;min-width:0!important;box-sizing:border-box!important}
+.student-class-detail-page .class-student-info,.student-class-detail-page .class-student-info>div{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;writing-mode:horizontal-tb!important;box-sizing:border-box!important}
+.student-class-detail-page .class-student-info>div{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important}
+.student-class-detail-page .class-student-info>div>div{display:block!important;flex:1 1 auto!important;min-width:0!important;max-width:calc(100% - 56px)!important;writing-mode:horizontal-tb!important;overflow-wrap:anywhere!important;word-break:normal!important}
+.student-class-detail-page .class-student-actions{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;width:100%!important;min-width:0!important;gap:8px!important;box-sizing:border-box!important}
+.student-class-detail-page .class-student-actions .student-photo-picker{flex:1 1 auto!important;white-space:nowrap!important}
