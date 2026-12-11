@@ -1500,3 +1500,18 @@ button,input[type="button"],input[type="submit"],input[type="reset"],.btn,.butto
 .live-camera-icon{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#fff0e8;color:#df6038;margin-right:10px;vertical-align:middle}
 .live-camera-svg{width:26px;height:26px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .portal-menu-icon svg.real-icon{width:29px;height:29px;display:block}
+
+/* Student profile picture */
+.student-dashboard-profile{display:flex;align-items:center;gap:15px;margin:22px 0 4px;padding:17px 19px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 9px 26px #203d740a}
+.student-dashboard-avatar,.student-photo-preview{width:66px;height:66px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:linear-gradient(145deg,#dce7ff,#aebff0);color:#24458e;font-size:25px;font-weight:800}
+.student-dashboard-avatar img,.student-photo-preview img{width:100%;height:100%;object-fit:cover}
+.student-profile-kicker{font-size:9px;letter-spacing:1.5px;font-weight:800;color:#6680bd}
+.student-dashboard-profile h2{margin:3px 0;font-size:20px;letter-spacing:-.4px}
+.student-dashboard-profile p{margin:0;color:var(--muted);font:13px 'Hind',sans-serif}
+.student-photo-editor{display:flex;align-items:center;gap:15px;padding:15px;margin:0 0 18px;border:1px solid var(--line);border-radius:15px;background:#f9faff}
+.student-photo-preview{width:76px;height:76px}
+.student-photo-controls{display:grid;gap:7px}
+.student-photo-picker{display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:0 14px;border-radius:10px;background:#315bd6;color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.student-photo-picker input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.student-photo-controls small{color:var(--muted);font:11px 'Hind',sans-serif}
+@media(max-width:520px){.student-dashboard-profile{padding:14px}.student-dashboard-avatar{width:58px;height:58px}.student-photo-editor{align-items:flex-start}.student-photo-preview{width:68px;height:68px}}
