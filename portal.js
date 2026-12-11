@@ -202,15 +202,18 @@ async function renderAdmin(user){
     detailPage.querySelector(".class-detail-summary h3").style.cssText="font-size:19px;margin:4px 0;color:#20263a;";
     detailPage.querySelector(".class-detail-summary p").style.cssText="font-size:12px;margin:0;color:#7b8291;";
     detailPage.querySelectorAll(".class-student-row").forEach(row=>{
-      row.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid #edf0f5;min-width:0;";
-      const info=row.querySelector(".class-student-info");info.style.cssText="flex:1;min-width:0;overflow-wrap:anywhere;";
-      const name=info.querySelector("b");name.style.cssText="display:block;font-size:14px;color:#20263a;margin:0 0 4px;";
-      const email=info.querySelector("p");email.style.cssText="font-size:11px;line-height:1.45;color:#737b8b;margin:0 0 3px;overflow-wrap:anywhere;";
-      const mobile=info.querySelector("small");mobile.style.cssText="font-size:11px;color:#737b8b;";
-      const actions=row.querySelector(".class-student-actions");actions.style.cssText="display:flex;flex-direction:row;flex:none;gap:6px;align-items:center;";
-      actions.querySelectorAll("button").forEach(btn=>btn.style.cssText="border:0;border-radius:9px;padding:9px 11px;background:#edf2ff;color:#d66e4c;font-size:12px;font-weight:700;min-height:36px;");
+      row.style.cssText="display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:12px;padding:16px 0;border-bottom:1px solid #edf0f5;min-width:0;width:100%;box-sizing:border-box;";
+      const info=row.querySelector(".class-student-info");info.style.cssText="display:block!important;flex:0 0 auto;width:100%;min-width:0;max-width:100%;overflow:visible;box-sizing:border-box;";
+      const infoLine=info.firstElementChild;infoLine.style.cssText="display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;";
+      const avatar=infoLine.firstElementChild;avatar.style.cssText="width:44px;height:44px;min-width:44px;flex:0 0 44px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#e9eef9;font-weight:800;";
+      const details=infoLine.lastElementChild;details.style.cssText="display:block!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:calc(100% - 56px)!important;writing-mode:horizontal-tb!important;word-break:normal!important;overflow-wrap:anywhere!important;white-space:normal!important;";
+      const name=info.querySelector("b");name.style.cssText="display:block!important;width:100%;font-size:14px;line-height:1.35;color:#20263a;margin:0 0 4px;writing-mode:horizontal-tb!important;word-break:normal!important;overflow-wrap:anywhere!important;";
+      const email=info.querySelector("p");email.style.cssText="display:block!important;width:100%;font-size:11px;line-height:1.45;color:#737b8b;margin:0 0 3px;writing-mode:horizontal-tb!important;word-break:break-word!important;overflow-wrap:anywhere!important;";
+      const mobile=info.querySelector("small");mobile.style.cssText="display:block!important;font-size:11px;line-height:1.4;color:#737b8b;writing-mode:horizontal-tb!important;overflow-wrap:anywhere!important;";
+      const actions=row.querySelector(".class-student-actions");actions.style.cssText="display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;width:100%!important;min-width:0!important;gap:8px!important;align-items:center!important;box-sizing:border-box!important;";
+      const photo=actions.querySelector(".student-photo-picker");photo.style.cssText="display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 12px;border-radius:9px;background:#315bd6;color:#fff;font-size:12px;font-weight:800;white-space:nowrap;flex:1 1 auto;";
+      actions.querySelectorAll("button").forEach(btn=>btn.style.cssText="border:0;border-radius:9px;padding:9px 12px;background:#edf2ff;color:#d66e4c;font-size:12px;font-weight:700;min-height:38px;flex:0 0 auto;");
     });
-    if(window.innerWidth<420)detailPage.querySelectorAll(".class-student-row").forEach(row=>{row.style.alignItems="flex-start";row.style.gap="8px";row.querySelector(".class-student-actions").style.gap="4px";row.querySelectorAll("button").forEach(btn=>btn.style.padding="8px 9px");});
     dashboardRoot.appendChild(detailPage);
     window.scrollTo({top:0,behavior:"instant"});
     detailPage.querySelector("#backToClassList").onclick=()=>{detailPage.remove();studentsPage.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});};
